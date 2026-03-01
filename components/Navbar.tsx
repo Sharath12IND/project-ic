@@ -141,7 +141,7 @@ export function Navbar() {
           colors={MENU_COLORS}
           accentColor={ACCENT}
           headerBackground="#000000"
-          menuButtonColor="#e2e2e2"
+          menuButtonColor="#ffffff"
           openMenuButtonColor="#ffffff"
           position="right"
           displayItemNumbering
