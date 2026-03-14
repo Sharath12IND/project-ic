@@ -1,6 +1,7 @@
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import Image from 'next/image';
+import Link from 'next/dist/client/link';
 
 export interface StaggeredMenuItem {
   label: string;
@@ -383,7 +384,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
   return (
     <div
-      className={`sm-scope z-40 ${isFixed ? 'fixed top-0 left-0 w-screen h-screen overflow-hidden' : 'w-full h-full'}`}
+      className={`sm-scope z-40 ${isFixed ? 'fixed top-0 left-0 w-screen h-screen overflow-hidden' : 'w-full h-full'} ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}
     >
       <div
         className={
@@ -421,14 +422,16 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           aria-label="Main navigation header"
         >
           <div className=" flex items-center select-none pointer-events-auto" aria-label="Logo">
-            <Image
-              src={logoUrl || '/src/assets/logos/reactbits-gh-white.svg'}
-              alt="Logo"
-              className="h-10 w-auto object-contain"
-              draggable={false}
-              width={160}
-              height={44}
+            <Link href="/">
+              <Image
+                src={logoUrl}
+                alt="Logo"
+                className="h-10 w-auto object-contain"
+                draggable={false}
+                width={160}
+                height={44}
             />
+            </Link>
           </div>
 
           <button
