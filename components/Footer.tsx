@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import { Instagram, Linkedin, Twitter, Phone, Mail, MapPin } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import TextHoverEffectFooter from './text-hover-effect-footer'
 
 const FOOTER_LINKS = [
@@ -12,17 +14,11 @@ const FOOTER_LINKS = [
   { label: 'Partners',   href: '/partners' },
 ]
 
-const SOCIAL_LINKS = [
-  { label: 'Instagram', link: '#' },
-  { label: 'LinkedIn',  link: '#' },
-  { label: 'Twitter',   link: '#' },
-]
-
 export function Footer() {
   return (
     <footer className="bg-black text-white pt-24 pb-8 overflow-hidden border-t border-white/10 relative">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-20">
           
           {/* Logo, Description & Socials */}
           <div className="flex flex-col items-start gap-6">
@@ -38,27 +34,25 @@ export function Footer() {
                 className="h-14 w-auto object-contain"
               />
             </Link>
-            <p className="text-white/60 text-sm leading-relaxed max-w-xs">
+            <p className="text-white/60 text-sm leading-relaxed max-w-70">
               India&apos;s premier platform bringing together student innovators, entrepreneurs, and change-makers from across the country.
             </p>
-            <div className="flex items-center gap-4 mt-2">
-              {SOCIAL_LINKS.map(({ label, link }) => (
-                <a
-                  key={label}
-                  href={link}
-                  className="text-white/40 hover:text-[#5227FF] transition-colors duration-200 text-sm font-bold uppercase tracking-wider"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {label}
-                </a>
-              ))}
+            <div className="flex items-center gap-8 mt-4">
+              <a href="#" className="text-white/40 hover:text-[#5227FF] transition-colors duration-200">
+                <Instagram size={24} />
+              </a>
+              <a href="#" className="text-white/40 hover:text-[#5227FF] transition-colors duration-200">
+                <Linkedin size={24} />
+              </a>
+              <a href="#" className="text-white/40 hover:text-[#5227FF] transition-colors duration-200">
+                <Twitter size={24} />
+              </a>
             </div>
           </div>
 
           {/* Quick Links */}
-          <div className="flex flex-col gap-6 lg:ml-auto">
-            <h4 className="text-sm font-bold tracking-[0.2em] uppercase text-white/50">
+          <div className="flex flex-col gap-6 lg:pl-8">
+            <h4 className="text-[13px] font-bold tracking-[0.15em] uppercase text-white/50">
               Quick Links
             </h4>
             <nav className="flex flex-col gap-4">
@@ -66,7 +60,7 @@ export function Footer() {
                 <Link
                   key={href}
                   href={href}
-                  className="text-white/70 hover:text-white transition-colors duration-200 w-fit font-medium"
+                  className="text-white/80 hover:text-white transition-colors duration-200 w-fit text-[15px] font-medium"
                 >
                   {label}
                 </Link>
@@ -76,24 +70,33 @@ export function Footer() {
 
           {/* Contact Info */}
           <div className="flex flex-col gap-6">
-            <h4 className="text-sm font-bold tracking-[0.2em] uppercase text-white/50">
+            <h4 className="text-[13px] font-bold tracking-[0.15em] uppercase text-white/50">
               Contact Info
             </h4>
-            <div className="flex flex-col gap-4 text-white/70 font-medium">
-              <p className="leading-relaxed">
-                +91 8008270087<br/>
-                +91 8884756333
-              </p>
-              <a href="mailto:secretariat@innovatorsconclave.org.in" className="hover:text-white transition-colors w-fit break-all">
-                secretariat@innovatorsconclave.org.in
-              </a>
-              <p>Hyderabad, India</p>
+            <div className="flex flex-col gap-5 text-white/80 text-[15px] font-medium">
+              <div className="flex items-start gap-3">
+                <Phone size={18} className="text-[#5227FF] mt-0.5 shrink-0" />
+                <div className="flex flex-col gap-1">
+                  <a href="tel:+918008270087" className="hover:text-white transition-colors">+91 8008270087</a>
+                  <a href="tel:+918884756333" className="hover:text-white transition-colors">+91 8884756333</a>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail size={18} className="text-[#5227FF] shrink-0" />
+                <a href="mailto:secretariat@innovatorsconclave.org.in" className="hover:text-white transition-colors break-all">
+                  secretariat@innovatorsconclave.org.in
+                </a>
+              </div>
+              <div className="flex items-center gap-3">
+                <MapPin size={18} className="text-[#5227FF] shrink-0" />
+                <span>Hyderabad, India</span>
+              </div>
             </div>
           </div>
 
           {/* Subscribe */}
           <div className="flex flex-col gap-6">
-            <h4 className="text-sm font-bold tracking-[0.2em] uppercase text-white/50">
+            <h4 className="text-[13px] font-bold tracking-[0.15em] uppercase text-white/50">
               Subscribe to Updates
             </h4>
             <p className="text-white/60 text-sm leading-relaxed">
@@ -103,33 +106,38 @@ export function Footer() {
               <input 
                 type="email" 
                 placeholder="Enter your email" 
-                className="w-full bg-white/5 border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#5227FF] transition-colors rounded-sm"
+                className="w-full bg-[#111111] border border-white/5 px-4 py-3.5 text-sm text-white focus:outline-none focus:border-[#5227FF] transition-colors"
                 required 
               />
               <button 
                 type="submit" 
-                className="w-full bg-[#5227FF] hover:bg-[#3615b5] text-white text-xs font-bold tracking-widest uppercase px-6 py-4 transition-colors duration-300 rounded-sm"
+                className="inline-flex flex-row items-center justify-center gap-3 bg-[#5227FF] hover:bg-[#3615b5] text-white text-base font-black tracking-widest uppercase px-10 py-3 transition-colors duration-300 group cursor-pointer"
               >
                 Subscribe
+                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform duration-200" />
               </button>
             </form>
           </div>
 
         </div>
 
+        {/* Massive Text Hover Effect at the bottom */}
+        <div className="w-full mb-12">
+          <TextHoverEffectFooter />
+        </div>
+
         {/* Divider */}
         <div className="w-full h-px bg-white/10 mb-8" />
 
         {/* Bottom text */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium tracking-wider text-white/40 mb-12">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium tracking-wider text-white/40">
           <p>© {new Date().getFullYear()} Innovators Conclave. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+            <Link href="/privacy" className="hover:text-[#5227FF] transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-[#5227FF] transition-colors">Terms of Service</Link>
           </div>
         </div>
 
-        < TextHoverEffectFooter />
       </div>
     </footer>
   )
