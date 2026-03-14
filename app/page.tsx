@@ -1,7 +1,7 @@
 import { Hero } from '@/components/Hero'
 import { Stats } from '@/components/Stats'
 import { AboutPreview } from '@/components/AboutPreview'
-import { WhyAttend } from '@/components/WhyAttend'
+import { Highlights } from '@/components/Highlights'
 import { HackathonPreview } from '@/components/HackathonPreview'
 import SpeakersPreview from '@/components/SpeakersPreview'
 import PartnersPreview from '@/components/PartnersPreview'
@@ -15,7 +15,7 @@ export default function Home() {
       <div className="bg-white w-full isolate relative">
         <AboutPreview />
       </div>
-      <WhyAttend />
+      <Highlights />
       <HackathonPreview />
       <SpeakersPreview />
       <PartnersPreview />
