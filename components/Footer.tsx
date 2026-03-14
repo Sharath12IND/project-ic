@@ -4,7 +4,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Instagram, Linkedin, Twitter, Phone, Mail, MapPin } from 'lucide-react'
 import { ArrowRight } from 'lucide-react'
-import TextHoverEffectFooter from './text-hover-effect-footer'
 
 const FOOTER_LINKS = [
   { label: 'Home',       href: '/' },
@@ -122,8 +121,10 @@ export function Footer() {
         </div>
 
         {/* Massive Text Hover Effect at the bottom */}
-        <div className="w-full mb-12">
-          <TextHoverEffectFooter />
+        <div className="w-full mb-12 flex justify-center items-center overflow-hidden">
+          <span className="text-[22vw] md:text-[18vw] lg:text-[15vw] font-black leading-none tracking-widest select-none text-transparent bg-clip-text [-webkit-text-stroke:1px_rgba(115,115,115,0.8)] md:[-webkit-text-stroke:2px_rgba(115,115,115,0.8)]">
+            IC2026
+          </span>
         </div>
 
         {/* Divider */}
