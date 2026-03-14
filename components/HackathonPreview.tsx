@@ -27,7 +27,7 @@ export function HackathonPreview() {
             Tackle real-world problem statements from tech giants, push your limits, and compete for massive prize pools over 36 adrenaline-fueled hours.
           </p>
 
-          <div className="grid grid-cols-2 gap-8 py-8 border-y border-gray-100">
+          <div className="grid grid-cols-2 gap-8 py-8 border-y border-gray-300">
             <div className="flex flex-col gap-2">
               <span className="text-4xl lg:text-6xl font-black text-black">₹5L+</span>
               <span className="text-sm font-bold tracking-widest text-gray-500 uppercase">Prize Pool</span>
