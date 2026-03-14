@@ -41,7 +41,7 @@ const HIGHLIGHTS = [
 
 export function Highlights() {
   return (
-    <section className="bg-white py-24 px-6 md:px-12 w-full border-y border-gray-100">
+    <section className="bg-[#f8f8f8] py-24 px-6 md:px-12 w-full border-y border-gray-200">
       <div className="max-w-[93%] mx-auto flex flex-col gap-12">
         <div className="flex flex-col items-center text-center gap-4 max-w-5xl mx-auto">
           <div className="inline-flex items-center gap-3">
@@ -55,7 +55,7 @@ export function Highlights() {
             Glimpses of Impact
           </h2>
           <p className="text-gray-800 text-lg leading-relaxed mt-2">
-            Memorable moments and key achievements from previous editions that cement our position as India's premier conclave.
+            Memorable moments and key achievements from previous editions that cement our position as India&apos;s premier conclave.
           </p>
         </div>
 
