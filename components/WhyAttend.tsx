@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import { ProgressiveBlur } from '@/components/motion-primitives/progressive-blur'
 
 const REASONS = [
   {
@@ -42,7 +41,7 @@ export function WhyAttend() {
           <h2 className="text-3xl md:text-5xl lg:text-6xl font-black text-black leading-[1.1] tracking-tight">
             Experience Innovation in Action
           </h2>
-          <p className="text-gray-600 text-lg leading-relaxed mt-2">
+          <p className="text-gray-800 text-lg leading-relaxed mt-2">
             Innovators Conclave offers unprecedented access to the ideas, people, and technologies shaping the future.
           </p>
         </div>
@@ -61,10 +60,7 @@ export function WhyAttend() {
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />
               
-              <ProgressiveBlur 
-                direction="bottom" 
-                className="absolute inset-0 z-10 pointer-events-none" 
-                blurIntensity={0.2} 
+              <div className="absolute inset-0 z-10 pointer-events-none" 
               />
               <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent z-10 pointer-events-none" />
               

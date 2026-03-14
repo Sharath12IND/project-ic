@@ -16,12 +16,12 @@ export function AboutPreview() {
 
         <h2 className="text-3xl md:text-5xl lg:text-6xl font-black text-black leading-[1.1] tracking-tight">
           India&apos;s Premier Youth <br className="hidden md:block" />
-          <span className="bg-linear-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
+          <span>
             Innovation Platform
           </span>
         </h2>
 
-        <div className="flex flex-col gap-6 mt-4 text-gray-900 text-lg leading-relaxed ">
+        <div className="flex flex-col gap-6 mt-4 text-gray-800 text-lg leading-relaxed ">
           <p>
             Innovators Conclave 2026 is a premier platform bringing together student
             innovators, entrepreneurs, and change-makers from across the country. 
@@ -38,10 +38,10 @@ export function AboutPreview() {
         <div className="mt-8 flex items-center gap-6">
           <Link
             href="/about"
-            className="inline-flex items-center gap-2 text-black font-bold tracking-widest uppercase text-sm group"
+            className="inline-flex flex-row items-center justify-center gap-3 bg-[#5227FF] hover:bg-[#3615b5] text-white text-sm font-black tracking-widest uppercase px-8 py-4 transition-colors duration-300 group w-fit"
           >
             Discover More
-            <ArrowRight size={16} className="text-[#5227FF] group-hover:translate-x-1 transition-transform duration-200" />
+            <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform duration-200" />
           </Link>
         </div>
       </div>
@@ -86,7 +86,7 @@ export function AboutPreview() {
           </div>
           
           {/* Highlight Box */}
-          <div className="bg-linear-to-br from-[#5227FF] to-[#3615b5] rounded-sm p-8 flex flex-col justify-center gap-2 shadow-2xl border border-[#5227FF]/50 relative overflow-hidden group">
+          <div className="bg-linear-to-br from-[#5227FF] to-[#3615b5] p-8 flex flex-col justify-center gap-2 shadow-2xl border border-[#5227FF]/50 relative overflow-hidden group">
             <div className="absolute inset-0 opacity-0 group-hover:opacity-100 group-hover:bg-position-[100%_100%] transition-all duration-1000 ease-out" />
             <h4 className="text-4xl lg:text-5xl font-black text-white relative z-10">₹10L+</h4>
             <p className="text-white/90 font-bold text-sm tracking-widest uppercase relative z-10 mt-1">Seed Capital Grants</p>
