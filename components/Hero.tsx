@@ -15,7 +15,7 @@ const POWERED_BY = [
 export function Hero() {
   return (
     <section
-      className="relative flex flex-col pt-24 pb-8.25 overflow-hidden"
+      className="relative min-h-screen flex flex-col pt-24 pb-8.25 overflow-hidden"
       aria-label="Hero"
     >
       {/* ── Background image ─────────────────────────────────────────────── */}
