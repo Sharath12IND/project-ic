@@ -19,7 +19,7 @@ export function HackathonPreview() {
             className="inline-flex items-center gap-3"
             initial={{ opacity: 0, x: -20 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
           >
             <span className="h-px w-8 bg-[#5227FF]" />
             <span className="text-[#5227FF] text-sm font-bold tracking-[0.2em] uppercase">
@@ -31,7 +31,7 @@ export function HackathonPreview() {
             className="text-4xl md:text-5xl lg:text-7xl font-black text-black leading-[1.1] tracking-tight"
             initial={{ opacity: 0, y: 50, filter: 'blur(6px)' }}
             animate={isInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
+            transition={{ duration: 1.1, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
           >
             Code. Create. <br />
             <span>Dominate.</span>
@@ -41,7 +41,7 @@ export function HackathonPreview() {
             className="text-gray-800 text-lg md:text-xl leading-relaxed"
             initial={{ opacity: 0, y: 25 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.25, ease: 'easeOut' }}
+            transition={{ duration: 0.9, delay: 0.25, ease: 'easeOut' }}
           >
             Join 500+ top developers and designers in our flagship arena.
             Tackle real-world problem statements from tech giants, push your limits, and compete for massive prize pools over 36 adrenaline-fueled hours.
@@ -51,7 +51,7 @@ export function HackathonPreview() {
             className="grid grid-cols-2 gap-8 py-8 border-y border-gray-300"
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.35, ease: 'easeOut' }}
+            transition={{ duration: 0.9, delay: 0.35, ease: 'easeOut' }}
           >
             <div className="flex flex-col gap-2">
               <span className="text-4xl lg:text-6xl font-black text-black">₹5L+</span>
@@ -66,7 +66,7 @@ export function HackathonPreview() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.45, ease: 'easeOut' }}
+            transition={{ duration: 0.8, delay: 0.45, ease: 'easeOut' }}
           >
             <Link
               href="/hackathon"
@@ -83,7 +83,7 @@ export function HackathonPreview() {
           className="flex-1 w-full"
           initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
           animate={isInView ? { clipPath: 'inset(0% 0% 0% 0%)' } : {}}
-          transition={{ duration: 1, delay: 0.2, ease: [0.19, 1, 0.22, 1] }}
+          transition={{ duration: 1.3, delay: 0.2, ease: [0.19, 1, 0.22, 1] }}
         >
           <div className="relative aspect-4/3 lg:aspect-square w-full overflow-hidden shadow-2xl shadow-gray-200/50">
             <Image

@@ -41,15 +41,15 @@ function GridItem({ src }: { src: string }) {
   )
 }
 
-function GridText({ label, value, highlight = false }: { label: string; value: string; highlight?: boolean }) {
+function GridText({ label, value, highlight = false, baseSize = "11vw" }: { label: string; value: string; highlight?: boolean; baseSize?: string }) {
   return (
     <div
-      className="stats-text uppercase flex items-center justify-center gap-4 whitespace-nowrap z-0 relative pointer-events-none"
+      className="stats-text uppercase flex items-center justify-center gap-2 md:gap-4 whitespace-nowrap z-0 relative pointer-events-none"
       style={{
-        fontSize: 'clamp(3rem, 14vw, 10rem)',
-        lineHeight: 0.7,
+        fontSize: `clamp(1.5rem, ${baseSize}, 10rem)`,
+        lineHeight: 0.8,
         gridColumn: '1 / -1',
-        margin: '10vh 0',
+        margin: '15vh 0',
       }}
     >
       <span className={`word font-black ${highlight ? 'text-[#5227FF]' : 'text-white'}`}>{value}</span>
@@ -152,35 +152,39 @@ export function Stats() {
         with text interspersed that overlaps out of the bounds.
       */}
       <div 
-        className="w-full max-w-[300px] mx-auto grid grid-cols-2 gap-8 relative pb-24"
-        style={{ paddingTop: '20vh', marginTop: '10vh' }}
+        className="w-full max-w-[500px] lg:max-w-[700px] mx-auto grid grid-cols-2 gap-8 relative pb-24"
+        style={{ paddingTop: '20vh', marginTop: '10vh', marginBottom: '20vh' }}
       >
         <GridItem src={GRID_IMAGES[0]} />
         <GridItem src={GRID_IMAGES[1]} />
         <GridItem src={GRID_IMAGES[2]} />
-        
-        <GridText value="1000+" label="Innovators" />
-
         <GridItem src={GRID_IMAGES[3]} />
+        
+        <GridText value="1000+" label="Innovators" baseSize="8.5vw" />
+
         <GridItem src={GRID_IMAGES[4]} />
         <GridItem src={GRID_IMAGES[5]} />
-        
-        <GridText value="30+" label="Speakers" highlight />
-
         <GridItem src={GRID_IMAGES[6]} />
         <GridItem src={GRID_IMAGES[7]} />
+        
+        <GridText value="30+" label="Speakers" highlight baseSize="10vw" />
+
         <GridItem src={GRID_IMAGES[8]} />
-
-        <GridText value="50+" label="Booths" />
-
         <GridItem src={GRID_IMAGES[9]} />
         <GridItem src={GRID_IMAGES[10]} />
         <GridItem src={GRID_IMAGES[11]} />
 
-        <GridText value="10+" label="Tracks" highlight />
+        <GridText value="50+" label="Booths" baseSize="11vw" />
 
         <GridItem src={GRID_IMAGES[0]} />
         <GridItem src={GRID_IMAGES[1]} />
+        <GridItem src={GRID_IMAGES[2]} />
+        <GridItem src={GRID_IMAGES[3]} />
+
+        <GridText value="10+" label="Tracks" highlight baseSize="11vw" />
+
+        <GridItem src={GRID_IMAGES[4]} />
+        <GridItem src={GRID_IMAGES[5]} />
       </div>
     </section>
   )

@@ -21,14 +21,15 @@ export function CTA() {
           backgroundImage: "radial-gradient(circle at center, #5227ff 0%, transparent 60%)",
           backgroundSize: "100% 100%",
         }}
+        initial={{ scale: 0.5, opacity: 0.8 }}
         animate={{
-          scale: [1, 1.15, 1],
-          opacity: [0.08, 0.14, 0.08],
+          scale: 1.8,
+          opacity: 0,
         }}
         transition={{
-          duration: 4,
+          duration: 3,
           repeat: Infinity,
-          ease: "easeInOut",
+          ease: "linear",
         }}
       />
 
@@ -37,7 +38,7 @@ export function CTA() {
           className="inline-flex items-center gap-3"
           initial={{ opacity: 0, scaleX: 0 }}
           animate={isInView ? { opacity: 1, scaleX: 1 } : {}}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
         >
           <span className="h-px w-8 bg-[#5227FF]" />
           <span className="text-[#5227FF] text-sm font-bold tracking-[0.2em] uppercase">
@@ -50,7 +51,7 @@ export function CTA() {
           className="text-4xl md:text-6xl lg:text-7xl font-black text-black leading-tight tracking-tight"
           initial={{ opacity: 0, y: 50, filter: 'blur(8px)' }}
           animate={isInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
-          transition={{ duration: 0.8, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
+          transition={{ duration: 1.1, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
         >
           Ready to Shape the <br className="hidden md:block" />
           <motion.span
@@ -58,7 +59,7 @@ export function CTA() {
             initial={{ opacity: 0, scale: 0.5 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
             transition={{
-              duration: 0.6,
+              duration: 0.9,
               delay: 0.4,
               type: 'spring',
               stiffness: 180,
@@ -73,7 +74,7 @@ export function CTA() {
           className="text-xl md:text-2xl text-gray-700 max-w-2xl font-light"
           initial={{ opacity: 0, y: 25 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
+          transition={{ duration: 0.9, delay: 0.3, ease: 'easeOut' }}
         >
           Join thousands of innovators, creators, and industry leaders at India&apos;s premier tech summit.
         </motion.p>
@@ -82,7 +83,7 @@ export function CTA() {
           className="flex flex-col sm:flex-row gap-6 mt-6 w-full justify-center"
           initial={{ opacity: 0, scale: 0.85 }}
           animate={isInView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.5, type: 'spring', stiffness: 150, damping: 18 }}
+          transition={{ duration: 0.8, delay: 0.5, type: 'spring', stiffness: 150, damping: 18 }}
         >
           <Link
             href="/register"
@@ -98,7 +99,7 @@ export function CTA() {
           className="text-sm text-gray-500 mt-4 tracking-wide"
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.7 }}
+          transition={{ duration: 0.8, delay: 0.7 }}
         >
           Limited early-bird tickets available.
         </motion.p>

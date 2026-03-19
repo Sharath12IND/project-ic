@@ -21,7 +21,7 @@ export function AboutPreview() {
           className="inline-flex items-center gap-3"
           initial={{ opacity: 0, x: -20 }}
           animate={isInView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
         >
           <span className="h-px w-8 bg-[#5227FF]" />
           <span className="text-[#5227FF] text-sm font-bold tracking-[0.2em] uppercase">
@@ -33,7 +33,7 @@ export function AboutPreview() {
           className="text-3xl md:text-5xl lg:text-6xl font-black text-black leading-[1.1] tracking-tight"
           initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
           animate={isInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
+          transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
         >
           India&apos;s Premier Youth <br className="hidden md:block" />
           <span>
@@ -45,7 +45,7 @@ export function AboutPreview() {
           className="flex flex-col gap-6 mt-4 text-gray-800 text-lg leading-relaxed"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.25, ease: 'easeOut' }}
+          transition={{ duration: 0.9, delay: 0.25, ease: 'easeOut' }}
         >
           <p>
             Innovators Conclave 2026 is a premier platform bringing together student
@@ -64,7 +64,7 @@ export function AboutPreview() {
           className="mt-8 flex items-center gap-6"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.4, ease: 'easeOut' }}
+          transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
         >
           <Link
             href="/about"
@@ -84,7 +84,7 @@ export function AboutPreview() {
             className="relative aspect-video sm:aspect-4/5 w-full overflow-hidden group"
             initial={{ opacity: 0, x: -40, rotateY: 5 }}
             animate={isInView ? { opacity: 1, x: 0, rotateY: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.19, 1, 0.22, 1] }}
+            transition={{ duration: 1.1, delay: 0.2, ease: [0.19, 1, 0.22, 1] }}
           >
             <Image
               src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?q=80&w=800&auto=format&fit=crop"
@@ -108,7 +108,7 @@ export function AboutPreview() {
             className="relative aspect-video sm:aspect-4/5 w-full overflow-hidden group"
             initial={{ opacity: 0, x: 40, rotateY: -5 }}
             animate={isInView ? { opacity: 1, x: 0, rotateY: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.35, ease: [0.19, 1, 0.22, 1] }}
+            transition={{ duration: 1.1, delay: 0.35, ease: [0.19, 1, 0.22, 1] }}
           >
             <Image
               src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?q=80&w=800&auto=format&fit=crop"
@@ -130,7 +130,7 @@ export function AboutPreview() {
             className="bg-linear-to-br from-[#5227FF] to-[#3615b5] p-6 sm:p-8 flex flex-col justify-center gap-2 shadow-2xl border border-[#5227FF]/50 relative overflow-hidden group min-h-40 sm:min-h-auto"
             initial={{ opacity: 0, scale: 0.85 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 0.6, delay: 0.5, type: 'spring', stiffness: 150, damping: 18 }}
+            transition={{ duration: 0.9, delay: 0.5, type: 'spring', stiffness: 150, damping: 18 }}
           >
             <div className="absolute inset-0 opacity-0 group-hover:opacity-100 group-hover:bg-position-[100%_100%] transition-all duration-1000 ease-out" />
             <h4 className="text-4xl lg:text-5xl font-black text-white relative z-10">₹10L+</h4>

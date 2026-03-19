@@ -27,7 +27,7 @@ export default function PartnersPreview() {
             className="inline-flex items-center gap-3 mb-4"
             initial={{ opacity: 0, scaleX: 0 }}
             animate={isInView ? { opacity: 1, scaleX: 1 } : {}}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
           >
             <span className="h-px w-8 bg-[#5227FF]" />
             <span className="text-[#5227FF] text-sm font-bold tracking-[0.2em] uppercase">
@@ -39,7 +39,7 @@ export default function PartnersPreview() {
             className="text-3xl md:text-5xl lg:text-6xl font-black text-black leading-[1.1] tracking-tight"
             initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
             animate={isInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
+            transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
           >
             Supported by Giants
           </motion.h2>
@@ -47,7 +47,7 @@ export default function PartnersPreview() {
             className="text-gray-800 text-lg leading-relaxed mt-2"
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.2, ease: 'easeOut' }}
+            transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
           >
             Proudly supported by leading organizations committed to fostering innovation
           </motion.p>
@@ -57,7 +57,7 @@ export default function PartnersPreview() {
           className="w-full flex items-center h-32 md:h-40"
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.8, delay: 0.3 }}
+          transition={{ duration: 1.1, delay: 0.3 }}
         >
           <LogoLoop
             logos={logos}
@@ -75,7 +75,7 @@ export default function PartnersPreview() {
           className="mt-12 flex justify-center"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.5, ease: 'easeOut' }}
+          transition={{ duration: 0.8, delay: 0.5, ease: 'easeOut' }}
         >
           <Link
             href="/partners"

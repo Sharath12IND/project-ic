@@ -16,10 +16,14 @@ export default function Home() {
 
   // Lock scroll while intro is playing
   React.useEffect(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const lenis = (window as any).lenis
     if (!introDone) {
       document.body.style.overflow = 'hidden'
+      if (lenis) lenis.stop()
     } else {
       document.body.style.overflow = ''
+      if (lenis) lenis.start()
     }
   }, [introDone])
 

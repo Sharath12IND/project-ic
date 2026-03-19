@@ -57,7 +57,7 @@ export function Highlights() {
             className="inline-flex items-center gap-3"
             initial={{ opacity: 0, scaleX: 0 }}
             animate={headingInView ? { opacity: 1, scaleX: 1 } : {}}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
           >
             <span className="h-px w-8 bg-[#5227FF]" />
             <span className="text-[#5227FF] text-sm font-bold tracking-[0.2em] uppercase">
@@ -69,7 +69,7 @@ export function Highlights() {
             className="text-3xl md:text-5xl lg:text-6xl font-black text-black leading-[1.1] tracking-tight"
             initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
             animate={headingInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
+            transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
           >
             Glimpses of Impact
           </motion.h2>
@@ -77,7 +77,7 @@ export function Highlights() {
             className="text-gray-800 text-lg leading-relaxed mt-2"
             initial={{ opacity: 0, y: 20 }}
             animate={headingInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.2, ease: 'easeOut' }}
+            transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
           >
             Memorable moments and key achievements from previous editions that cement our position as India&apos;s premier conclave.
           </motion.p>
@@ -92,7 +92,7 @@ export function Highlights() {
               initial={{ opacity: 0, y: 60, rotateX: 15 }}
               animate={gridInView ? { opacity: 1, y: 0, rotateX: 0 } : {}}
               transition={{
-                duration: 0.7,
+                duration: 1.0,
                 delay: 0.1 * i,
                 ease: [0.19, 1, 0.22, 1],
               }}
@@ -112,7 +112,7 @@ export function Highlights() {
                 initial={{ opacity: 0, scale: 0.5 }}
                 animate={gridInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{
-                  duration: 0.4,
+                  duration: 0.7,
                   delay: 0.15 * i + 0.3,
                   type: 'spring',
                   stiffness: 200,
