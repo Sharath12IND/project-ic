@@ -41,9 +41,9 @@ export function Hero({ introDone = true }: { introDone?: boolean }) {
       {/* ── Background image ── */}
       <motion.div
         className="absolute inset-0 z-0 bg-black"
-        initial={{ scale: 1.08, opacity: 0 }}
-        animate={introDone ? { scale: 1, opacity: 1 } : { scale: 1.08, opacity: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
+        initial={{ scale: 1.08, opacity: 1 }}
+        animate={introDone ? { scale: 1, opacity: 1 } : { scale: 1.08, opacity: 1 }}
+        transition={{ duration: 4, ease: "easeOut" }}
       >
         <Image
           src={BG_IMAGE}

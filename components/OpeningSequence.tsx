@@ -15,7 +15,7 @@ export function OpeningSequence({ onComplete }: OpeningSequenceProps) {
     // We dismount it after it's done.
     const timer = setTimeout(() => {
       setShow(false)
-      setTimeout(onComplete, 800) // Wait for fade-out
+      onComplete() // Trigger Hero animation behind the fade out
     }, 4500)
     
     return () => clearTimeout(timer)

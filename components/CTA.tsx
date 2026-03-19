@@ -18,7 +18,7 @@ export function CTA() {
       <div
         className="absolute inset-0 z-0"
         style={{
-          background: "radial-gradient(125% 125% at 50% 10%, #f8f8f8 40%, #5227ff 100%)",
+          background: "radial-gradient(125% 125% at 50% 10%, #f8f8f8 40%, #5227FF 100%)",
         }}
       />
 

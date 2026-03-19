@@ -13,6 +13,7 @@ import { OpeningSequence } from '@/components/OpeningSequence'
 
 export default function Home() {
   const [introDone, setIntroDone] = useState(false)
+  const [introUnmount, setIntroUnmount] = useState(false)
 
   // Lock scroll while intro is playing
   React.useEffect(() => {
@@ -29,7 +30,10 @@ export default function Home() {
 
   return (
     <>
-      {!introDone && <OpeningSequence onComplete={() => setIntroDone(true)} />}
+      {!introUnmount && <OpeningSequence onComplete={() => {
+        setIntroDone(true)
+        setTimeout(() => setIntroUnmount(true), 1000)
+      }} />}
       <Hero introDone={introDone} />
       <Stats />
       <div className="bg-white w-full isolate relative">
