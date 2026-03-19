@@ -15,7 +15,7 @@ export function OpeningSequence({ onComplete }: OpeningSequenceProps) {
     // We dismount it after it's done.
     const timer = setTimeout(() => {
       setShow(false)
-      onComplete()
+      setTimeout(onComplete, 800) // Wait for fade-out
     }, 4500)
     
     return () => clearTimeout(timer)
@@ -51,7 +51,14 @@ export function OpeningSequence({ onComplete }: OpeningSequenceProps) {
   }
 
   return (
-    <div className={styles.container}>
+    <div 
+      className={styles.container}
+      style={{
+        opacity: show ? 1 : 0,
+        transition: 'opacity 0.5s ease-in-out',
+        pointerEvents: show ? 'auto' : 'none'
+      }}
+    >
       <div className={styles.phrasesContainer}>
         {renderPhrase("INNOVATORS", 0.2)}
         {renderPhrase("CONCLAVE", 1.5)}

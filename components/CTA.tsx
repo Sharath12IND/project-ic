@@ -14,22 +14,11 @@ export function CTA() {
       ref={sectionRef}
       className="bg-[#f8f8f8] py-24 px-6 md:px-12 w-full text-black overflow-hidden relative border-t border-gray-200"
     >
-      {/* Animated radial gradient pulse */}
-      <motion.div
-        className="absolute inset-0 opacity-10"
+      {/* Radial Gradient Background */}
+      <div
+        className="absolute inset-0 z-0"
         style={{
-          backgroundImage: "radial-gradient(circle at center, #5227ff 0%, transparent 60%)",
-          backgroundSize: "100% 100%",
-        }}
-        initial={{ scale: 0.5, opacity: 0.8 }}
-        animate={{
-          scale: 1.8,
-          opacity: 0,
-        }}
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-          ease: "linear",
+          background: "radial-gradient(125% 125% at 50% 10%, #f8f8f8 40%, #5227ff 100%)",
         }}
       />
 

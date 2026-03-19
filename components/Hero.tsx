@@ -35,19 +35,26 @@ export function Hero({ introDone = true }: { introDone?: boolean }) {
 
   return (
     <section
-      className="relative min-h-screen flex flex-col pt-24 pb-8.25 overflow-hidden"
+      className="relative min-h-screen flex flex-col pt-24 pb-8.25 overflow-hidden bg-black"
       aria-label="Hero"
     >
       {/* ── Background image ── */}
-      <Image
-        src={BG_IMAGE}
-        alt="Innovators Conclave 2026 — conference audience"
-        fill
-        priority
-        quality={90}
-        className="object-cover object-top scale-[1.02]"
-        sizes="100vw"
-      />
+      <motion.div
+        className="absolute inset-0 z-0 bg-black"
+        initial={{ scale: 1.08, opacity: 0 }}
+        animate={introDone ? { scale: 1, opacity: 1 } : { scale: 1.08, opacity: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      >
+        <Image
+          src={BG_IMAGE}
+          alt="Innovators Conclave 2026 — conference audience"
+          fill
+          priority
+          quality={90}
+          className="object-cover object-top"
+          sizes="100vw"
+        />
+      </motion.div>
 
       {/* ── Overlay ── */}
       <motion.div
