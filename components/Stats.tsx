@@ -1,118 +1,187 @@
 'use client'
 
-import React, { useRef, useEffect, useState } from 'react'
-import Image from 'next/image'
-import { motion, useInView } from 'motion/react'
+import React, { useRef, useEffect } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-const STATS = [
-  { label: 'Innovators', value: 1000, suffix: '+' },
-  { label: 'Speakers', value: 30, suffix: '+' },
-  { label: 'Exhibition Booths', value: 50, suffix: '+' },
-  { label: 'Hackathon Tracks', value: 10, suffix: '+' },
-]
+gsap.registerPlugin(ScrollTrigger)
 
 const GRID_IMAGES = Array.from({ length: 12 }, (_, i) => `/stats-images/${i + 1}.jpg`)
 
-// Animated counter hook
-function useCounter(target: number, isActive: boolean, duration = 1.8) {
-  const [count, setCount] = useState(0)
-
-  useEffect(() => {
-    if (!isActive) return
-    let start = 0
-    const startTime = performance.now()
-    const step = (now: number) => {
-      const elapsed = (now - startTime) / 1000
-      const progress = Math.min(elapsed / duration, 1)
-      // Ease out cubic
-      const eased = 1 - Math.pow(1 - progress, 3)
-      const current = Math.round(eased * target)
-      if (current !== start) {
-        start = current
-        setCount(current)
-      }
-      if (progress < 1) requestAnimationFrame(step)
-    }
-    requestAnimationFrame(step)
-  }, [isActive, target, duration])
-
-  return count
-}
-
-function StatItem({ stat, index, isInView }: { stat: typeof STATS[0]; index: number; isInView: boolean }) {
-  const count = useCounter(stat.value, isInView)
-
+function GridItem({ src }: { src: string }) {
   return (
-    <motion.div
-      className="flex flex-col items-center justify-center gap-2 relative z-10 w-full sm:w-auto flex-1 md:border-r last:border-0 border-gray-300"
-      initial={{ opacity: 0, y: 40 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{
-        duration: 0.6,
-        delay: 0.15 * index,
-        ease: [0.19, 1, 0.22, 1],
+    <figure
+      className="grid__item relative z-10 w-full"
+      style={{
+        margin: 0,
+        perspective: '800px',
+        willChange: 'transform, opacity',
       }}
     >
-      <h3 className="text-4xl md:text-5xl lg:text-7xl font-black text-[#111] tracking-tighter tabular-nums">
-        {count}{stat.suffix}
-      </h3>
-      <p className="text-sm md:text-base font-bold tracking-[0.15em] uppercase text-gray-500 text-center">
-        {stat.label}
-      </p>
-    </motion.div>
+      <div
+        className="grid__item-imgwrap relative w-full overflow-hidden rounded-[4px]"
+        style={{
+          aspectRatio: '1.2',
+          transformStyle: 'preserve-3d',
+          willChange: 'filter',
+        }}
+      >
+        <div
+          className="grid__item-img absolute top-[-10px] left-[-10px] w-[calc(100%+20px)] h-[calc(100%+20px)]"
+          style={{
+            backgroundImage: `url(${src})`,
+            backgroundSize: 'cover',
+            backgroundPosition: '50% 20%',
+            backfaceVisibility: 'hidden',
+            willChange: 'transform',
+          }}
+        />
+      </div>
+    </figure>
+  )
+}
+
+function GridText({ label, value, highlight = false }: { label: string; value: string; highlight?: boolean }) {
+  return (
+    <div
+      className="stats-text uppercase flex items-center justify-center gap-4 whitespace-nowrap z-0 relative pointer-events-none"
+      style={{
+        fontSize: 'clamp(3rem, 14vw, 10rem)',
+        lineHeight: 0.7,
+        gridColumn: '1 / -1',
+        margin: '10vh 0',
+      }}
+    >
+      <span className={`word font-black ${highlight ? 'text-[#5227FF]' : 'text-white'}`}>{value}</span>
+      <span className="word font-light tracking-tight text-white/90">{label}</span>
+    </div>
   )
 }
 
 export function Stats() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const isInView = useInView(sectionRef, { once: true, amount: 0.3 })
+  const containerRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (!containerRef.current) return
+
+    const ctx = gsap.context(() => {
+      // 1. Grid Image Animations
+      const gridImages = gsap.utils.toArray<HTMLElement>('.grid__item-imgwrap')
+
+      const isLeftSide = (element: HTMLElement) => {
+        const elementCenter = element.getBoundingClientRect().left + element.offsetWidth / 2
+        const viewportCenter = window.innerWidth / 2
+        return elementCenter < viewportCenter
+      }
+
+      gridImages.forEach((imageWrap) => {
+        const imgEl = imageWrap.querySelector('.grid__item-img') as HTMLElement
+        const leftSide = isLeftSide(imageWrap)
+
+        gsap.timeline({
+          scrollTrigger: {
+            trigger: imageWrap,
+            start: 'top bottom+=10%',
+            end: 'bottom top-=25%',
+            scrub: true,
+          }
+        })
+        .from(imageWrap, {
+          startAt: { filter: 'blur(0px) brightness(100%) contrast(100%)' },
+          z: 300,
+          rotateX: 70,
+          rotateZ: leftSide ? 5 : -5,
+          xPercent: leftSide ? -40 : 40,
+          skewX: leftSide ? -20 : 20,
+          yPercent: 100,
+          filter: 'blur(7px) brightness(0%) contrast(400%)',
+          ease: 'sine',
+        })
+        .to(imageWrap, {
+          z: 300,
+          rotateX: -50,
+          rotateZ: leftSide ? -1 : 1,
+          xPercent: leftSide ? -20 : 20,
+          skewX: leftSide ? 10 : -10,
+          filter: 'blur(4px) brightness(0%) contrast(500%)',
+          ease: 'sine.in',
+        })
+        .from(imgEl, {
+          scaleY: 1.8,
+          ease: 'sine',
+        }, 0)
+        .to(imgEl, {
+          scaleY: 1.8,
+          ease: 'sine.in'
+        }, '>')
+      })
+
+      // 2. Giant Text Animations
+      const textElements = gsap.utils.toArray<HTMLElement>('.stats-text')
+
+      textElements.forEach((textEl) => {
+        const words = textEl.querySelectorAll('.word')
+
+        gsap.timeline({
+          scrollTrigger: {
+            trigger: textEl,
+            start: 'top bottom',
+            end: 'center center-=25%',
+            scrub: true,
+          }
+        })
+        .from(words, {
+          ease: 'sine',
+          yPercent: 300,
+          autoAlpha: 0,
+          stagger: {
+            each: 0.04,
+            from: 'center'
+          }
+        })
+      })
+    }, containerRef)
+
+    return () => ctx.revert()
+  }, [])
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative z-20 w-full bg-[#f8f8f8] overflow-hidden"
-    >
-      {/* ── Image Grid Background ── */}
-      <div className="relative w-full py-16 md:py-24">
-        {/* Image mosaic grid behind stats */}
-        <div className="absolute inset-0 grid grid-cols-4 md:grid-cols-6 gap-1 opacity-[0.07]">
-          {GRID_IMAGES.map((src, i) => (
-            <motion.div
-              key={i}
-              className="relative aspect-square overflow-hidden"
-              initial={{ opacity: 0, scale: 0.6, rotateX: 25 }}
-              animate={isInView ? { opacity: 1, scale: 1, rotateX: 0 } : {}}
-              transition={{
-                duration: 0.8,
-                delay: 0.05 * i,
-                ease: [0.19, 1, 0.22, 1],
-              }}
-              style={{ perspective: '800px' }}
-            >
-              <Image
-                src={src}
-                alt=""
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 25vw, 16vw"
-                loading="lazy"
-              />
-            </motion.div>
-          ))}
-        </div>
+    <section ref={containerRef} className="relative w-full bg-[#000] overflow-hidden">
+      {/* 
+        The actual Staggered3DGrid class structure replicates a narrow dual-column grid
+        with text interspersed that overlaps out of the bounds.
+      */}
+      <div 
+        className="w-full max-w-[300px] mx-auto grid grid-cols-2 gap-8 relative pb-24"
+        style={{ paddingTop: '20vh', marginTop: '10vh' }}
+      >
+        <GridItem src={GRID_IMAGES[0]} />
+        <GridItem src={GRID_IMAGES[1]} />
+        <GridItem src={GRID_IMAGES[2]} />
+        
+        <GridText value="1000+" label="Innovators" />
 
-        {/* Stats content overlay */}
-        <div className="relative z-10 px-6 md:px-12 w-full max-w-7xl mx-auto">
-          <div className="flex flex-col sm:flex-row flex-wrap justify-between items-center gap-10 md:gap-4">
-            {STATS.map((stat, i) => (
-              <StatItem key={i} stat={stat} index={i} isInView={isInView} />
-            ))}
-          </div>
-        </div>
+        <GridItem src={GRID_IMAGES[3]} />
+        <GridItem src={GRID_IMAGES[4]} />
+        <GridItem src={GRID_IMAGES[5]} />
+        
+        <GridText value="30+" label="Speakers" highlight />
+
+        <GridItem src={GRID_IMAGES[6]} />
+        <GridItem src={GRID_IMAGES[7]} />
+        <GridItem src={GRID_IMAGES[8]} />
+
+        <GridText value="50+" label="Booths" />
+
+        <GridItem src={GRID_IMAGES[9]} />
+        <GridItem src={GRID_IMAGES[10]} />
+        <GridItem src={GRID_IMAGES[11]} />
+
+        <GridText value="10+" label="Tracks" highlight />
+
+        <GridItem src={GRID_IMAGES[0]} />
+        <GridItem src={GRID_IMAGES[1]} />
       </div>
-
-      {/* Bottom border */}
-      <div className="border-b border-gray-200" />
     </section>
   )
 }

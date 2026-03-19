@@ -30,7 +30,9 @@ const scaleIn = {
   visible: { opacity: 1, scale: 1, filter: "blur(0px)" },
 };
 
-export function Hero() {
+export function Hero({ introDone = true }: { introDone?: boolean }) {
+  const animateState = introDone ? "visible" : "hidden";
+
   return (
     <section
       className="relative min-h-screen flex flex-col pt-24 pb-8.25 overflow-hidden"
@@ -51,7 +53,7 @@ export function Hero() {
       <motion.div
         className="absolute inset-0"
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        animate={introDone ? { opacity: 1 } : { opacity: 0 }}
         transition={{ duration: 1.2, ease: "easeOut" }}
         style={{
           background:
@@ -66,7 +68,7 @@ export function Hero() {
         <motion.div
           variants={fadeIn}
           initial="hidden"
-          animate="visible"
+          animate={animateState}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
         >
           <span className="inline-flex text-center items-center gap-2 text-[0.6rem] sm:text-[0.7rem] font-bold tracking-[0.18em] uppercase text-white/55 border border-white/15 px-3.5 py-1.5">
@@ -84,7 +86,7 @@ export function Hero() {
             className="text-[2.5rem] sm:text-5xl md:text-6xl lg:text-[4.5rem] font-black leading-[0.92] tracking-[-1px] md:tracking-[2px] text-white uppercase"
             variants={fadeUp}
             initial="hidden"
-            animate="visible"
+            animate={animateState}
             transition={{ duration: 0.7, delay: 0.4, ease: [0.19, 1, 0.22, 1] }}
           >
             Innovators Conclave
@@ -92,7 +94,7 @@ export function Hero() {
               className="text-[#5227FF] ml-3 md:ml-5 inline-block"
               variants={scaleIn}
               initial="hidden"
-              animate="visible"
+              animate={animateState}
               transition={{
                 duration: 0.6,
                 delay: 0.7,
@@ -109,7 +111,7 @@ export function Hero() {
             className="text-base sm:text-2xl md:text-3xl lg:text-4xl tracking-normal text-white/60 mt-1"
             variants={fadeUp}
             initial="hidden"
-            animate="visible"
+            animate={animateState}
             transition={{ duration: 0.6, delay: 0.9, ease: "easeOut" }}
           >
             Where Innovation Meets Impact
@@ -121,7 +123,7 @@ export function Hero() {
           className="text-md sm:text-lg md:text-xl max-w-2xl text-center leading-relaxed text-white/50"
           variants={fadeUp}
           initial="hidden"
-          animate="visible"
+          animate={animateState}
           transition={{ duration: 0.6, delay: 1.1, ease: "easeOut" }}
         >
           Join the most influential innovators and entrepreneurs at India&apos;s
@@ -133,7 +135,7 @@ export function Hero() {
           className="flex flex-col items-center gap-2.5"
           variants={fadeUp}
           initial="hidden"
-          animate="visible"
+          animate={animateState}
           transition={{ duration: 0.5, delay: 1.3, ease: "easeOut" }}
         >
           <p className="text-[0.8rem] sm:text-[0.65rem] font-bold tracking-[0.22em] uppercase text-white/35">
@@ -145,7 +147,7 @@ export function Hero() {
                 key={i}
                 className="relative h-7 w-24 sm:h-9 sm:w-32 md:h-16 md:w-42 opacity-65 hover:opacity-100 transition-opacity duration-200"
                 initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 0.65, y: 0 }}
+                animate={introDone ? { opacity: 0.65, y: 0 } : { opacity: 0, y: 10 }}
                 transition={{ duration: 0.4, delay: 1.4 + i * 0.1, ease: "easeOut" }}
                 whileHover={{ opacity: 1 }}
               >
@@ -165,7 +167,7 @@ export function Hero() {
           className="w-10 h-px bg-white/45"
           aria-hidden="true"
           initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
+          animate={introDone ? { scaleX: 1 } : { scaleX: 0 }}
           transition={{ duration: 0.5, delay: 1.6, ease: "easeOut" }}
         />
 
@@ -174,7 +176,7 @@ export function Hero() {
           className="flex justify-center items-center gap-2 text-xs sm:text-sm text-white/75 font-medium tracking-wide"
           variants={fadeUp}
           initial="hidden"
-          animate="visible"
+          animate={animateState}
           transition={{ duration: 0.5, delay: 1.7, ease: "easeOut" }}
         >
           <MapPinIcon size={13} className="shrink-0 opacity-75" aria-hidden="true" />
@@ -186,7 +188,7 @@ export function Hero() {
         <motion.div
           className="flex justify-center"
           initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
+          animate={introDone ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.85 }}
           transition={{ duration: 0.5, delay: 1.9, type: "spring", stiffness: 200, damping: 20 }}
         >
           <Link
