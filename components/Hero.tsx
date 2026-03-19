@@ -82,11 +82,7 @@ export function Hero({ introDone = true }: { introDone?: boolean }) {
           animate={animateState}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
         >
-          <span className="inline-flex text-center items-center gap-2 text-[0.6rem] sm:text-[0.7rem] font-bold tracking-[0.18em] uppercase text-white/55 border border-white/15 px-3.5 py-1.5">
-            <span
-              className="w-1.5 h-1.5 rounded-full bg-[#5227FF] shrink-0"
-              aria-hidden="true"
-            />
+          <span className="inline-flex text-center items-center gap-2 text-[0.6rem] sm:text-[0.7rem] font-bold tracking-[0.4em] uppercase text-white/55 px-3.5 py-1.5">
             India&apos;s Premier Youth Innovation Summit
           </span>
         </motion.div>
