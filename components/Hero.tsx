@@ -38,36 +38,40 @@ export function Hero({ introDone = true }: { introDone?: boolean }) {
       className="relative min-h-screen flex flex-col pt-24 pb-8.25 overflow-hidden bg-black"
       aria-label="Hero"
     >
-      {/* ── Background image ── */}
+      {/* ── Background image + Overlay ── */}
       <motion.div
         className="absolute inset-0 z-0 bg-black"
-        initial={{ scale: 1.08, opacity: 1 }}
-        animate={introDone ? { scale: 1, opacity: 1 } : { scale: 1.08, opacity: 1 }}
-        transition={{ duration: 4, ease: "easeOut" }}
-      >
-        <Image
-          src={BG_IMAGE}
-          alt="Innovators Conclave 2026 — conference audience"
-          fill
-          priority
-          quality={90}
-          className="object-cover object-top"
-          sizes="100vw"
-        />
-      </motion.div>
-
-      {/* ── Overlay ── */}
-      <motion.div
-        className="absolute inset-0"
         initial={{ opacity: 0 }}
         animate={introDone ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: 1.2, ease: "easeOut" }}
-        style={{
-          background:
-            "linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.75) 35%, rgba(0,0,0,0.35) 65%, rgba(0,0,0,0.15) 100%)",
-        }}
-        aria-hidden="true"
-      />
+        transition={{ duration: 1.5, ease: "easeOut" }}
+      >
+        <motion.div
+          className="absolute inset-0"
+          initial={{ scale: 1.08 }}
+          animate={introDone ? { scale: 1 } : { scale: 1.08 }}
+          transition={{ duration: 3.5, ease: "easeOut" }}
+        >
+          <Image
+            src={BG_IMAGE}
+            alt="Innovators Conclave 2026 — conference audience"
+            fill
+            priority
+            quality={90}
+            className="object-cover object-top"
+            sizes="100vw"
+          />
+        </motion.div>
+
+        {/* ── Overlay ── */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.75) 35%, rgba(0,0,0,0.35) 65%, rgba(0,0,0,0.15) 100%)",
+          }}
+          aria-hidden="true"
+        />
+      </motion.div>
 
       {/* ── Content ── */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center gap-5 md:gap-7 w-full max-w-7xl mx-auto px-8 md:px-14 py-10">
