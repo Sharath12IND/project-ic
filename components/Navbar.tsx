@@ -42,12 +42,25 @@ const MENU_COLORS = ['#0d0d1a', '#1a0a3d', '#2d1b69', ACCENT]
 
 export function Navbar() {
   const pathname = usePathname()
+  const [scrolled, setScrolled] = React.useState(false)
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50)
+    onScroll() // check on mount
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
     <>
       {/* ─── Desktop Navbar (md+) ──────────────────────────────────────────── */}
       <header
-        className="fixed top-0 inset-x-0 z-50 hidden md:flex items-center justify-between px-12 py-3 bg-black border-b border-white/10"
+        className={[
+          'fixed top-0 inset-x-0 z-50 hidden md:flex items-center justify-between px-12 py-3 transition-all duration-500',
+          scrolled
+            ? 'bg-black/80 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20'
+            : 'bg-transparent border-b border-transparent',
+        ].join(' ')}
         aria-label="Main navigation"
       >
         {/* Logo */}
