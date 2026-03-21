@@ -1,5 +1,4 @@
-import { AboutHero } from '@/components/about/AboutHero'
-import { AboutOverview } from '@/components/about/AboutOverview'
+import { AboutHeroOverview } from '@/components/about/AboutHeroOverview'
 import { WhoShouldAttend } from '@/components/about/WhoShouldAttend'
 import { WhyAttend } from '@/components/about/WhyAttend'
 import { EventTimeline } from '@/components/about/EventTimeline'
@@ -13,8 +12,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-between w-full">
-      <AboutHero />
-      <AboutOverview />
+      <AboutHeroOverview />
       <WhoShouldAttend />
       <WhyAttend />
       <EventTimeline />

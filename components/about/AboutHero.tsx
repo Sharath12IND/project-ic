@@ -1,7 +1,6 @@
 'use client'
 
 import { motion } from 'motion/react'
-import Image from 'next/image'
 
 export function AboutHero() {
   return (
@@ -22,7 +21,7 @@ export function AboutHero() {
            transition={{ duration: 1, ease: 'easeOut' }}
            className="px-6 py-2 rounded-full border border-white/20 bg-white/5 backdrop-blur-md"
         >
-           <span className="text-white font-bold tracking-[0.3em] uppercase text-sm md:text-base">5th Edition • 2026</span>
+           <span className="text-white font-bold tracking-[0.3em] uppercase text-sm md:text-base">6th Edition • 2026</span>
         </motion.div>
 
         {/* Massive Animated Typography */}

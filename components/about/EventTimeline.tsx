@@ -1,7 +1,6 @@
 'use client'
 
 import { useRef } from 'react'
-import { CalendarDays, Code, Trophy } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -14,21 +13,18 @@ const PROGRAM = [
   {
     day: 'Day 1',
     date: 'Oct 25, 2026',
-    icon: CalendarDays,
     title: 'Kickoff & Ideation',
     desc: 'Attend the opening ceremony, receive problem statements, firm up your teams, and begin intensive brainstorming with direct mentor guidance.',
   },
   {
     day: 'Day 2',
     date: 'Oct 26, 2026',
-    icon: Code,
     title: 'Development & Mentorship',
     desc: 'Deep immersive work on developing your solution. Benefit from continuous mentor support, expert technical workshops, and progress check-ins.',
   },
   {
     day: 'Day 3',
     date: 'Oct 27, 2026',
-    icon: Trophy,
     title: 'Pitch & Awards',
     desc: 'Complete your project, refine your presentation, and pitch your solution to the judges for evaluation, seed capital awards, and incubation offers.',
   },
@@ -92,43 +88,34 @@ export function EventTimeline() {
           {/* Timeline Nodes */}
           <div className="flex flex-col gap-16 relative z-20">
             {PROGRAM.map((item, i) => {
-              const Icon = item.icon
               const isEven = i % 2 === 0
-
               return (
-                <div key={i} className={`timeline-item flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-0 w-full ${isEven ? 'md:flex-row-reverse' : ''}`}>
+                <div key={i} className={`timeline-item flex flex-col md:flex-row items-start md:items-center w-full`}>
                   
-                  {/* Outer Content Area (Space for desktop layout matching) */}
-                  <div className={`hidden md:block md:w-1/2 ${isEven ? 'pr-12 text-right' : 'pl-12 text-left'}`}>
-                     <div className="flex flex-col gap-2">
-                        <span className="text-brand font-bold uppercase tracking-wider text-sm">{item.date}</span>
-                        <h3 className="text-2xl font-black text-black">{item.title}</h3>
-                        <p className="text-gray-600 leading-relaxed mt-1">{item.desc}</p>
-                     </div>
+                  {/* Left Side (Desktop Only) */}
+                  <div className={`hidden md:flex flex-col justify-center flex-1 ${isEven ? 'items-end text-right pr-12' : 'invisible'}`}>
+                     {isEven && (
+                       <div className="max-w-md">
+                         <span className="text-brand font-bold uppercase tracking-wider text-sm">{item.date}</span>
+                         <h3 className="text-2xl font-black text-black">{item.title}</h3>
+                         <p className="text-gray-600 leading-relaxed mt-1">{item.desc}</p>
+                       </div>
+                     )}
                   </div>
 
                   {/* Center Node */}
-                  <div className="absolute left-0 md:static md:w-auto flex justify-center w-[50px] md:px-6">
-                    <div className="w-12 h-12 rounded-full bg-white border-2 border-brand shadow-lg flex items-center justify-center relative z-20">
-                      <Icon size={20} className="text-brand" />
+                  <div className="absolute left-0 md:static md:w-auto flex justify-center w-[50px] shrink-0 md:px-6">
+                    <div className="w-12 h-12 bg-white border-2 border-brand shadow-sm flex items-center justify-center relative z-20">
+                      <span className="font-bold text-brand uppercase tracking-widest text-[10px]">D{i + 1}</span>
                     </div>
                   </div>
 
-                  {/* Mobile Content Area (Also functions as desktop right-side) */}
-                  <div className={`ml-16 md:ml-0 md:w-1/2 ${isEven ? 'md:hidden' : 'pr-12'}`}>
-                    <div className="flex flex-col gap-2">
-                        <span className="text-brand font-bold uppercase tracking-wider text-sm">{isEven ? item.date : ''}{!isEven && <span className="md:hidden">{item.date}</span>}</span>
-                        <h3 className="text-2xl font-black text-black">{isEven ? item.title : ''}{!isEven && <span className="md:hidden">{item.title}</span>}</h3>
-                        <p className="text-gray-600 leading-relaxed mt-1">{isEven ? item.desc : ''}{!isEven && <span className="md:hidden">{item.desc}</span>}</p>
-                        
-                        {/* Hidden text for symmetry on desktop so nothing renders here if not mobile and even */}
-                        {!isEven && (
-                          <div className="hidden md:flex flex-col gap-2">
-                            <span className="text-brand font-bold uppercase tracking-wider text-sm">{item.date}</span>
-                            <h3 className="text-2xl font-black text-black">{item.title}</h3>
-                            <p className="text-gray-600 leading-relaxed mt-1">{item.desc}</p>
-                          </div>
-                        )}
+                  {/* Right Side (Desktop + Mobile) */}
+                  <div className="flex-1 ml-16 md:ml-0 md:pl-6 flex flex-col justify-center">
+                    <div className={`max-w-md ${isEven ? 'md:hidden' : ''}`}>
+                         <span className="text-brand font-bold uppercase tracking-wider text-sm">{item.date}</span>
+                         <h3 className="text-2xl font-black text-black">{item.title}</h3>
+                         <p className="text-gray-600 leading-relaxed mt-1">{item.desc}</p>
                     </div>
                   </div>
 

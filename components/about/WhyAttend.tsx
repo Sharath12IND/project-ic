@@ -2,48 +2,39 @@
 
 import { motion, useInView } from 'motion/react'
 import { useRef } from 'react'
-import { TrendingUp, Users, BookOpen, MessageSquare, Lightbulb, Target, Store, Rocket } from 'lucide-react'
 
 const REASONS = [
   {
     title: 'Market Trends',
     desc: 'Gain valuable insights into emerging market trends and industry-specific forecasts from leading experts and thought leaders.',
-    icon: TrendingUp,
   },
   {
     title: 'Networking',
     desc: 'Connect with 1000+ innovators, industry leaders, investors, and potential business partners from across various sectors.',
-    icon: Users,
   },
   {
     title: 'Knowledge',
     desc: 'Learn from 45+ industry-leading speakers sharing their expertise, insights, and success stories through keynotes and workshops.',
-    icon: BookOpen,
   },
   {
     title: 'Panels',
     desc: 'Engage with thought-provoking panel discussions featuring diverse perspectives on critical business challenges and opportunities.',
-    icon: MessageSquare,
   },
   {
     title: 'Innovation',
     desc: 'Discover cutting-edge technologies, innovative business models, and disruptive strategies that are reshaping industries.',
-    icon: Lightbulb,
   },
   {
     title: 'Opportunities',
     desc: 'Explore business development, investment, and partnership opportunities through structured networking sessions and exhibits.',
-    icon: Target,
   },
   {
     title: 'Exhibition',
     desc: 'Visit 50+ exhibition booths showcasing innovative products, services, and solutions from leading companies and startups.',
-    icon: Store,
   },
   {
     title: 'Inspiration',
     desc: 'Get inspired by success stories, case studies, and visionary ideas that can help you transform your business approach.',
-    icon: Rocket,
   },
 ]
 
@@ -59,12 +50,10 @@ const containerVariants = {
 }
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.95 },
+  hidden: { opacity: 0 },
   visible: { 
     opacity: 1, 
-    y: 0, 
-    scale: 1,
-    transition: { type: 'spring' as const, stiffness: 100, damping: 20 }
+    transition: { duration: 0.5 }
   },
 }
 
@@ -74,7 +63,7 @@ export function WhyAttend() {
 
   return (
     <section ref={sectionRef} className="bg-surface py-24 px-6 md:px-12 w-full border-y border-gray-200">
-      <div className="max-w-[93%] mx-auto flex flex-col gap-16">
+      <div className="max-w-[93%] mx-auto flex flex-col">
         
         {/* Header */}
         <motion.div 
@@ -84,47 +73,38 @@ export function WhyAttend() {
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <span className="text-brand text-sm font-bold tracking-[0.2em] uppercase">Why Attend</span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-black leading-tight tracking-tight">
+          <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black leading-tight tracking-tighter">
             Expand Your Horizon
           </h2>
-          <p className="text-gray-600 text-lg md:text-xl leading-relaxed mt-2">
+          <p className="text-gray-600 text-lg md:text-xl leading-relaxed mt-2 max-w-2xl px-4">
             Innovators Conclave 2026 offers unprecedented access to the ideas, people, and technologies shaping the future.
           </p>
         </motion.div>
 
-        {/* 8-Point Masonry / Grid */}
+        {/* 8-Point Sharp Grid */}
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-l border-gray-200 mt-16"
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
-          {REASONS.map((item, i) => {
-            const Icon = item.icon
-            return (
-              <motion.div 
-                key={i} 
-                variants={itemVariants}
-                className="group relative bg-white border border-gray-100 p-8 flex flex-col gap-5 hover:shadow-2xl transition-all duration-300 overflow-hidden"
-              >
-                {/* Background Hover Effect */}
-                <div className="absolute inset-0 bg-gradient-to-br from-brand/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
-                {/* Icon */}
-                <div className="w-12 h-12 rounded-xl bg-surface-hover flex items-center justify-center text-brand group-hover:scale-110 transition-transform duration-300 relative z-10">
-                  <Icon size={24} strokeWidth={1.5} />
-                </div>
-                
-                {/* Content */}
-                <div className="flex flex-col gap-2 relative z-10">
-                  <h3 className="text-xl font-bold text-black">{item.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              </motion.div>
-            )
-          })}
+          {REASONS.map((item, i) => (
+            <motion.div 
+              key={i} 
+              variants={itemVariants}
+              className="bg-white border-b border-r border-gray-200 p-8 flex flex-col gap-6 group hover:bg-brand transition-colors duration-500"
+            >
+              <span className="text-4xl font-black text-gray-200 group-hover:text-white/30 transition-colors duration-500">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div className="flex flex-col gap-3">
+                <h3 className="text-xl font-bold text-black group-hover:text-white transition-colors duration-500">{item.title}</h3>
+                <p className="text-gray-500 text-sm leading-relaxed group-hover:text-white/80 transition-colors duration-500">
+                  {item.desc}
+                </p>
+              </div>
+            </motion.div>
+          ))}
         </motion.div>
 
       </div>
