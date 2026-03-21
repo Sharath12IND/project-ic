@@ -106,13 +106,13 @@ export function AboutHeroOverview() {
 
     // Sub-timeline: Grid Zoom
     const zoomTimeline = gsap.timeline({ defaults: { duration: 1, ease: "power3.inOut" } })
-    zoomTimeline.to(grid, { scale: 2.05 })
-    zoomTimeline.to(columns[0], { xPercent: -40 }, "<")
-    zoomTimeline.to(columns[2], { xPercent: 40 }, "<")
+    zoomTimeline.to(grid, { scale: 2.8 })
+    zoomTimeline.to(columns[0], { xPercent: -45 }, "<")
+    zoomTimeline.to(columns[2], { xPercent: 45 }, "<")
     zoomTimeline.to(
         columns[1],
         {
-            yPercent: (index) => (index < Math.floor(columns[1].length / 2) ? -1 : 1) * 40,
+            yPercent: (index) => (index < Math.floor(columns[1].length / 2) ? -1 : 1) * 45,
             duration: 0.5,
             ease: "power1.inOut",
         },
@@ -184,7 +184,7 @@ export function AboutHeroOverview() {
           >
             Join the most influential innovators and entrepreneurs at India&apos;s premier platform for youth-led innovation.
           </motion.p>
-          
+
         </div>
       </section>
 
@@ -199,23 +199,10 @@ export function AboutHeroOverview() {
             </h2>
             
             <div ref={descRef} className="content__description flex flex-col items-center mt-8 space-y-8">
-              <p className="max-w-[455px] text-sm md:text-base leading-relaxed text-gray-700 uppercase font-medium">
+              <p className="max-w-[600px] text-sm md:text-base leading-relaxed text-gray-700 uppercase font-medium">
                 Innovators Conclave 2026 is a movement connecting student innovators to solve real-world challenges, launch disruptive ideas, and connect directly with mentors and investors.
               </p>
-              <div className="flex gap-4 md:gap-12 text-black pt-4">
-                <div className="flex flex-col items-center">
-                   <span className="text-3xl md:text-5xl font-black">1000+</span>
-                   <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-brand mt-1">Innovators</span>
-                </div>
-                <div className="flex flex-col items-center">
-                   <span className="text-3xl md:text-5xl font-black">30+</span>
-                   <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-brand mt-1">Speakers</span>
-                </div>
-                <div className="flex flex-col items-center">
-                   <span className="text-3xl md:text-5xl font-black">50+</span>
-                   <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-brand mt-1">Booths</span>
-                </div>
-              </div>
+
             </div>
           </div>
 
