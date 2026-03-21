@@ -12,7 +12,7 @@ export function CTA() {
   return (
     <section
       ref={sectionRef}
-      className="bg-[#f8f8f8] py-24 px-6 md:px-12 w-full text-black overflow-hidden relative border-t border-gray-200"
+      className="bg-surface py-24 px-6 md:px-12 w-full text-black overflow-hidden relative border-t border-gray-200"
     >
       {/* Radial Gradient Background */}
       <div
@@ -29,11 +29,11 @@ export function CTA() {
           animate={isInView ? { opacity: 1, scaleX: 1 } : {}}
           transition={{ duration: 0.8, ease: 'easeOut' }}
         >
-          <span className="h-px w-8 bg-[#5227FF]" />
-          <span className="text-[#5227FF] text-sm font-bold tracking-[0.2em] uppercase">
+          <span className="h-px w-8 bg-brand" />
+          <span className="text-brand text-sm font-bold tracking-[0.2em] uppercase">
             Don&apos;t Miss Out
           </span>
-          <span className="h-px w-8 bg-[#5227FF]" />
+          <span className="h-px w-8 bg-brand" />
         </motion.div>
 
         <motion.h2
@@ -44,7 +44,7 @@ export function CTA() {
         >
           Ready to Shape the <br className="hidden md:block" />
           <motion.span
-            className="text-[#5227FF] tracking-normal uppercase inline-block"
+            className="text-brand tracking-normal uppercase inline-block"
             initial={{ opacity: 0, scale: 0.5 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
             transition={{
@@ -76,7 +76,7 @@ export function CTA() {
         >
           <Link
             href="/register"
-            className="inline-flex flex-row items-center justify-center gap-3 bg-[#5227FF] hover:bg-[#3615b5] text-white text-base font-black tracking-widest uppercase px-10 py-5 transition-colors duration-300 group"
+            className="inline-flex flex-row items-center justify-center gap-3 bg-brand hover:bg-brand-hover text-white text-base font-black tracking-widest uppercase px-10 py-5 transition-colors duration-300 group"
           >
             <Ticket size={20} />
             Get Your Pass

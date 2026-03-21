@@ -5,6 +5,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-brand: #5227FF;
+  --color-brand-hover: #3615b5;
+  --color-surface: #f8f8f8;
+  --color-surface-hover: #f0f0f4;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);

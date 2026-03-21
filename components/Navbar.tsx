@@ -33,7 +33,7 @@ const SOCIAL_ITEMS: StaggeredMenuSocialItem[] = [
 ]
 
 // Shared accent — single source of truth for both navbars
-const ACCENT = '#5227FF'
+const ACCENT = 'var(--color-brand)'
 
 // Gradient layers for the StaggeredMenu slide-in panel
 const MENU_COLORS = ['#0d0d1a', '#1a0a3d', '#2d1b69', ACCENT]
@@ -129,7 +129,7 @@ export function Navbar() {
           className={[
             'inline-flex items-center justify-center shrink-0',
             'rounded-xs px-5 py-2.5 text-[0.75rem] font-bold tracking-widest uppercase',
-            'bg-[#5227FF] text-white',
+            'bg-brand text-white',
             'hover:opacity-85 active:scale-95',
             'transition-all duration-200',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',

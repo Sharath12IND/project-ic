@@ -23,7 +23,7 @@ export function Footer() {
           <div className="flex flex-col items-start gap-6">
             <Link
               href="/"
-              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5227FF] rounded-sm"
+              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
             >
               <Image
                 src="/logo.png"
@@ -37,13 +37,13 @@ export function Footer() {
               India&apos;s premier platform bringing together student innovators, entrepreneurs, and change-makers from across the country.
             </p>
             <div className="flex items-center gap-8 mt-4">
-              <a href="#" className="text-white/40 hover:text-[#5227FF] transition-colors duration-200">
+              <a href="#" className="text-white/40 hover:text-brand transition-colors duration-200">
                 <Instagram size={24} />
               </a>
-              <a href="#" className="text-white/40 hover:text-[#5227FF] transition-colors duration-200">
+              <a href="#" className="text-white/40 hover:text-brand transition-colors duration-200">
                 <Linkedin size={24} />
               </a>
-              <a href="#" className="text-white/40 hover:text-[#5227FF] transition-colors duration-200">
+              <a href="#" className="text-white/40 hover:text-brand transition-colors duration-200">
                 <Twitter size={24} />
               </a>
             </div>
@@ -74,20 +74,20 @@ export function Footer() {
             </h4>
             <div className="flex flex-col gap-5 text-white/80 text-[15px] font-medium">
               <div className="flex items-start gap-3">
-                <Phone size={18} className="text-[#5227FF] mt-0.5 shrink-0" />
+                <Phone size={18} className="text-brand mt-0.5 shrink-0" />
                 <div className="flex flex-col gap-1">
                   <a href="tel:+918008270087" className="hover:text-white transition-colors">+91 8008270087</a>
                   <a href="tel:+918884756333" className="hover:text-white transition-colors">+91 8884756333</a>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <Mail size={18} className="text-[#5227FF] shrink-0" />
+                <Mail size={18} className="text-brand shrink-0" />
                 <a href="mailto:secretariat@innovatorsconclave.org.in" className="hover:text-white transition-colors break-all">
                   secretariat@innovatorsconclave.org.in
                 </a>
               </div>
               <div className="flex items-center gap-3">
-                <MapPin size={18} className="text-[#5227FF] shrink-0" />
+                <MapPin size={18} className="text-brand shrink-0" />
                 <span>Hyderabad, India</span>
               </div>
             </div>
@@ -105,12 +105,12 @@ export function Footer() {
               <input 
                 type="email" 
                 placeholder="Enter your email" 
-                className="w-full bg-[#111111] border border-white/5 px-4 py-3.5 text-sm text-white focus:outline-none focus:border-[#5227FF] transition-colors"
+                className="w-full bg-[#111111] border border-white/5 px-4 py-3.5 text-sm text-white focus:outline-none focus:border-brand transition-colors"
                 required 
               />
               <button 
                 type="submit" 
-                className="inline-flex flex-row items-center justify-center gap-3 bg-[#5227FF] hover:bg-[#3615b5] text-white text-base font-black tracking-widest uppercase px-10 py-3 transition-colors duration-300 group cursor-pointer"
+                className="inline-flex flex-row items-center justify-center gap-3 bg-brand hover:bg-brand-hover text-white text-base font-black tracking-widest uppercase px-10 py-3 transition-colors duration-300 group cursor-pointer"
               >
                 Subscribe
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform duration-200" />
@@ -134,8 +134,8 @@ export function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium tracking-wider text-white/40">
           <p>© {new Date().getFullYear()} Innovators Conclave. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-[#5227FF] transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-[#5227FF] transition-colors">Terms of Service</Link>
+            <Link href="/privacy" className="hover:text-brand transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-brand transition-colors">Terms of Service</Link>
           </div>
         </div>
 
