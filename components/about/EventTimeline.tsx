@@ -68,7 +68,7 @@ export function EventTimeline() {
   }, { scope: container })
 
   return (
-    <section className="bg-[#f8f8f8] py-24 px-6 md:px-12 w-full border-y border-gray-200">
+    <section className="bg-white py-24 px-6 md:px-12 w-full border-y border-gray-200">
       <div className="max-w-4xl mx-auto flex flex-col gap-16">
         
         {/* Header */}
@@ -122,9 +122,9 @@ export function EventTimeline() {
                   </div>
 
                   {/* Center Node */}
-                  <div className="absolute left-0 md:static md:w-auto flex justify-center w-[50px] shrink-0 md:px-6">
-                    <div className="w-12 h-12 bg-white border-2 border-brand shadow-sm flex items-center justify-center relative z-20">
-                      <span className="font-bold text-brand uppercase tracking-widest text-[10px]">D{i + 1}</span>
+                  <div className={`absolute left-0 md:static md:w-auto flex justify-center w-[50px] shrink-0 md:px-6 ${isEven ? '-ml-6' : 'ml-6'}`}>
+                    <div className="w-12 h-12 bg-brand shadow-sm flex items-center justify-center relative z-20">
+                      <span className="font-bold text-white uppercase tracking-widest text-[10px]">Day {i + 1}</span>
                     </div>
                   </div>
 

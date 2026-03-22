@@ -13,9 +13,6 @@ export function Venue() {
     <section ref={sectionRef} className="bg-[#f8f8f8] py-24 px-6 md:px-12 w-full text-black">
       <div className="max-w-[93%] mx-auto flex flex-col gap-16 lg:gap-24">
         
-        {/* Top Divider Pattern (Matches Home) */}
-        <div className="w-full h-px bg-gray-200" />
-        
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
         
         {/* Content */}
