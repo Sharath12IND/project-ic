@@ -43,7 +43,7 @@ const itemVariants = {
   visible: { 
     opacity: 1, 
     y: 0, 
-    transition: { duration: 0.6, ease: 'easeOut' }
+    transition: { duration: 0.6, ease: 'easeOut' as const }
   },
 }
 
@@ -52,8 +52,8 @@ export function WhoShouldAttend() {
   const isInView = useInView(sectionRef, { once: true, amount: 0.15 })
 
   return (
-    <section ref={sectionRef} className="bg-black py-24 px-6 md:px-12 w-full text-white">
-      <div className="max-w-[93%] mx-auto flex flex-col">
+    <section ref={sectionRef} className="relative z-30 -mt-[100vh] bg-black py-24 px-6 md:px-12 w-full text-white">
+      <div className="max-w-[93%] mx-auto flex flex-col pt-12">
         
         {/* Header Content */}
         <motion.div 

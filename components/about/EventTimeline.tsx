@@ -47,8 +47,8 @@ export function EventTimeline() {
     })
 
     // Timeline items pop in sequentially as they enter the viewport
-    const cards = gsap.utils.toArray('.timeline-item')
-    cards.forEach((card: any) => {
+    const cards = gsap.utils.toArray('.timeline-item') as HTMLElement[]
+    cards.forEach((card) => {
       gsap.from(card, {
         opacity: 0,
         y: 60,

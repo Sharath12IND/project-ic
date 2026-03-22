@@ -10,8 +10,13 @@ export function Venue() {
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 })
 
   return (
-    <section ref={sectionRef} className="bg-black py-24 px-6 md:px-12 w-full text-white border-y border-white/10">
-      <div className="max-w-[93%] mx-auto flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
+    <section ref={sectionRef} className="bg-[#f8f8f8] py-24 px-6 md:px-12 w-full text-black">
+      <div className="max-w-[93%] mx-auto flex flex-col gap-16 lg:gap-24">
+        
+        {/* Top Divider Pattern (Matches Home) */}
+        <div className="w-full h-px bg-gray-200" />
+        
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
         
         {/* Content */}
         <motion.div 
@@ -29,24 +34,24 @@ export function Venue() {
 
           <div className="flex flex-col gap-6">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-brand/20 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-full bg-brand/10 flex items-center justify-center shrink-0">
                 <MapPin className="text-brand" size={24} />
               </div>
               <div className="flex flex-col gap-1">
                 <h3 className="text-xl font-bold">BITS Pilani, Hyderabad Campus</h3>
-                <p className="text-white/60 leading-relaxed max-w-md">
+                <p className="text-gray-600 leading-relaxed max-w-md">
                   Jawahar Nagar, Kapra Mandal, Medchal District, Hyderabad, Telangana 500078
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-brand/20 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-full bg-brand/10 flex items-center justify-center shrink-0">
                 <Calendar className="text-brand" size={24} />
               </div>
               <div className="flex flex-col gap-1">
                 <h3 className="text-xl font-bold">25th – 26th October 2026</h3>
-                <p className="text-white/60">3 Days of Innovation & Impact</p>
+                <p className="text-gray-600">3 Days of Innovation & Impact</p>
               </div>
             </div>
           </div>
@@ -54,7 +59,7 @@ export function Venue() {
           <motion.a 
             href="#"
             target="_blank"
-            className="inline-flex flex-row items-center justify-center gap-3 bg-white hover:bg-gray-100 text-black text-sm font-black tracking-widest uppercase px-8 py-4 transition-colors duration-300 w-fit mt-4"
+            className="inline-flex flex-row items-center justify-center gap-3 bg-black hover:bg-gray-900 text-white text-sm font-black tracking-widest uppercase px-8 py-4 transition-colors duration-300 w-fit mt-4"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -65,7 +70,7 @@ export function Venue() {
 
         {/* Image/Map placeholder */}
         <motion.div 
-          className="flex-1 w-full relative aspect-square md:aspect-video lg:aspect-square overflow-hidden bg-zinc-900 border border-white/10"
+          className="flex-1 w-full relative aspect-square md:aspect-video lg:aspect-square overflow-hidden bg-gray-100 border border-gray-200"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={isInView ? { opacity: 1, scale: 1 } : {}}
           transition={{ duration: 1, delay: 0.2, ease: [0.19, 1, 0.22, 1] }}
@@ -74,9 +79,10 @@ export function Venue() {
             src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop"
             alt="Hyderabad Campus"
             fill
-            className="object-cover opacity-80 hover:opacity-100 transition-opacity duration-500"
+            className="object-cover"
           />
         </motion.div>
+      </div>
       </div>
     </section>
   )

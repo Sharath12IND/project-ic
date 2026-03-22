@@ -122,24 +122,11 @@ export function AboutHeroOverview() {
     gridTimeline.add(zoomTimeline, "-=0.6")
 
     // Sub-timeline: Toggle Content
-    gridTimeline.add(() => {
-        const isScrollingDown = gridTimeline.scrollTrigger?.direction === 1
-        
-        gsap.timeline({ defaults: { overwrite: true } })
-            .to(title, {
-                yPercent: isScrollingDown ? 0 : titleOffsetY,
-                duration: 0.7,
-                ease: "power2.inOut",
-            })
-            .to(desc, {
-                    opacity: isScrollingDown ? 1 : 0,
-                    duration: 0.4,
-                    ease: isScrollingDown ? "power1.inOut" : "power1.out",
-                    pointerEvents: isScrollingDown ? "all" : "none",
-                },
-                isScrollingDown ? "-=90%" : "<"
-            )
-    }, "-=0.32")
+    const contentOffsetTimeline = gsap.timeline()
+    contentOffsetTimeline.to(title, { yPercent: 0, duration: 1, ease: 'power2.inOut' }, 0)
+    contentOffsetTimeline.to(desc, { opacity: 1, pointerEvents: 'auto', duration: 0.5, ease: 'power1.inOut' }, 0.5)
+    
+    gridTimeline.add(contentOffsetTimeline, "-=0.8")
 
   }, { scope: containerRef })
 
@@ -167,13 +154,13 @@ export function AboutHeroOverview() {
           </motion.div>
 
           <motion.h1 
-             className="text-5xl md:text-7xl lg:text-9xl font-black text-white leading-[1.1] tracking-tighter"
+             className="text-5xl md:text-7xl lg:text-9xl font-black text-white leading-[1.1] tracking-tight "
              initial={{ opacity: 0, y: 50, filter: 'blur(20px)' }}
              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
              transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
             Where Innovation <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/40">Meets Impact</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-white/20">Meets Impact</span>
           </motion.h1>
 
           <motion.p 
@@ -189,17 +176,17 @@ export function AboutHeroOverview() {
       </section>
 
       {/* 2. OVERVIEW SECTION (block--main) */}
-      <section ref={blockRef} className="block block--main relative h-[425vh] bg-surface z-10">
+      <section ref={blockRef} className="block block--main relative h-[525vh] bg-surface z-10">
         <div ref={wrapperRef} className="block__wrapper sticky top-0 w-full h-[100vh] overflow-hidden bg-surface px-[24px]">
           
           {/* Deep Content */}
           <div className="content relative flex flex-col items-center justify-center w-full h-[100vh] text-center z-10 px-4">
-            <h2 ref={titleRef} className="content__title font-black text-black leading-[1.1] text-4xl md:text-6xl lg:text-[80px] tracking-tight md:max-w-4xl">
+            <h2 ref={titleRef} className="content__title font-black leading-[1.1] text-4xl md:text-6xl lg:text-[80px] tracking-tight md:max-w-4xl text-transparent bg-clip-text bg-gradient-to-b from-black via-gray-700 to-gray-500 pb-2">
               Building the Future <br className="hidden md:block"/> Through Collaboration
             </h2>
             
             <div ref={descRef} className="content__description flex flex-col items-center mt-8 space-y-8">
-              <p className="max-w-[600px] text-sm md:text-base leading-relaxed text-gray-700 uppercase font-medium">
+              <p className="max-w-[600px] text-sm md:text-base leading-relaxed text-gray-900 uppercase font-medium">
                 Innovators Conclave 2026 is a movement connecting student innovators to solve real-world challenges, launch disruptive ideas, and connect directly with mentors and investors.
               </p>
 
