@@ -2,7 +2,7 @@
 
 import { motion, useInView } from 'motion/react'
 import { useRef } from 'react'
-import { MapPin, Calendar, Map } from 'lucide-react'
+import { MapPin, Calendar, Map, ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 
 export function Venue() {
@@ -62,12 +62,12 @@ export function Venue() {
           <motion.a 
             href="#"
             target="_blank"
-            className="inline-flex flex-row items-center justify-center gap-3 bg-black hover:bg-gray-900 text-white text-sm font-black tracking-widest uppercase px-8 py-4 transition-colors duration-300 w-fit mt-4"
-            whileHover={{ scale: 1.02 }}
+            className="group inline-flex flex-row items-center justify-center gap-3 bg-brand hover:bg-brand-hover text-white text-sm font-black tracking-widest uppercase px-8 py-4 transition-colors duration-300 w-fit mt-4"
             whileTap={{ scale: 0.98 }}
           >
             <Map size={18} />
             Get Directions
+            <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
           </motion.a>
         </motion.div>
 

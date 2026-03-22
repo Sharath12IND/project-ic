@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import styles from './OpeningSequence.module.css'
 
 interface OpeningSequenceProps {
@@ -9,6 +9,11 @@ interface OpeningSequenceProps {
 
 export function OpeningSequence({ onComplete }: OpeningSequenceProps) {
   const [show, setShow] = useState(true)
+  const onCompleteRef = useRef(onComplete)
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete
+  }, [onComplete])
 
   useEffect(() => {
     const hasPlayed = sessionStorage.getItem('introPlayed')
@@ -20,16 +25,15 @@ export function OpeningSequence({ onComplete }: OpeningSequenceProps) {
       return
     }
 
-    // The sequence takes around 4-5 seconds total.
-    // We dismount it after it's done.
+    // The CSS animation takes 5.3 seconds total (2.8s delay + 2.5s duration on the last word).
     const timer = setTimeout(() => {
       sessionStorage.setItem('introPlayed', 'true')
       setShow(false)
-      onComplete() // Trigger Hero animation behind the fade out
-    }, 4500)
+      onCompleteRef.current() // Trigger Hero animation behind the fade out
+    }, 5500)
     
     return () => clearTimeout(timer)
-  }, [onComplete])
+  }, [])
 
   if (!show) return null
 
