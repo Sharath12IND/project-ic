@@ -11,9 +11,19 @@ export function OpeningSequence({ onComplete }: OpeningSequenceProps) {
   const [show, setShow] = useState(true)
 
   useEffect(() => {
+    const hasPlayed = sessionStorage.getItem('introPlayed')
+    if (hasPlayed) {
+      setTimeout(() => {
+        setShow(false)
+        onComplete()
+      }, 0)
+      return
+    }
+
     // The sequence takes around 4-5 seconds total.
     // We dismount it after it's done.
     const timer = setTimeout(() => {
+      sessionStorage.setItem('introPlayed', 'true')
       setShow(false)
       onComplete() // Trigger Hero animation behind the fade out
     }, 4500)

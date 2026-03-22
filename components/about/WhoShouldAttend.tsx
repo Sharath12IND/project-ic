@@ -2,6 +2,8 @@
 
 import { motion, useInView } from 'motion/react'
 import { useRef } from 'react'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 
 const AUDIENCES = [
   {
@@ -47,13 +49,15 @@ const itemVariants = {
   },
 }
 
-export function WhoShouldAttend() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const isInView = useInView(sectionRef, { once: true, amount: 0.15 })
+export function WhoShouldAttend({ preview = false }: { preview?: boolean }) {
+  const contentRef = useRef<HTMLDivElement>(null)
+  const isInView = useInView(contentRef, { once: true, amount: 0.15 })
+
+  const displayItems = preview ? AUDIENCES.slice(0, 3) : AUDIENCES
 
   return (
-    <section ref={sectionRef} className="relative z-30 -mt-[100vh] bg-black py-24 px-6 md:px-12 w-full text-white">
-      <div className="max-w-[93%] mx-auto flex flex-col pt-12">
+    <section className={`relative z-30 bg-black py-24 px-6 md:px-12 w-full text-white ${preview ? '' : '-mt-[100vh]'}`}>
+      <div ref={contentRef} className="max-w-[93%] mx-auto flex flex-col pt-12">
         
         {/* Header Content */}
         <div className="flex flex-col items-start gap-4 max-w-3xl">
@@ -93,7 +97,7 @@ export function WhoShouldAttend() {
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
-          {AUDIENCES.map((item, i) => (
+          {displayItems.map((item, i) => (
             <motion.div 
               key={i} 
               variants={itemVariants}
@@ -111,6 +115,24 @@ export function WhoShouldAttend() {
             </motion.div>
           ))}
         </motion.div>
+
+        {/* View More CTA for Preview */}
+        {preview && (
+          <motion.div 
+            className="flex justify-center mt-16"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.8 }}
+          >
+            <Link 
+              href="/about" 
+              className="group inline-flex items-center gap-3 bg-white text-black text-sm font-black tracking-widest uppercase px-8 py-4 transition-all duration-300 hover:bg-gray-200"
+            >
+              View Full Profile
+              <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
+        )}
       </div>
     </section>
   )

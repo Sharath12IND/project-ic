@@ -2,6 +2,8 @@
 
 import { motion, useInView } from 'motion/react'
 import { useRef } from 'react'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 
 const REASONS = [
   {
@@ -57,13 +59,15 @@ const itemVariants = {
   },
 }
 
-export function WhyAttend() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const isInView = useInView(sectionRef, { once: true, amount: 0.1 })
+export function WhyAttend({ preview = false }: { preview?: boolean }) {
+  const contentRef = useRef<HTMLDivElement>(null)
+  const isInView = useInView(contentRef, { once: true, amount: 0.1 })
+
+  const displayItems = preview ? REASONS.slice(0, 4) : REASONS
 
   return (
-    <section ref={sectionRef} className="bg-surface py-24 px-6 md:px-12 w-full border-y border-gray-200">
-      <div className="max-w-[93%] mx-auto flex flex-col">
+    <section className="bg-surface py-24 px-6 md:px-12 w-full border-y border-gray-200">
+      <div ref={contentRef} className="max-w-[93%] mx-auto flex flex-col">
         
         {/* Header */}
         <div className="flex flex-col items-center text-center gap-4 max-w-4xl mx-auto">
@@ -102,7 +106,7 @@ export function WhyAttend() {
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
-          {REASONS.map((item, i) => (
+          {displayItems.map((item, i) => (
             <motion.div 
               key={i} 
               variants={itemVariants}
@@ -120,6 +124,24 @@ export function WhyAttend() {
             </motion.div>
           ))}
         </motion.div>
+
+        {/* View More CTA for Preview */}
+        {preview && (
+          <motion.div 
+            className="flex justify-center mt-16"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.6 }}
+          >
+            <Link 
+              href="/about" 
+              className="group inline-flex items-center gap-3 bg-brand text-white text-sm font-black tracking-widest uppercase px-8 py-4 transition-all duration-300 hover:bg-brand-hover"
+            >
+              Discover All Reasons
+              <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
+        )}
 
       </div>
     </section>

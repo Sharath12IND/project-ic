@@ -4,6 +4,8 @@ import React, { useState } from 'react'
 import { Hero } from '@/components/home/Hero'
 import { Stats } from '@/components/home/Stats'
 import { AboutPreview } from '@/components/home/AboutPreview'
+import { WhyAttend } from '@/components/about/WhyAttend'
+import { WhoShouldAttend } from '@/components/about/WhoShouldAttend'
 import { Highlights } from '@/components/home/Highlights'
 import { HackathonPreview } from '@/components/home/HackathonPreview'
 import SpeakersPreview from '@/components/home/SpeakersPreview'
@@ -39,6 +41,8 @@ export default function Home() {
       <div className="bg-white w-full isolate relative">
         <AboutPreview />
       </div>
+      <WhoShouldAttend preview={true} />
+      <WhyAttend preview={true} />
       <Highlights />
       <HackathonPreview />
       <SpeakersPreview />
