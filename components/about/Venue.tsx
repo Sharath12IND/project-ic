@@ -26,7 +26,10 @@ export function Venue() {
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <div className="flex flex-col gap-3">
-            <span className="text-brand text-sm font-bold tracking-[0.2em] uppercase">Location & Dates</span>
+            <div className="inline-flex items-center gap-3">
+              <span className="h-px w-8 bg-brand" />
+              <span className="text-brand text-sm font-bold tracking-[0.2em] uppercase">Location & Dates</span>
+            </div>
             <h2 className="text-3xl md:text-5xl lg:text-7xl font-black leading-tight tracking-tight">
               Where It All Happens
             </h2>

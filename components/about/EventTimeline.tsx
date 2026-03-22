@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import { motion, useInView } from 'motion/react'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -32,6 +33,8 @@ const PROGRAM = [
 
 export function EventTimeline() {
   const container = useRef<HTMLDivElement>(null)
+  const headerRef = useRef<HTMLDivElement>(null)
+  const headerInView = useInView(headerRef, { once: true, amount: 0.5 })
 
   useGSAP(() => {
     // The glowing progress line that scrubs with scroll
@@ -69,11 +72,26 @@ export function EventTimeline() {
       <div className="max-w-4xl mx-auto flex flex-col gap-16">
         
         {/* Header */}
-        <div className="flex flex-col items-center text-center gap-4">
-          <span className="text-brand text-sm font-bold tracking-[0.2em] uppercase">Event Format</span>
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-black text-black leading-tight tracking-tight">
+        <div ref={headerRef} className="flex flex-col items-center text-center gap-4">
+          <motion.div
+            className="inline-flex items-center gap-3"
+            initial={{ opacity: 0, scaleX: 0 }}
+            animate={headerInView ? { opacity: 1, scaleX: 1 } : {}}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+          >
+            <span className="h-px w-8 bg-brand" />
+            <span className="text-brand text-sm font-bold tracking-[0.2em] uppercase">Event Format</span>
+            <span className="h-px w-8 bg-brand" />
+          </motion.div>
+          
+          <motion.h2 
+            className="text-3xl md:text-5xl lg:text-6xl font-black text-black leading-tight tracking-tight"
+            initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
+            animate={headerInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
+            transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
+          >
             The 3-Day Innovation Journey
-          </h2>
+          </motion.h2>
         </div>
 
         {/* Timeline Container */}

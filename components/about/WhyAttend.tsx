@@ -66,20 +66,34 @@ export function WhyAttend() {
       <div className="max-w-[93%] mx-auto flex flex-col">
         
         {/* Header */}
-        <motion.div 
-          className="flex flex-col items-center text-center gap-4 max-w-4xl mx-auto"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          <span className="text-brand text-sm font-bold tracking-[0.2em] uppercase">Why Attend</span>
-          <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black leading-tight tracking-tighter">
+        <div className="flex flex-col items-center text-center gap-4 max-w-4xl mx-auto">
+          <motion.div
+            className="inline-flex items-center gap-3"
+            initial={{ opacity: 0, scaleX: 0 }}
+            animate={isInView ? { opacity: 1, scaleX: 1 } : {}}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+          >
+            <span className="h-px w-8 bg-brand" />
+            <span className="text-brand text-sm font-bold tracking-[0.2em] uppercase">Why Attend</span>
+            <span className="h-px w-8 bg-brand" />
+          </motion.div>
+          <motion.h2 
+            className="text-4xl md:text-5xl lg:text-7xl font-black text-black leading-tight tracking-tighter"
+            initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
+            animate={isInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
+            transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
+          >
             Expand Your Horizon
-          </h2>
-          <p className="text-gray-600 text-lg md:text-xl leading-relaxed mt-2 max-w-2xl px-4">
+          </motion.h2>
+          <motion.p 
+            className="text-gray-600 text-lg md:text-xl leading-relaxed mt-2 max-w-2xl px-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
+          >
             Innovators Conclave 2026 offers unprecedented access to the ideas, people, and technologies shaping the future.
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
 
         {/* 8-Point Sharp Grid */}
         <motion.div 

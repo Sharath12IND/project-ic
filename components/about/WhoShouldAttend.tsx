@@ -56,20 +56,35 @@ export function WhoShouldAttend() {
       <div className="max-w-[93%] mx-auto flex flex-col pt-12">
         
         {/* Header Content */}
-        <motion.div 
-          className="flex flex-col items-start gap-4 max-w-3xl"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          <span className="text-brand text-sm font-bold tracking-[0.2em] uppercase">Audience Profile</span>
-          <h2 className="text-4xl md:text-5xl lg:text-7xl font-black leading-tight tracking-tighter">
+        <div className="flex flex-col items-start gap-4 max-w-3xl">
+          <motion.div
+            className="inline-flex items-center gap-3 origin-left"
+            initial={{ opacity: 0, scaleX: 0 }}
+            animate={isInView ? { opacity: 1, scaleX: 1 } : {}}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+          >
+            <span className="h-px w-8 bg-brand" />
+            <span className="text-brand text-sm font-bold tracking-[0.2em] uppercase">Audience Profile</span>
+          </motion.div>
+          
+          <motion.h2 
+            className="text-4xl md:text-5xl lg:text-7xl font-black leading-tight tracking-tighter"
+            initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
+            animate={isInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
+            transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
+          >
             Designed for <br /> Forward-Thinkers
-          </h2>
-          <p className="text-white/60 text-lg md:text-xl leading-relaxed mt-2 border-l-2 border-brand pl-6 max-w-2xl">
+          </motion.h2>
+          
+          <motion.p 
+            className="text-white/60 text-lg md:text-xl leading-relaxed mt-2 border-l-2 border-brand pl-6 max-w-2xl"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
+          >
             Innovators Conclave 2026 is built strictly for professionals seeking to lead industry trends, secure crucial early capital, and forge deep strategic partnerships.
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
 
         {/* Sharp Architectural Grid */}
         <motion.div 
