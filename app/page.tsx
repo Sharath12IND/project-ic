@@ -27,6 +27,12 @@ export default function Home() {
     } else {
       document.body.style.overflow = ''
       if (lenis) lenis.start()
+      
+      // Force GSAP and other bounded listeners to completely recalculate layout dimensions
+      // now that the vertical scrollbar has been physically restored to the browser window.
+      setTimeout(() => {
+        window.dispatchEvent(new Event('resize'))
+      }, 100)
     }
   }, [introDone])
 
