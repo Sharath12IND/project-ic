@@ -3,6 +3,11 @@
 import Image from 'next/image'
 import { motion, useInView } from 'motion/react'
 import { useRef } from 'react'
+import gsap from 'gsap'
+import { useGSAP } from '@gsap/react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const HIGHLIGHTS = [
   {
@@ -44,14 +49,47 @@ const HIGHLIGHTS = [
 ]
 
 export function Highlights() {
+  const containerRef = useRef<HTMLElement>(null)
+  const stripRef = useRef<HTMLDivElement>(null)
   const headingRef = useRef<HTMLDivElement>(null)
-  const gridRef = useRef<HTMLDivElement>(null)
+  
   const headingInView = useInView(headingRef, { once: true, amount: 0.5 })
-  const gridInView = useInView(gridRef, { once: true, amount: 0.15 })
+
+  // GSAP Horizontal Pin
+  useGSAP(() => {
+    if (!stripRef.current || !containerRef.current) return
+
+    const tween = gsap.to(stripRef.current, {
+      x: () => {
+        const stripWidth = stripRef.current?.scrollWidth || 0
+        const windowWidth = window.innerWidth
+        return -(stripWidth - windowWidth)
+      },
+      ease: "none",
+    })
+
+    ScrollTrigger.create({
+      trigger: containerRef.current,
+      start: "center center", 
+      end: () => {
+        const stripWidth = stripRef.current?.scrollWidth || 0
+        const windowWidth = window.innerWidth
+        return `+=${Math.abs(-(stripWidth - windowWidth)) * 1.5}`
+      }, // Multiply by 1.5 to slow scrub rotation
+      pin: true,
+      animation: tween,
+      scrub: 1,
+      invalidateOnRefresh: true,
+    })
+
+    return () => {
+      tween.kill()
+    }
+  }, { scope: containerRef })
 
   return (
-    <section className="bg-surface py-24 px-6 md:px-12 w-full border-y border-gray-200">
-      <div className="max-w-[93%] mx-auto flex flex-col gap-12">
+    <section ref={containerRef} className="bg-surface py-12 md:py-24 w-full border-y border-gray-200 overflow-hidden">
+      <div className="flex flex-col gap-12 w-full">
         <div ref={headingRef} className="flex flex-col items-center text-center gap-4 max-w-5xl mx-auto">
           <motion.div
             className="inline-flex items-center gap-3"
@@ -83,55 +121,51 @@ export function Highlights() {
           </motion.p>
         </div>
 
-        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* GSAP Horizontal Strip - Paddings rebuilt as physical DOM bounds to stop WebKit collapse */}
+        <div ref={stripRef} className="flex flex-row flex-nowrap gap-6 w-max">
+          <div className="shrink-0 w-[7.5vw] sm:w-[25vw] md:w-[27.5vw] lg:w-[32.5vw] xl:w-[36vw]" />
+          
           {HIGHLIGHTS.map((item, i) => (
             <motion.div
               key={i}
-              className="group relative aspect-square sm:aspect-4/3 lg:aspect-square bg-gray-100 overflow-hidden"
-              style={{ perspective: '1000px' }}
-              initial={{ opacity: 0, y: 60, rotateX: 15 }}
-              animate={gridInView ? { opacity: 1, y: 0, rotateX: 0 } : {}}
+              className="group relative w-[85vw] sm:w-[50vw] md:w-[45vw] lg:w-[35vw] xl:w-[28vw] aspect-[4/5] sm:aspect-square bg-gray-100 overflow-hidden shrink-0"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={headingInView ? { opacity: 1, scale: 1 } : {}}
               transition={{
                 duration: 1.0,
-                delay: 0.1 * i,
+                delay: 0.4 + (0.1 * i),
                 ease: [0.19, 1, 0.22, 1],
               }}
             >
-              <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              />
+              <div className="absolute w-full h-full">
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  priority={i < 3}
+                />
+              </div>
 
-              <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/30 to-transparent z-10 pointer-events-none" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent z-10 pointer-events-none" />
 
-              <motion.div
-                className="absolute top-6 right-6 z-20"
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={gridInView ? { opacity: 1, scale: 1 } : {}}
-                transition={{
-                  duration: 0.7,
-                  delay: 0.15 * i + 0.3,
-                  type: 'spring',
-                  stiffness: 200,
-                  damping: 15,
-                }}
-              >
-                <span className="bg-brand text-white text-xs font-black tracking-widest uppercase px-4 py-2">
+              <div className="absolute top-6 right-6 z-20">
+                <span className="bg-brand text-white text-xs font-black tracking-widest uppercase px-4 py-2 shadow-lg">
                   {item.stats}
                 </span>
-              </motion.div>
+              </div>
 
-              <div className="absolute bottom-6 left-6 right-6 z-20 flex flex-col gap-3">
+              <div className="absolute bottom-6 left-6 right-8 z-20 flex flex-col gap-3">
                 <h3 className="text-2xl font-bold text-white tracking-tight">{item.title}</h3>
-                <p className="text-white/80 font-medium text-sm leading-snug">
+                <p className="text-white/80 font-medium text-sm leading-relaxed">
                   {item.desc}
                 </p>
               </div>
             </motion.div>
           ))}
+          
+          <div className="shrink-0 w-[7.5vw] sm:w-[25vw] md:w-[27.5vw] lg:w-[32.5vw] xl:w-[36vw]" />
         </div>
       </div>
     </section>
