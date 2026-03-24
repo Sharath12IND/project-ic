@@ -42,24 +42,13 @@ export function FeaturedSpeakers() {
             // Apply clamping scroll bounds: center rises, outer sides clamp in
             const xOffset = i === 1 ? 0 : (i === 0 ? xLeft : xRight)
             const yOffset = i === 1 ? yCenter : 0
-            const elevation = i === 1 ? "shadow-2xl z-20 border-brand" : "shadow-xl z-10 border-gray-200"
 
             return (
               <motion.div
                 key={speaker.id}
                 style={{ x: xOffset, y: yOffset }}
-                className={`relative bg-surface border ${elevation} group p-6 flex flex-col items-center text-center transition-colors duration-500 h-full`}
+                className={`relative bg-surface border group p-6 flex flex-col items-center text-center transition-colors duration-500 h-full`}
               >
-                {/* Structural Corner Crosshairs for the center entity */}
-                {i === 1 && (
-                  <>
-                    <div className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-brand" />
-                    <div className="absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 border-brand" />
-                    <div className="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-brand" />
-                    <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-brand" />
-                  </>
-                )}
-
                 {/* Oversized Image Block */}
                 <div className="w-full aspect-square relative mb-8 overflow-hidden bg-gray-100 border border-gray-200">
                   {speaker.image ? (

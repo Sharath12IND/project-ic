@@ -34,14 +34,20 @@ export function SpeakersHero() {
   }, [])
 
   return (
-    <section ref={containerRef} className="relative w-full min-h-[60vh] pt-32 pb-24 md:pt-48 md:pb-32 px-6 flex flex-col justify-center items-center bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-gray-900 via-gray-950 to-black text-white overflow-hidden">
+    <section ref={containerRef} className="relative w-full h-screen pt-32 pb-24 md:pt-48 md:pb-32 px-6 flex flex-col justify-center items-center bg-black text-white overflow-hidden">
+
+      {/* Premium Background Elements from About Route */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+         <div className="absolute top-0 left-0 right-0 h-[50vh] bg-linear-to-b from-brand/20 to-transparent" />
+         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand rounded-full blur-[150px] opacity-10" />
+      </div>
 
       <div className="max-w-7xl w-full mx-auto relative z-10 flex flex-col items-center">
         {/* Accent Origin Line */}
         <div className="w-px h-16 bg-brand mb-8 hero-brand-line origin-top transform scale-y-0" />
 
         {/* Structural Text Matrix */}
-        <div className="flex flex-col items-center text-center uppercase tracking-tighter leading-[0.85] font-black w-full" style={{ fontSize: "clamp(3rem, 8vw, 7rem)" }}>
+        <div className="flex flex-col items-center text-center uppercase tracking-tight leading-[0.85] font-black w-full" style={{ fontSize: "clamp(3rem, 8vw, 7rem)" }}>
           
           <div className="overflow-hidden pb-4">
             <div ref={line1Ref} className="flex flex-wrap justify-center">

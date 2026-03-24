@@ -128,7 +128,7 @@ export function Highlights() {
           {HIGHLIGHTS.map((item, i) => (
             <motion.div
               key={i}
-              className="group relative w-[85vw] sm:w-[50vw] md:w-[45vw] lg:w-[35vw] xl:w-[28vw] aspect-[4/5] sm:aspect-square bg-gray-100 overflow-hidden shrink-0"
+              className="group relative w-[85vw] sm:w-[50vw] md:w-[45vw] lg:w-[35vw] xl:w-[28vw] aspect-4/5 sm:aspect-square bg-gray-100 overflow-hidden shrink-0"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={headingInView ? { opacity: 1, scale: 1 } : {}}
               transition={{

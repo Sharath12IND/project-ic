@@ -54,14 +54,14 @@ export function SpeakersGrid() {
             <motion.article 
               key={speaker.id}
               variants={itemVariants}
-              className="group relative overflow-hidden aspect-[3/4] bg-gray-100 border border-gray-200 cursor-pointer"
+              className="group relative overflow-hidden aspect-3/4 bg-gray-100 border border-gray-200 cursor-pointer"
             >
               {speaker.image ? (
                 <Image
                   src={speaker.image}
                   alt={speaker.name}
                   fill
-                  className="object-cover object-center transition-transform duration-[800ms] group-hover:scale-105"
+                  className="object-cover object-center transition-transform duration-800 group-hover:scale-105"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-gray-300 font-bold tracking-widest uppercase">
@@ -73,7 +73,7 @@ export function SpeakersGrid() {
               <div className="absolute inset-0 pointer-events-none border border-black/5" />
               
               {/* Dynamic Gradient Mask bounds text contrast */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
 
               {/* Information Block - Slides up on Hover */}
               <div className="absolute bottom-0 left-0 w-full p-6 flex flex-col justify-end translate-y-4 group-hover:translate-y-0 transition-transform duration-500">

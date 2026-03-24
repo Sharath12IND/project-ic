@@ -8,8 +8,8 @@ export function AboutHero() {
       
       {/* Premium Background Elements */}
       <div className="absolute inset-0 z-0">
-         <div className="absolute top-0 left-0 right-0 h-[50vh] bg-gradient-to-b from-[#5227FF]/20 to-transparent" />
-         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#5227FF] rounded-full blur-[150px] opacity-10" />
+         <div className="absolute top-0 left-0 right-0 h-[50vh] bg-linear-to-b from-brand/20 to-transparent" />
+         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand rounded-full blur-[150px] opacity-10" />
       </div>
 
       <div className="relative z-10 w-full max-w-[93%] mx-auto flex flex-col items-center justify-center text-center gap-6">
@@ -32,7 +32,7 @@ export function AboutHero() {
            transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         >
           Where Innovation <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/40">Meets Impact</span>
+          <span className="text-transparent bg-clip-text bg-linear-to-r from-white via-white to-white/40">Meets Impact</span>
         </motion.h1>
 
         {/* Subtitle */}
@@ -52,7 +52,7 @@ export function AboutHero() {
            animate={{ opacity: 1 }}
            transition={{ delay: 1.5, duration: 1 }}
         >
-           <div className="w-[1px] h-12 bg-white/20 origin-top overflow-hidden">
+           <div className="w-px h-12 bg-white/20 origin-top overflow-hidden">
                <motion.div 
                  className="w-full h-full bg-white"
                  initial={{ y: '-100%' }}
