@@ -167,7 +167,7 @@ export function SponsorshipSection() {
   return (
     <section 
       ref={containerRef} 
-      className="bg-surface relative w-full py-24 font-sans border-y border-gray-200"
+      className="bg-surface relative w-full py-24 font-sans border-y border-gray-200 overflow-hidden"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         {/* Architectural Header */}
