@@ -134,12 +134,12 @@ export function AboutHeroOverview() {
     <div ref={containerRef} className="w-full relative">
       
       {/* 1. HERO SECTION (block--intro) */}
-      <section className="block block--intro relative w-full h-[100vh] flex items-center justify-center overflow-hidden bg-black z-30 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+      <section className="block block--intro relative w-full flex h-screen items-center justify-center overflow-hidden bg-black z-30 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
         
         {/* Premium Background Elements */}
         <div className="absolute inset-0 z-0">
-           <div className="absolute top-0 left-0 right-0 h-[50vh] bg-gradient-to-b from-[#5227FF]/20 to-transparent" />
-           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#5227FF] rounded-full blur-[150px] opacity-10" />
+           <div className="absolute top-0 left-0 right-0 h-[50vh] bg-linear-to-b from-brand/20 to-transparent" />
+           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand rounded-full blur-[150px] opacity-10" />
         </div>
 
         <div className="relative z-10 w-full max-w-[93%] mx-auto flex flex-col items-center justify-center text-center gap-6">
@@ -159,8 +159,8 @@ export function AboutHeroOverview() {
              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
              transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            Where Innovation <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-white/20">Meets Impact</span>
+            <span className="text-transparent bg-clip-text bg-linear-to-b from-white via-white to-white/40">Where Innovation</span> <br />
+            <span className="text-transparent bg-clip-text bg-linear-to-b from-white via-white to-brand">Meets Impact</span>
           </motion.h1>
 
           <motion.p 
@@ -177,11 +177,11 @@ export function AboutHeroOverview() {
 
       {/* 2. OVERVIEW SECTION (block--main) */}
       <section ref={blockRef} className="block block--main relative h-[525vh] bg-surface z-10">
-        <div ref={wrapperRef} className="block__wrapper sticky top-0 w-full h-[100vh] overflow-hidden bg-surface px-[24px]">
+        <div ref={wrapperRef} className="block__wrapper sticky top-0 w-full h-screen overflow-hidden bg-surface px-[24px]">
           
           {/* Deep Content */}
-          <div className="content relative flex flex-col items-center justify-center w-full h-[100vh] text-center z-10 px-4">
-            <h2 ref={titleRef} className="content__title font-black leading-[1.1] text-4xl md:text-6xl lg:text-[80px] tracking-tight md:max-w-4xl text-transparent bg-clip-text bg-gradient-to-b from-black via-gray-700 to-gray-500 pb-2">
+          <div className="content relative flex flex-col items-center justify-center w-full h-screen text-center z-10 px-4">
+            <h2 ref={titleRef} className="content__title font-black leading-[1.1] text-4xl md:text-6xl lg:text-[80px] tracking-tight md:max-w-4xl text-transparent bg-clip-text bg-linear-to-b from-black via-gray-700 to-gray-500 pb-2">
               Building the Future <br className="hidden md:block"/> Through Collaboration
             </h2>
             
