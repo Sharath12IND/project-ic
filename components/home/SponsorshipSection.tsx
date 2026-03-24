@@ -8,24 +8,11 @@ import { CardSpotlight } from "@/components/ui/card-spotlight"
 // Features mapped meticulously to match light theme aesthetic
 const TIERS = [
   {
-    name: "Silver",
-    price: "₹2 Lakhs",
-    offset: "mt-0 md:mt-32",
-    accent: "bg-gray-400",
-    canvasColors: [[156, 163, 175], [209, 213, 219]], // Gray/Silver
-    features: [
-      "Logo visibility on selected banners",
-      "Standard exhibitor stall",
-      "3 VIP invitations",
-      "Digital sponsorship acknowledgment",
-      "Stage mention & Certificate"
-    ]
-  },
-  {
     name: "Platinum",
     price: "₹5 Lakhs",
-    offset: "mt-0 md:-mt-12",
+    offset: "mt-0 h-full",
     accent: "bg-brand",
+    hoverBorder: "group-hover:border-brand",
     canvasColors: [[0, 102, 255], [59, 130, 246]], // Brand Blue
     featured: true,
     features: [
@@ -40,8 +27,9 @@ const TIERS = [
   {
     name: "Gold",
     price: "₹3 Lakhs",
-    offset: "mt-0 md:mt-16",
+    offset: "mt-0 h-full",
     accent: "bg-amber-400",
+    hoverBorder: "group-hover:border-amber-800",
     canvasColors: [[251, 191, 36], [252, 211, 77]], // Amber/Gold
     features: [
       "Co-branding placement",
@@ -51,6 +39,21 @@ const TIERS = [
       "6 VIP invitations",
       "Valedictory Felicitation"
     ]
+  },
+  {
+    name: "Silver",
+    price: "₹2 Lakhs",
+    offset: "mt-0 h-full",
+    accent: "bg-gray-400",
+    hoverBorder: "group-hover:border-gray-400",
+    canvasColors: [[156, 163, 175], [209, 213, 219]], // Gray/Silver
+    features: [
+      "Logo visibility on selected banners",
+      "Standard exhibitor stall",
+      "3 VIP invitations",
+      "Digital sponsorship acknowledgment",
+      "Stage mention & Certificate",
+    ]
   }
 ]
 
@@ -59,6 +62,7 @@ interface Tier {
   price: string
   offset: string
   accent: string
+  hoverBorder: string
   canvasColors: number[][]
   features: string[]
   featured?: boolean
@@ -71,21 +75,19 @@ function TierCard({ tier, opacity, x, y }: { tier: Tier, opacity: MotionValue<nu
       className={`relative group h-full ${tier.offset} z-0 hover:z-20`}
     >
       <CardSpotlight
-        className={`relative h- bg-white border ${tier.featured ? 'border-brand shadow-2xl' : 'border-gray-200 shadow-xl'} transition-colors duration-500 overflow-visible p-0 rounded-none`}
+        className={`relative h-full bg-white border border-gray-200 ${tier.featured ? 'shadow-2xl' : 'shadow-xl'} ${tier.hoverBorder} transition-colors duration-500 overflow-visible p-0 rounded-none`}
         color="rgba(255, 255, 255, 0.5)" // Light tint so canvas effect shines through cleanly
         colors={tier.canvasColors}
         fullReveal={true}
       >
-        {/* Brutalist Corner Crosshairs for Platinum */}
-        {tier.featured && (
-          <>
-            <div className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-brand" />
-            <div className="absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 border-brand" />
-            <div className="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-brand" />
-            <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-brand" />
-          </>
-        )}
-
+        {/* Brutalist Corner Crosshairs for ALL cards (Hidden natively, reveal on hover) */}
+        <>
+          <div className={`absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 ${tier.hoverBorder.replace('group-hover:border', 'border')} opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`} />
+          <div className={`absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 ${tier.hoverBorder.replace('group-hover:border', 'border')} opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`} />
+          <div className={`absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 ${tier.hoverBorder.replace('group-hover:border', 'border')} opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`} />
+          <div className={`absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 ${tier.hoverBorder.replace('group-hover:border', 'border')} opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`} />
+        </>
+        
       <div className="relative z-10 p-8 md:p-10 flex flex-col h-full pointer-events-none group-hover:pointer-events-auto">
         {/* Tier Badge */}
         <div className="flex justify-between items-start mb-12">
@@ -118,11 +120,7 @@ function TierCard({ tier, opacity, x, y }: { tier: Tier, opacity: MotionValue<nu
         </ul>
 
         {/* Secure CTA */}
-        <button className={`w-full py-5 flex items-center justify-center gap-3 font-bold text-sm tracking-widest uppercase transition-all duration-300 relative z-20 group/btn cursor-pointer ${
-          tier.featured 
-            ? 'bg-brand text-white hover:brightness-90' 
-            : 'bg-gray-100 text-black hover:bg-black hover:text-white'
-        }`}>
+        <button className={`w-full py-5 flex items-center justify-center gap-3 font-bold text-sm tracking-widest uppercase transition-all duration-300 relative z-20 group/btn cursor-pointer bg-brand text-white hover:brightness-90`}>
           Secure Tier
           <ArrowRight strokeWidth={3} className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform duration-300" />
         </button>
