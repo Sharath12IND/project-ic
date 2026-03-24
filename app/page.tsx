@@ -7,6 +7,7 @@ import { AboutPreview } from '@/components/home/AboutPreview'
 import { WhyAttend } from '@/components/about/WhyAttend'
 import { WhoShouldAttend } from '@/components/about/WhoShouldAttend'
 import { Highlights } from '@/components/home/Highlights'
+import { SponsorshipSection } from '@/components/home/SponsorshipSection'
 import { HackathonPreview } from '@/components/home/HackathonPreview'
 import SpeakersPreview from '@/components/home/SpeakersPreview'
 import PartnersPreview from '@/components/home/PartnersPreview'
@@ -53,6 +54,7 @@ export default function Home() {
       <HackathonPreview />
       <SpeakersPreview />
       <PartnersPreview />
+      <SponsorshipSection />
       <CTA />
     </>
   )
