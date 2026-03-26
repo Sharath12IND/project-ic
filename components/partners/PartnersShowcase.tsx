@@ -27,26 +27,9 @@ const PARTNERS_DATA = {
   ],
 }
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.2
-    }
-  }
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.95 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, ease: [0.19, 1, 0.22, 1] as const } }
-}
-
 function PartnerCard({ partner, large = false }: { partner: { name: string; logo: string | null }; large?: boolean }) {
   return (
-    <motion.div 
-      variants={itemVariants}
+    <div 
       className={`bg-white border border-gray-200 flex items-center justify-center group hover:border-brand/50 hover:shadow-lg transition-all duration-300 ${large ? 'p-8 md:p-12' : 'p-6 md:p-8'}`}
     >
       {partner.logo ? (
@@ -63,7 +46,7 @@ function PartnerCard({ partner, large = false }: { partner: { name: string; logo
           {partner.name}
         </span>
       )}
-    </motion.div>
+    </div>
   )
 }
 
@@ -107,69 +90,83 @@ export function PartnersShowcase() {
           </motion.p>
         </div>
 
-        {/* Partners Grid */}
-        <motion.div 
-          className="space-y-12"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.1 }}
-        >
+        {/* Partners Grid - Independent fade-ins for smoother scrolling */}
+        <div className="space-y-16">
           
           {/* Title Partner */}
-          <div>
-            <motion.p variants={itemVariants} className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+          >
+            <p className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6">
               Title Partner
-            </motion.p>
+            </p>
             <div className="flex justify-center">
               {PARTNERS_DATA.title.map((partner, i) => (
                 <PartnerCard key={i} partner={partner} large />
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Powered By */}
-          <div>
-            <motion.p variants={itemVariants} className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+          >
+            <p className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6">
               Powered By
-            </motion.p>
+            </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
               {PARTNERS_DATA.powered.map((partner, i) => (
                 <PartnerCard key={i} partner={partner} />
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Strategic Partners */}
-          <div>
-            <motion.p variants={itemVariants} className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+          >
+            <p className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6">
               Strategic Partners
-            </motion.p>
+            </p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
               {PARTNERS_DATA.strategic.map((partner, i) => (
                 <PartnerCard key={i} partner={partner} />
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Industry Partners */}
-          <div>
-            <motion.p variants={itemVariants} className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+          >
+            <p className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6">
               Industry Partners
-            </motion.p>
+            </p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
               {PARTNERS_DATA.industry.map((partner, i) => (
                 <PartnerCard key={i} partner={partner} />
               ))}
             </div>
-          </div>
+          </motion.div>
 
-        </motion.div>
+        </div>
 
         {/* Become a Partner CTA */}
         <motion.div 
           className="mt-20 text-center"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.8 }}
           transition={{ duration: 0.8 }}

@@ -1,32 +1,27 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { CardSpotlight } from "@/components/ui/card-spotlight"
 
 const BENEFITS = [
   {
     title: 'Brand Visibility',
     desc: 'Showcase your brand to 1000+ innovators, entrepreneurs, and industry leaders. Get featured on our marketing materials, website, and event collateral.',
     features: ['Logo on event website', 'Branding on event banners', 'Social media mentions'],
-    canvasColors: [[59, 130, 246], [99, 102, 241]],
   },
   {
     title: 'Networking Opportunities',
     desc: 'Connect with potential clients, partners, and industry leaders. Participate in exclusive networking sessions designed for partners.',
     features: ['VIP networking sessions', 'One-on-one meetings', "Partner's lounge access"],
-    canvasColors: [[59, 130, 246], [99, 102, 241]],
   },
   {
     title: 'Content & Thought Leadership',
     desc: 'Showcase your expertise through speaking opportunities, panel discussions, and exclusive content creation and distribution.',
     features: ['Speaking opportunities', 'Workshop facilitation', 'Content distribution'],
-    canvasColors: [[59, 130, 246], [99, 102, 241]],
   },
   {
     title: 'Exhibition Opportunity',
     desc: 'Showcase your products or services with a premium exhibition booth at IC2026. Connect with potential clients in our vibrant exhibition area.',
     features: ['Prime booth locations', 'Foot traffic exposure', 'Lead generation'],
-    canvasColors: [[59, 130, 246], [99, 102, 241]],
   },
 ]
 
@@ -101,11 +96,9 @@ export function PartnershipBenefits() {
               variants={cardVariants}
               className="relative group h-full"
             >
-              <CardSpotlight
+              <div
                 className="relative h-full bg-white border border-gray-200 shadow-xl group-hover:border-brand/30 transition-colors duration-500 overflow-visible p-0 rounded-none"
                 color="rgba(255, 255, 255, 0.5)"
-                colors={benefit.canvasColors}
-                fullReveal={true}
               >
                 {/* Brutalist Corner Crosshairs */}
                 <div className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-brand opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
@@ -140,7 +133,7 @@ export function PartnershipBenefits() {
                     </div>
                   </div>
                 </div>
-              </CardSpotlight>
+              </div>
             </motion.div>
           ))}
         </motion.div>
