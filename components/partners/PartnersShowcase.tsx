@@ -4,17 +4,19 @@ import { motion, useInView } from 'motion/react'
 import { useRef, useEffect } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 
 // Extended partners data with categories and logos
-// Note: Some logos may be white on transparent, so we use dark backgrounds for visibility
 const PARTNERS_DATA = {
   title: [
-    { name: "BITS Pilani", logo: null }, // Logo file doesn't exist, use text fallback
+    { name: "BITS Pilani", logo: "/powered-by/3.png" },
   ],
   powered: [
-    { name: "T-Works", logo: "/powered-by/1.png" },
-    { name: "MSME", logo: "/powered-by/2.png" },
-    { name: "Startup India", logo: "/powered-by/3.png" },
+    { name: "EtherWing", logo: "/powered-by/1.png" },
+    { name: "Josalukas", logo: "/powered-by/2.png" },
+    { name: "BITS", logo: "/powered-by/3.png" },
   ],
   strategic: [
     { name: "REVA University", logo: null },
@@ -30,72 +32,18 @@ const PARTNERS_DATA = {
   ],
 }
 
-function PartnerCard({ partner, large = false, index = 0 }: { partner: { name: string; logo: string | null }; large?: boolean; index?: number }) {
-  const cardRef = useRef<HTMLDivElement>(null)
-  
-  useEffect(() => {
-    if (!cardRef.current) return
-    
-    const card = cardRef.current
-    
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = card.getBoundingClientRect()
-      const x = e.clientX - rect.left
-      const y = e.clientY - rect.top
-      const centerX = rect.width / 2
-      const centerY = rect.height / 2
-      
-      const rotateX = (y - centerY) / 20
-      const rotateY = (centerX - x) / 20
-      
-      gsap.to(card, {
-        rotateX: rotateX,
-        rotateY: rotateY,
-        duration: 0.3,
-        ease: 'power2.out',
-        transformPerspective: 500,
-      })
-    }
-    
-    const handleMouseLeave = () => {
-      gsap.to(card, {
-        rotateX: 0,
-        rotateY: 0,
-        duration: 0.5,
-        ease: 'power2.out',
-      })
-    }
-    
-    card.addEventListener('mousemove', handleMouseMove)
-    card.addEventListener('mouseleave', handleMouseLeave)
-    
-    return () => {
-      card.removeEventListener('mousemove', handleMouseMove)
-      card.removeEventListener('mouseleave', handleMouseLeave)
-    }
-  }, [])
-
+function PartnerCard({ partner, large = false }: { partner: { name: string; logo: string | null }; large?: boolean }) {
   return (
-    <motion.div 
-      ref={cardRef}
-      initial={{ opacity: 0, y: 40, scale: 0.9 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ 
-        duration: 0.7, 
-        delay: index * 0.1,
-        ease: [0.19, 1, 0.22, 1] 
-      }}
-      className={`${partner.logo ? 'bg-black' : 'bg-white'} border border-gray-200 flex items-center justify-center group hover:border-brand/50 hover:shadow-2xl transition-all duration-300 ${large ? 'p-8 md:p-12' : 'p-6 md:p-8'}`}
-      style={{ transformStyle: 'preserve-3d' }}
+    <div 
+      className={`partner-card bg-white border border-gray-200 flex items-center justify-center group hover:border-brand/50 hover:shadow-lg transition-all duration-300 ${large ? 'p-8 md:p-12' : 'p-6 md:p-8'}`}
     >
       {partner.logo ? (
-        <div className={`relative ${large ? 'h-16 md:h-20 w-40 md:w-52' : 'h-10 md:h-14 w-28 md:w-36'} opacity-70 group-hover:opacity-100 transition-opacity duration-300`}>
+        <div className={`relative ${large ? 'h-16 md:h-20 w-40 md:w-52' : 'h-10 md:h-14 w-28 md:w-36'} opacity-60 group-hover:opacity-100 transition-opacity duration-300`}>
           <Image
             src={partner.logo}
             alt={partner.name}
             fill
-            className="object-contain brightness-100 contrast-100"
+            className="object-contain invert"
           />
         </div>
       ) : (
@@ -103,13 +51,51 @@ function PartnerCard({ partner, large = false, index = 0 }: { partner: { name: s
           {partner.name}
         </span>
       )}
-    </motion.div>
+    </div>
   )
 }
 
 export function PartnersShowcase() {
   const sectionRef = useRef<HTMLElement>(null)
+  const gridRef = useRef<HTMLDivElement>(null)
   const isInView = useInView(sectionRef, { once: true, amount: 0.1 })
+
+  useEffect(() => {
+    if (!gridRef.current) return
+
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>('.partner-card')
+
+      // Set initial state
+      gsap.set(cards, {
+        opacity: 0,
+        y: 50,
+        scale: 0.95,
+      })
+
+      // Animate cards with stagger when grid comes into view
+      ScrollTrigger.create({
+        trigger: gridRef.current,
+        start: 'top bottom-=100',
+        once: true,
+        onEnter: () => {
+          gsap.to(cards, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.8,
+            stagger: {
+              amount: 0.6,
+              from: 'start',
+            },
+            ease: 'power3.out',
+          })
+        },
+      })
+    }, gridRef)
+
+    return () => ctx.revert()
+  }, [])
 
   return (
     <section ref={sectionRef} className="bg-surface py-24 px-6 md:px-12 w-full border-y border-gray-200">
@@ -147,80 +133,66 @@ export function PartnersShowcase() {
           </motion.p>
         </div>
 
-        {/* Title Partner */}
-        <div className="mb-12">
-          <motion.p 
-            className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.3 }}
-          >
-            Title Partner
-          </motion.p>
-          <div className="flex justify-center">
-            {PARTNERS_DATA.title.map((partner, i) => (
-              <PartnerCard key={i} partner={partner} large index={i} />
-            ))}
+        {/* Partners Grid */}
+        <div ref={gridRef} className="space-y-12">
+          
+          {/* Title Partner */}
+          <div>
+            <p className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6">
+              Title Partner
+            </p>
+            <div className="flex justify-center">
+              {PARTNERS_DATA.title.map((partner, i) => (
+                <PartnerCard key={i} partner={partner} large />
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* Powered By */}
-        <div className="mb-12">
-          <motion.p 
-            className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.4 }}
-          >
-            Powered By
-          </motion.p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
-            {PARTNERS_DATA.powered.map((partner, i) => (
-              <PartnerCard key={i} partner={partner} index={i} />
-            ))}
+          {/* Powered By */}
+          <div>
+            <p className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6">
+              Powered By
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+              {PARTNERS_DATA.powered.map((partner, i) => (
+                <PartnerCard key={i} partner={partner} />
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* Strategic Partners */}
-        <div className="mb-12">
-          <motion.p 
-            className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.5 }}
-          >
-            Strategic Partners
-          </motion.p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
-            {PARTNERS_DATA.strategic.map((partner, i) => (
-              <PartnerCard key={i} partner={partner} index={i} />
-            ))}
+          {/* Strategic Partners */}
+          <div>
+            <p className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6">
+              Strategic Partners
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+              {PARTNERS_DATA.strategic.map((partner, i) => (
+                <PartnerCard key={i} partner={partner} />
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* Industry Partners */}
-        <div>
-          <motion.p 
-            className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.6 }}
-          >
-            Industry Partners
-          </motion.p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
-            {PARTNERS_DATA.industry.map((partner, i) => (
-              <PartnerCard key={i} partner={partner} index={i} />
-            ))}
+          {/* Industry Partners */}
+          <div>
+            <p className="text-center text-sm font-bold tracking-widest uppercase text-gray-400 mb-6">
+              Industry Partners
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+              {PARTNERS_DATA.industry.map((partner, i) => (
+                <PartnerCard key={i} partner={partner} />
+              ))}
+            </div>
           </div>
+
         </div>
 
         {/* Become a Partner CTA */}
         <motion.div 
           className="mt-20 text-center"
           initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.7, duration: 0.8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
         >
           <p className="text-gray-500 mb-4">Want to join these industry leaders?</p>
           <a

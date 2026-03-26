@@ -1,8 +1,12 @@
 'use client'
 
 import { motion, useInView } from 'motion/react'
-import { useRef } from 'react'
+import { useRef, useEffect } from 'react'
 import { CardSpotlight } from "@/components/ui/card-spotlight"
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const BENEFITS = [
   {
@@ -31,26 +35,47 @@ const BENEFITS = [
   },
 ]
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15, delayChildren: 0.2 },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    transition: { duration: 0.7, ease: [0.19, 1, 0.22, 1] as const }
-  },
-}
-
 export function PartnershipBenefits() {
   const sectionRef = useRef<HTMLElement>(null)
+  const gridRef = useRef<HTMLDivElement>(null)
   const isInView = useInView(sectionRef, { once: true, amount: 0.15 })
+
+  useEffect(() => {
+    if (!gridRef.current) return
+
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>('.benefit-card')
+
+      // Set initial state
+      gsap.set(cards, {
+        opacity: 0,
+        y: 60,
+        scale: 0.95,
+      })
+
+      // Animate cards with stagger when grid comes into view
+      ScrollTrigger.create({
+        trigger: gridRef.current,
+        start: 'top bottom-=150',
+        once: true,
+        onEnter: () => {
+          gsap.to(cards, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 1,
+            stagger: {
+              amount: 0.4,
+              from: 'start',
+            },
+            ease: 'power3.out',
+          })
+        },
+      })
+    }, gridRef)
+
+    return () => ctx.revert()
+  }, [])
 
   return (
     <section ref={sectionRef} className="bg-surface py-24 px-6 md:px-12 w-full border-y border-gray-200">
@@ -88,18 +113,15 @@ export function PartnershipBenefits() {
           </motion.p>
         </div>
 
-        {/* Benefits Grid - Spotlight Cards */}
-        <motion.div 
+        {/* Benefits Grid - Spotlight Cards with GSAP */}
+        <div 
+          ref={gridRef}
           className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
         >
           {BENEFITS.map((benefit, i) => (
-            <motion.div 
+            <div 
               key={i} 
-              variants={itemVariants}
-              className="relative group h-full"
+              className="benefit-card relative group h-full"
             >
               <CardSpotlight
                 className="relative h-full bg-white border border-gray-200 shadow-xl group-hover:border-brand/30 transition-colors duration-500 overflow-visible p-0 rounded-none"
@@ -141,9 +163,9 @@ export function PartnershipBenefits() {
                   </div>
                 </div>
               </CardSpotlight>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
       </div>
     </section>

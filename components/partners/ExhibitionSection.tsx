@@ -108,8 +108,8 @@ export function ExhibitionSection() {
         >
           <div className="relative aspect-4/3 lg:aspect-square w-full overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1200&auto=format&fit=crop"
-              alt="Exhibition hall"
+              src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop"
+              alt="BITS Pilani Hyderabad Campus"
               fill
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -120,7 +120,7 @@ export function ExhibitionSection() {
                 <MapPin size={20} />
               </div>
               <div>
-                <p className="font-bold">BITS Pilani, Hyderabad</p>
+                <p className="font-bold">BITS, Hyderabad</p>
                 <p className="text-white/60 text-sm">25th – 26th October 2026</p>
               </div>
             </div>
