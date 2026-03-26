@@ -14,9 +14,9 @@ echo "🎨 Optimizing images from $RAW_DIR to $PUB_DIR..."
 # Copy everything so we don't destroy their originals
 cp "$RAW_DIR"/* "$PUB_DIR"/ 2>/dev/null || true
 
-# Compress and resize
+# Compress, resize, and bake EXIF orientation
 if ls "$PUB_DIR"/*.{jpg,JPG,jpeg,JPEG,png,PNG} 1> /dev/null 2>&1; then
-    mogrify -resize 1600x1600\> -quality 75 "$PUB_DIR"/*.{jpg,JPG,jpeg,JPEG,png,PNG} 2>/dev/null || true
+    mogrify -auto-orient -resize 1600x1600\> -quality 75 "$PUB_DIR"/*.{jpg,JPG,jpeg,JPEG,png,PNG} 2>/dev/null || true
 fi
 
 # Step 2: Generate JSON Manifest
