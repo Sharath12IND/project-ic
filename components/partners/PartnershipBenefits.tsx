@@ -1,12 +1,7 @@
 'use client'
 
-import { motion, useInView } from 'motion/react'
-import { useRef, useEffect } from 'react'
+import { motion } from 'motion/react'
 import { CardSpotlight } from "@/components/ui/card-spotlight"
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const BENEFITS = [
   {
@@ -35,50 +30,26 @@ const BENEFITS = [
   },
 ]
 
+// Variants for staggering cards
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+      delayChildren: 0.3
+    }
+  }
+}
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40, scale: 0.95 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease: [0.19, 1, 0.22, 1] as const } }
+}
+
 export function PartnershipBenefits() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const gridRef = useRef<HTMLDivElement>(null)
-  const isInView = useInView(sectionRef, { once: true, amount: 0.15 })
-
-  useEffect(() => {
-    if (!gridRef.current) return
-
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>('.benefit-card')
-
-      // Set initial state
-      gsap.set(cards, {
-        opacity: 0,
-        y: 60,
-        scale: 0.95,
-      })
-
-      // Animate cards with stagger when grid comes into view
-      ScrollTrigger.create({
-        trigger: gridRef.current,
-        start: 'top bottom-=150',
-        once: true,
-        onEnter: () => {
-          gsap.to(cards, {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 1,
-            stagger: {
-              amount: 0.4,
-              from: 'start',
-            },
-            ease: 'power3.out',
-          })
-        },
-      })
-    }, gridRef)
-
-    return () => ctx.revert()
-  }, [])
-
   return (
-    <section ref={sectionRef} className="bg-surface py-24 px-6 md:px-12 w-full border-y border-gray-200">
+    <section className="bg-surface py-24 px-6 md:px-12 w-full border-y border-gray-200 overflow-hidden">
       <div className="max-w-[93%] mx-auto">
         
         {/* Header */}
@@ -86,7 +57,8 @@ export function PartnershipBenefits() {
           <motion.div
             className="inline-flex items-center gap-3"
             initial={{ opacity: 0, scaleX: 0 }}
-            animate={isInView ? { opacity: 1, scaleX: 1 } : {}}
+            whileInView={{ opacity: 1, scaleX: 1 }}
+            viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
           >
             <span className="h-px w-8 bg-brand" />
@@ -97,8 +69,9 @@ export function PartnershipBenefits() {
           <motion.h2 
             className="text-3xl md:text-5xl lg:text-6xl font-black text-black leading-[1.1] tracking-tight"
             initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
-            animate={isInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
-            transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] as const }}
           >
             Unlock Unparalleled Value
           </motion.h2>
@@ -106,22 +79,27 @@ export function PartnershipBenefits() {
           <motion.p 
             className="text-gray-600 text-lg md:text-xl leading-relaxed mt-2 max-w-2xl"
             initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
           >
             Partnering with Innovators Conclave 2026 offers numerous benefits to organizations looking to expand their reach and connect with the next generation.
           </motion.p>
         </div>
 
-        {/* Benefits Grid - Spotlight Cards with GSAP */}
-        <div 
-          ref={gridRef}
+        {/* Benefits Grid - Spotlight Cards with Framer Motion */}
+        <motion.div 
           className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
         >
           {BENEFITS.map((benefit, i) => (
-            <div 
+            <motion.div 
               key={i} 
-              className="benefit-card relative group h-full"
+              variants={cardVariants}
+              className="relative group h-full"
             >
               <CardSpotlight
                 className="relative h-full bg-white border border-gray-200 shadow-xl group-hover:border-brand/30 transition-colors duration-500 overflow-visible p-0 rounded-none"
@@ -135,7 +113,7 @@ export function PartnershipBenefits() {
                 <div className="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-brand opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-brand opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
-                <div className="relative z-10 p-8 md:p-10 flex flex-col gap-6 pointer-events-none group-hover:pointer-events-auto">
+                <div className="relative z-10 p-8 md:p-10 flex flex-col gap-6 pointer-events-none group-hover:pointer-events-auto h-full">
                   {/* Number + Accent */}
                   <div className="flex items-center justify-between">
                     <span className="text-6xl font-black text-gray-100 group-hover:text-brand/20 transition-colors duration-300">
@@ -145,12 +123,12 @@ export function PartnershipBenefits() {
                   </div>
 
                   {/* Content */}
-                  <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-4 flex-1">
                     <h3 className="text-2xl font-bold text-black tracking-tight">{benefit.title}</h3>
-                    <p className="text-gray-500 leading-relaxed">{benefit.desc}</p>
+                    <p className="text-gray-500 leading-relaxed mb-4">{benefit.desc}</p>
                     
                     {/* Feature Pills */}
-                    <div className="flex flex-wrap gap-2 mt-2">
+                    <div className="flex flex-wrap gap-2 mt-auto">
                       {benefit.features.map((feature, j) => (
                         <span 
                           key={j} 
@@ -163,9 +141,9 @@ export function PartnershipBenefits() {
                   </div>
                 </div>
               </CardSpotlight>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
       </div>
     </section>
