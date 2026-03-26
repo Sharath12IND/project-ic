@@ -197,7 +197,7 @@ const ShaderMaterial = ({
     
     // R3F v9 alpha compatibility: accumulate delta if clock is stripped from context
     timeRef.current += delta;
-    // @ts-expect-error - R3F alpha typing strips clock but we gracefully fallback
+    
     const timestamp = state.clock?.elapsedTime ?? timeRef.current;
     
     if (timestamp - lastFrameTimeRef.current < 1 / maxFps) {

@@ -1,5 +1,6 @@
 "use client"
 
+import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Instagram, Linkedin, Twitter, Phone, Mail, MapPin } from 'lucide-react'
@@ -8,12 +9,20 @@ import { ArrowRight } from 'lucide-react'
 const FOOTER_LINKS = [
   { label: 'Home',       href: '/' },
   { label: 'About',      href: '/about' },
+  { label: 'Gallery',    href: '/gallery' },
   { label: 'Hackathon',  href: '/hackathon' },
   { label: 'Speakers',   href: '/speakers' },
   { label: 'Partners',   href: '/partners' },
 ]
 
 export function Footer() {
+  const pathname = usePathname()
+
+  // Hide footer on specific pages like infinite canvas gallery
+  if (pathname === '/gallery') {
+    return null
+  }
+
   return (
     <footer className="bg-black text-white pt-24 pb-8 overflow-hidden border-t border-white/10 relative">
       <div className="container mx-auto px-6 md:px-12">

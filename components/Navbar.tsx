@@ -15,6 +15,7 @@ import {
 const NAV_LINKS = [
   { label: 'Home',       href: '/' },
   { label: 'About',      href: '/about' },
+  { label: 'Gallery',    href: '/gallery' },
   { label: 'Hackathon',  href: '/hackathon' },
   { label: 'Speakers',   href: '/speakers' },
   { label: 'Partners',   href: '/partners' },
