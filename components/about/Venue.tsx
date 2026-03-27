@@ -38,9 +38,9 @@ export function Venue() {
                 <MapPin className="text-brand" size={24} />
               </div>
               <div className="flex flex-col gap-1">
-                <h3 className="text-xl font-bold">BITS Pilani, Hyderabad Campus</h3>
+                <h3 className="text-xl font-bold">JNTU Anantapuram</h3>
                 <p className="text-gray-600 leading-relaxed max-w-md">
-                  Jawahar Nagar, Kapra Mandal, Medchal District, Hyderabad, Telangana 500078
+                  Sir Mokshagundam Visvesvaraya Road, Anantapuram, Andhra Pradesh 515002
                 </p>
               </div>
             </div>
@@ -50,8 +50,8 @@ export function Venue() {
                 <Calendar className="text-brand" size={24} />
               </div>
               <div className="flex flex-col gap-1">
-                <h3 className="text-xl font-bold">25th – 26th October 2026</h3>
-                <p className="text-gray-600">3 Days of Innovation & Impact</p>
+                <h3 className="text-xl font-bold">24th & 25th October 2026</h3>
+                <p className="text-gray-600">Days of Innovation & Impact</p>
               </div>
             </div>
           </div>
@@ -77,7 +77,7 @@ export function Venue() {
         >
           <Image 
             src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop"
-            alt="Hyderabad Campus"
+            alt="JNTU Anantapuram Campus"
             fill
             className="object-cover"
           />

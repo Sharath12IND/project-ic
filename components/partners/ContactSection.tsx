@@ -109,13 +109,13 @@ export function ContactSection() {
                 <div className="w-10 h-10 bg-white/20 flex items-center justify-center shrink-0">
                   <MapPin size={18} />
                 </div>
-                <span>BITS Pilani, Hyderabad Campus, Telangana, India</span>
+                <span>JNTU Anantapuram, Andhra Pradesh, India</span>
               </div>
             </div>
 
             <div className="mt-auto pt-8 border-t border-white/20">
               <p className="text-white/60 text-sm">Event Dates</p>
-              <p className="text-xl font-bold">25th – 26th October 2026</p>
+              <p className="text-xl font-bold">24th & 25th October 2026</p>
             </div>
           </motion.div>
 

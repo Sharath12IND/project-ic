@@ -187,9 +187,9 @@ export function Hero({ introDone = true }: { introDone?: boolean }) {
           transition={{ duration: 0.5, delay: 1.7, ease: "easeOut" }}
         >
           <MapPinIcon size={13} className="shrink-0 opacity-75" aria-hidden="true" />
-          25th – 26th October 2026
+          24th & 25th October 2026
           <span className="text-white/75 mx-0.5">·</span>
-          BITS Pilani, Hyderabad Campus
+          JNTU Anantapuram, Andhra Pradesh
         </motion.div>
 
         <motion.div

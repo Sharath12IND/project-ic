@@ -50,7 +50,7 @@ export function AboutPreview() {
           <p>
             Innovators Conclave 2026 is a premier platform bringing together student
             innovators, entrepreneurs, and change-makers from across the country.
-            This immersive event in Hyderabad features keynote presentations, multi-track
+            This immersive event in Anantapuram features keynote presentations, multi-track
             hackathons, panel discussions, and expansive exhibition opportunities.
           </p>
           <p>

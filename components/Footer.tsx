@@ -97,7 +97,7 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-3">
                 <MapPin size={18} className="text-brand shrink-0" />
-                <span>Hyderabad, India</span>
+                <span>JNTU Anantapuram, Andhra Pradesh</span>
               </div>
             </div>
           </div>
