@@ -19,9 +19,9 @@ export function SpeakersHero() {
            initial={{ opacity: 0, scale: 0.8, filter: 'blur(10px)' }}
            animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
            transition={{ duration: 1, ease: 'easeOut' }}
-           className="px-6 py-2 rounded-full border border-white/20 bg-white/5 backdrop-blur-md"
+           className="px-6 py-2"
         >
-           <span className="text-white font-bold tracking-[0.3em] uppercase text-sm md:text-base">Leading Perspectives</span>
+          <span className="text-white/50 font-bold tracking-[0.6em] uppercase text-sm md:text-base">Leading Perspectives</span>
         </motion.div>
 
         {/* Massive Animated Typography */}

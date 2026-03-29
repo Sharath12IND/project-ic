@@ -25,8 +25,8 @@ const OPPORTUNITIES = [
     desc: 'A formal participation certificate recognizing the efforts of all eligible attendees.'
   },
   {
-    title: '24-Hour Marathon',
-    desc: 'Intensive 24-hour onsite event forcing rapid prototyping, backed by 50+ mentors across 5 critical domains.'
+    title: '36-Hour Marathon',
+    desc: 'Intensive 36-hour onsite event forcing rapid prototyping, backed by 50+ mentors across 5 critical domains.'
   }
 ]
 
@@ -82,7 +82,7 @@ export function HackathonAbout() {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
           >
-            Targeted at student technologists, developers, and early-stage innovators. A 24-hour onsite event dedicated to addressing real-world challenges through deep innovation and cross-disciplinary collaboration.
+            Targeted at student technologists, developers, and early-stage innovators. A 36-hour onsite event dedicated to addressing real-world challenges through deep innovation and cross-disciplinary collaboration.
           </motion.p>
         </div>
 
