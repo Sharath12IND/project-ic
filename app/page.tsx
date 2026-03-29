@@ -13,6 +13,7 @@ import SpeakersPreview from '@/components/home/SpeakersPreview'
 import PartnersPreview from '@/components/home/PartnersPreview'
 import { CTA } from '@/components/CTA'
 import { OpeningSequence } from '@/components/OpeningSequence'
+import { PartnersShowcase } from '@/components/partners/PartnersShowcase'
 
 export default function Home() {
   const [introDone, setIntroDone] = useState(false)
@@ -55,6 +56,7 @@ export default function Home() {
       <SpeakersPreview />
       <PartnersPreview />
       <SponsorshipSection />
+      <PartnersShowcase />
       <CTA />
     </>
   )

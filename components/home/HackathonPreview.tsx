@@ -54,11 +54,11 @@ export function HackathonPreview() {
             transition={{ duration: 0.9, delay: 0.35, ease: 'easeOut' }}
           >
             <div className="flex flex-col gap-2">
-              <span className="text-4xl lg:text-6xl font-black text-black">₹5L+</span>
+              <span className="text-4xl lg:text-6xl font-black text-black">₹9L</span>
               <span className="text-sm font-bold tracking-widest text-gray-500 uppercase">Prize Pool</span>
             </div>
             <div className="flex flex-col gap-2">
-              <span className="text-4xl lg:text-6xl font-black text-black">10+</span>
+              <span className="text-4xl lg:text-6xl font-black text-black">5</span>
               <span className="text-sm font-bold tracking-widest text-gray-500 uppercase">Tracks</span>
             </div>
           </motion.div>
