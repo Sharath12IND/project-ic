@@ -1,136 +1,109 @@
 'use client'
 
-import React, { useRef } from 'react'
-import { motion, useInView } from 'motion/react'
-import { useGSAP } from '@gsap/react'
+import { useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
+import { motion, useInView } from 'motion/react'
 
-gsap.registerPlugin(ScrollTrigger)
-
-const DAY_1 = [
-  { time: '08:30 AM', title: 'Registration & Check-in', desc: 'Secure your spot and grab your participant kit.' },
-  { time: '09:30 AM', title: 'Inauguration & Welcome', desc: 'Kickoff with the Organizing Committee and Sponsors.' },
-  { time: '10:00 AM', title: 'Announcements', desc: 'Detailed briefing on track rules and submission criteria.' },
-  { time: '10:30 AM', title: 'Team Formation', desc: 'Find teammates (if needed), arrange seating.' },
-  { time: '11:00 AM', title: 'Mentorship Intro', desc: 'Meet track leads and mentors for guidance.' },
-  { time: '11:30 AM', title: 'Ideation Phase', desc: 'Brainstorm, refine concepts, assign roles.' },
-  { time: '01:00 PM', title: 'Lunch Break', desc: 'Buffet lunch with peers and mentors.' },
-  { time: '02:00 PM', title: 'Core Development', desc: 'Build the MVP structure, intense coding begins.' },
-  { time: '05:00 PM', title: 'First Evaluation', desc: 'Mentors review progress and track leads.' },
-  { time: '08:00 PM', title: 'Dinner', desc: 'Buffet dinner and recap of the day.' },
-  { time: '09:00 PM', title: 'Intensive Coding', desc: 'Debugging and feature integration into the night.' },
-]
-
-const DAY_2 = [
-  { time: '12:00 AM', title: 'Midnight Sprint', desc: 'Overnight coding continues strictly.' },
-  { time: '08:00 AM', title: 'Breakfast', desc: 'Fresh breakfast served for the survivors.' },
-  { time: '09:00 AM', title: 'Finalize Prototyping', desc: 'Complete features, integrate APIs, prepare pitches.' },
-  { time: '11:00 AM', title: 'Submission Portal', desc: 'Teams submit projects via the official portal.' },
-  { time: '12:00 PM', title: 'Final Presentation', desc: '5-min showcase + 3-min Q&A per team.' },
-  { time: '01:30 PM', title: 'Judges Deliberation', desc: 'Judges finalize scores across all tracks.' },
-  { time: '03:00 PM', title: 'Awards Ceremony', desc: 'Winners announced, prize distribution.' },
-]
-
-function TimelineCard({ item }: { item: { time: string; title: string; desc: string } }) {
-  return (
-    <div className="w-[85vw] sm:w-[50vw] md:w-[40vw] lg:w-[30vw] xl:w-[26vw] shrink-0 group">
-      <div className="bg-[#111] border border-white/10 hover:border-brand/40 hover:bg-white/3 hover:-translate-y-1 shadow-md hover:shadow-2xl transition-all duration-300 p-8 flex flex-col items-start relative h-[240px] justify-center">
-        {/* Brutalist Corner Crosshairs */}
-        <div className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-brand opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-        <div className="absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 border-brand opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-        <div className="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-brand opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-        <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-brand opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-
-        <span className="text-brand font-black tracking-widest text-xs uppercase mb-3">{item.time}</span>
-        <h3 className="text-xl font-black text-white mb-2 tracking-tight leading-tight group-hover:text-brand/80 transition-colors">{item.title}</h3>
-        <p className="text-white/60 text-sm leading-relaxed">{item.desc}</p>
-      </div>
-    </div>
-  )
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger, useGSAP)
 }
 
+interface TimelineEvent {
+  time: string
+  title: string
+  desc: string
+  tag?: string
+}
+
+const DAY_1: TimelineEvent[] = [
+  { time: '08:00 – 09:30 AM', title: 'Registration & Check-in', desc: 'Participants arrive at the venue and complete registration, team confirmation, and seating allocation.', tag: 'Arrival' },
+  { time: '09:30 – 09:45 AM', title: 'Inauguration', desc: 'Inauguration of Innovators Conclave Hackathon 2026 at JNTU Ananthapuram, Andhra Pradesh.', tag: 'Ceremony' },
+  { time: '09:45 – 09:55 AM', title: 'Lamp Lighting', desc: 'Traditional lamp lighting ceremony at the venue.' },
+  { time: '09:55 – 10:05 AM', title: 'Welcome Address', desc: 'Welcome address by the Chairman/President of the institute.' },
+  { time: '10:05 – 10:15 AM', title: 'Felicitation', desc: 'Felicitation of dignitaries and evaluators.' },
+  { time: '10:15 – 10:25 AM', title: 'Guest of Honor', desc: 'Speech by the Guest of Honor.' },
+  { time: '10:25 – 10:35 AM', title: 'Chief Guest', desc: 'Speech by the Chief Guest at the venue.' },
+  { time: '10:35 – 10:45 AM', title: 'Hackathon Briefing', desc: 'Briefing of hackathon rules, mentoring rounds, and the evaluation process.', tag: 'Important' },
+  { time: '10:45 – 11:00 AM', title: 'Refreshments', desc: 'Refreshment break. Participants gather in their respective panels for the 36-hour hackathon.' },
+  { time: '11:00 AM', title: 'Ideation & Coding Begins', desc: 'The hackathon clock starts. Teams begin ideation and building.', tag: 'Hackathon Start' },
+  { time: '11:30 AM – 01:00 PM', title: 'First Mentoring Session', desc: '7–10 minutes per team. Evaluators and experts train teams. Minimum 3 judges per panel.', tag: 'Mentoring' },
+  { time: '01:00 – 02:00 PM', title: 'Lunch', desc: 'Lunch break for all participants and mentors.' },
+  { time: '06:00 – 08:30 PM', title: 'First Round of Evaluation', desc: 'Minimum 3 judges per panel, 7 minutes per team — 4 minutes presenting, 3 minutes Q&A.', tag: 'Evaluation' },
+  { time: '08:30 – 09:00 PM', title: 'Dinner', desc: 'Dinner break.' },
+  { time: '09:00 PM', title: 'Coding Resumes', desc: 'Teams resume development and implementation.' },
+  { time: '12:00 – 12:15 AM', title: 'Midnight Energy Break', desc: 'Energy drink, juice, or equivalent provided to each individual team member.' },
+]
+
+const DAY_2: TimelineEvent[] = [
+  { time: '12:00 – 02:00 AM', title: 'Recreational Activity', desc: 'Cultural programme — Karaoke, Singing, Dance, Zumba. Coding continues in parallel.', tag: 'Fun' },
+  { time: '02:00 – 03:00 AM', title: 'Second Mentoring Session', desc: '7–10 minutes per team. Expert guidance on implementation strategy.', tag: 'Mentoring' },
+  { time: '03:00 AM', title: 'Midnight Coding Resumes', desc: 'Deep focus coding phase through the night.' },
+  { time: '06:00 – 07:30 AM', title: 'Breakfast', desc: 'Breakfast served for all participants.' },
+  { time: '09:00 – 11:00 AM', title: 'Second Round of Evaluation', desc: 'Minimum 6 judges per panel evaluating implementation of ideas.', tag: 'Evaluation' },
+  { time: '12:45 – 01:30 PM', title: 'Lunch', desc: 'Lunch break.' },
+  { time: '01:30 PM', title: 'Coding Continues', desc: 'Final stretch of development and polishing.' },
+  { time: '05:30 PM', title: 'Coding Stops', desc: 'All coding activity must cease. Final submissions locked.', tag: 'Deadline' },
+  { time: '05:30 – 07:00 PM', title: 'Final Round of Evaluation', desc: 'Minimum 3 judges per panel. Final evaluation of complete solutions.', tag: 'Final Evaluation' },
+  { time: '07:00 – 07:10 PM', title: 'Result Finalization', desc: 'Judges deliberate in a separate hall. Internal discussion and team shortlisting.' },
+  { time: '07:20 – 08:00 PM', title: 'Valedictory & Prize Distribution', desc: 'Valedictory session, prize distribution ceremony. Participants depart.', tag: 'Awards' },
+]
+
 export function HackathonTimeline() {
-  const headingRef = useRef<HTMLDivElement>(null)
-  const headingInView = useInView(headingRef, { once: true, amount: 0.5 })
+  const [activeDay, setActiveDay] = useState<1 | 2>(1)
+  const headerRef = useRef<HTMLDivElement>(null)
+  const headerInView = useInView(headerRef, { once: true, amount: 0.5 })
+  const timelineRef = useRef<HTMLDivElement>(null)
 
-  // Day 1 refs — mirrors Highlights.tsx pattern exactly
-  const day1ContainerRef = useRef<HTMLElement>(null)
-  const day1StripRef = useRef<HTMLDivElement>(null)
+  const events = activeDay === 1 ? DAY_1 : DAY_2
 
-  // Day 2 refs
-  const day2ContainerRef = useRef<HTMLElement>(null)
-  const day2StripRef = useRef<HTMLDivElement>(null)
-
-  // Day 1 GSAP — exact same pattern as Highlights.tsx
+  // GSAP scroll-driven progress line + node entrance
   useGSAP(() => {
-    if (!day1StripRef.current || !day1ContainerRef.current) return
+    if (!timelineRef.current) return
 
-    const tween = gsap.to(day1StripRef.current, {
-      x: () => {
-        const stripWidth = day1StripRef.current?.scrollWidth || 0
-        const windowWidth = window.innerWidth
-        return -(stripWidth - windowWidth)
-      },
-      ease: "none",
+    // Reset progress line on day change
+    gsap.set('.hackathon-progress-line', { height: 0 })
+
+    gsap.to('.hackathon-progress-line', {
+      height: '100%',
+      ease: 'none',
+      scrollTrigger: {
+        trigger: timelineRef.current,
+        start: 'top center',
+        end: 'bottom center',
+        scrub: 1,
+      }
     })
 
-    ScrollTrigger.create({
-      trigger: day1ContainerRef.current,
-      start: "center center",
-      end: () => {
-        const stripWidth = day1StripRef.current?.scrollWidth || 0
-        const windowWidth = window.innerWidth
-        return `+=${Math.abs(-(stripWidth - windowWidth)) * 1.5}`
-      },
-      pin: true,
-      animation: tween,
-      scrub: 1,
-      invalidateOnRefresh: true,
+    // Animate nodes in with stagger
+    const nodes = gsap.utils.toArray('.hackathon-timeline-node') as HTMLElement[]
+    nodes.forEach((node) => {
+      gsap.from(node, {
+        opacity: 0,
+        y: 30,
+        duration: 0.6,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: node,
+          start: 'top 90%',
+          toggleActions: 'play none none reverse'
+        }
+      })
     })
 
-    return () => { tween.kill() }
-  }, { scope: day1ContainerRef })
-
-  // Day 2 GSAP — same pattern, scrolls right-to-left (card 1 appears first from right)
-  useGSAP(() => {
-    if (!day2StripRef.current || !day2ContainerRef.current) return
-
-    const stripWidth = day2StripRef.current.scrollWidth
-    const windowWidth = window.innerWidth
-
-    // Start: strip is shifted left so Card 1 (far right of reversed flex) is just off-screen right
-    gsap.set(day2StripRef.current, { x: -(stripWidth - windowWidth) })
-
-    const tween = gsap.to(day2StripRef.current, {
-      x: 0,
-      ease: "none",
-    })
-
-    ScrollTrigger.create({
-      trigger: day2ContainerRef.current,
-      start: "center center",
-      end: () => {
-        return `+=${Math.abs(-(stripWidth - windowWidth)) * 1.5}`
-      },
-      pin: true,
-      animation: tween,
-      scrub: 1,
-      invalidateOnRefresh: true,
-    })
-
-    return () => { tween.kill() }
-  }, { scope: day2ContainerRef })
+  }, { scope: timelineRef, dependencies: [activeDay], revertOnUpdate: true })
 
   return (
-    <>
-      {/* ─── HEADING ─── */}
-      <section className="bg-black text-white w-full pt-24 pb-12 px-6">
-        <div ref={headingRef} className="flex flex-col items-center text-center gap-4 max-w-5xl mx-auto">
+    <section className="bg-black text-white py-24 px-6 md:px-12 w-full border-t border-white/10 relative z-10">
+      <div className="max-w-5xl mx-auto flex flex-col gap-16">
+
+        {/* Header */}
+        <div ref={headerRef} className="flex flex-col items-center text-center gap-4">
           <motion.div
             className="inline-flex items-center gap-3"
             initial={{ opacity: 0, scaleX: 0 }}
-            animate={headingInView ? { opacity: 1, scaleX: 1 } : {}}
+            animate={headerInView ? { opacity: 1, scaleX: 1 } : {}}
             transition={{ duration: 0.8, ease: 'easeOut' }}
           >
             <span className="h-px w-8 bg-brand" />
@@ -138,66 +111,112 @@ export function HackathonTimeline() {
             <span className="h-px w-8 bg-brand" />
           </motion.div>
           <motion.h2
-            className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tighter text-white"
+            className="text-3xl md:text-5xl lg:text-7xl font-black text-white leading-tight tracking-tighter"
             initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
-            animate={headingInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
+            animate={headerInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
             transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
           >
-            Event Timeline
+            36-Hour Event Timeline
           </motion.h2>
           <motion.p
             className="text-white/60 text-lg md:text-xl max-w-2xl leading-relaxed mt-2 font-light"
             initial={{ opacity: 0, y: 20 }}
-            animate={headingInView ? { opacity: 1, y: 0 } : {}}
+            animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
           >
-            Scroll through the complete 24-hour journey — Day 01 first, then Day 02.
+            Every minute of the hackathon, meticulously planned. Switch between days to explore the full agenda.
           </motion.p>
         </div>
-      </section>
 
-      {/* ─── DAY 01 LABEL ─── */}
-      <div className="bg-black w-full py-6 px-6 md:px-12">
-        <div className="max-w-[93%] mx-auto">
-          <span className="text-white/10 text-6xl md:text-8xl font-black tracking-tighter">DAY 01</span>
-        </div>
-      </div>
+        {/* Day Switcher Tabs */}
+        <motion.div
+          className="flex items-center justify-center gap-4"
+          initial={{ opacity: 0, y: 20 }}
+          animate={headerInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.4 }}
+        >
+          <button
+            onClick={() => setActiveDay(1)}
+            className={`relative px-8 py-4 font-black tracking-widest text-sm uppercase transition-all duration-300 border cursor-pointer ${
+              activeDay === 1
+                ? 'bg-brand text-white border-brand shadow-[0_0_30px_rgba(82,39,255,0.3)]'
+                : 'bg-transparent text-white/50 border-white/10 hover:border-white/30 hover:text-white'
+            }`}
+          >
+            Day 01
+            <span className="block text-[10px] font-medium tracking-normal normal-case mt-1 opacity-70">24th Oct 2026</span>
+          </button>
+          <button
+            onClick={() => setActiveDay(2)}
+            className={`relative px-8 py-4 font-black tracking-widest text-sm uppercase transition-all duration-300 border cursor-pointer ${
+              activeDay === 2
+                ? 'bg-brand text-white border-brand shadow-[0_0_30px_rgba(82,39,255,0.3)]'
+                : 'bg-transparent text-white/50 border-white/10 hover:border-white/30 hover:text-white'
+            }`}
+          >
+            Day 02
+            <span className="block text-[10px] font-medium tracking-normal normal-case mt-1 opacity-70">25th Oct 2026</span>
+          </button>
+        </motion.div>
 
-      {/* ─── DAY 1 HORIZONTAL SCROLL ─── */}
-      <section ref={day1ContainerRef} className="bg-black py-8 w-full border-y border-white/5 overflow-hidden">
-        <div className="flex flex-col gap-8 w-full">
-          <div ref={day1StripRef} className="flex flex-row flex-nowrap gap-6 w-max">
-            <div className="shrink-0 w-[7.5vw] sm:w-[25vw] md:w-[27.5vw] lg:w-[32.5vw] xl:w-[36vw]" />
-            {DAY_1.map((item, i) => (
-              <TimelineCard key={`d1-${i}`} item={item} />
+        {/* Timeline Container */}
+        <div ref={timelineRef} key={activeDay} className="relative w-full py-6">
+
+          {/* Background Line */}
+          <div className="absolute left-[23px] top-0 bottom-0 w-[2px] bg-white/10 rounded-full" />
+
+          {/* Glowing Progress Line */}
+          <div className="hackathon-progress-line absolute left-[22px] top-0 w-[4px] bg-brand shadow-[0_0_15px_rgba(82,39,255,0.6)] rounded-full h-0 z-10 origin-top" />
+
+          {/* Events */}
+          <div className="flex flex-col gap-0 relative z-20">
+            {events.map((item, i) => (
+              <div
+                key={`${activeDay}-${i}`}
+                className="hackathon-timeline-node flex items-start gap-6 group"
+              >
+                {/* Node Dot */}
+                <div className="flex flex-col items-center shrink-0 pt-6">
+                  <div className={`w-[12px] h-[12px] rounded-full border-2 relative z-20 transition-all duration-300 ${
+                    item.tag
+                      ? 'bg-brand border-brand shadow-[0_0_10px_rgba(82,39,255,0.5)]'
+                      : 'bg-[#111] border-white/30 group-hover:border-brand group-hover:bg-brand/20'
+                  }`} />
+                </div>
+
+                {/* Content */}
+                <div className="flex-1 border-b border-white/5 py-6 group-hover:border-white/15 transition-colors duration-300">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:gap-8">
+                    {/* Time */}
+                    <span className="text-brand font-black tracking-wider text-xs uppercase shrink-0 sm:w-[180px] sm:text-right sm:pt-1">
+                      {item.time}
+                    </span>
+
+                    {/* Details */}
+                    <div className="flex-1 mt-2 sm:mt-0">
+                      <div className="flex items-center gap-3 flex-wrap">
+                        <h3 className="text-lg font-bold text-white group-hover:text-brand/90 transition-colors duration-300 leading-tight">
+                          {item.title}
+                        </h3>
+                        {item.tag && (
+                          <span className="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 border border-brand/20 px-3 py-1">
+                            {item.tag}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-white/50 text-sm leading-relaxed mt-2">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             ))}
-            <div className="shrink-0 w-[7.5vw] sm:w-[25vw] md:w-[27.5vw] lg:w-[32.5vw] xl:w-[36vw]" />
           </div>
-        </div>
-      </section>
 
-      {/* ─── DAY 02 LABEL ─── */}
-      <div className="bg-black w-full py-6 px-6 md:px-12">
-        <div className="max-w-[93%] mx-auto flex justify-end">
-          <span className="text-white/10 text-6xl md:text-8xl font-black tracking-tighter">DAY 02</span>
         </div>
+
       </div>
-
-      {/* ─── DAY 2 HORIZONTAL SCROLL (reversed direction) ─── */}
-      <section ref={day2ContainerRef} className="bg-black py-8 w-full border-y border-white/5 overflow-hidden">
-        <div className="flex flex-col gap-8 w-full">
-          <div ref={day2StripRef} className="flex flex-row flex-nowrap gap-6 w-max">
-            <div className="shrink-0 w-[7.5vw] sm:w-[25vw] md:w-[27.5vw] lg:w-[32.5vw] xl:w-[36vw]" />
-            {DAY_2.map((item, i) => (
-              <TimelineCard key={`d2-${i}`} item={item} />
-            ))}
-            <div className="shrink-0 w-[7.5vw] sm:w-[25vw] md:w-[27.5vw] lg:w-[32.5vw] xl:w-[36vw]" />
-          </div>
-        </div>
-      </section>
-
-      {/* Bottom spacing */}
-      <div className="bg-black w-full h-16" />
-    </>
+    </section>
   )
 }

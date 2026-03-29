@@ -13,21 +13,15 @@ if (typeof window !== 'undefined') {
 const PROGRAM = [
   {
     day: 'Day 1',
-    date: 'Oct 25, 2026',
-    title: 'Kickoff & Ideation',
-    desc: 'Attend the opening ceremony, receive problem statements, firm up your teams, and begin intensive brainstorming with direct mentor guidance.',
+    date: 'Oct 24, 2026',
+    title: 'Inauguration, Ideation & Development',
+    desc: 'Registration, formal inauguration at JNTU Ananthapuram, hackathon kickoff, first mentoring session, and first round of evaluation. Coding continues through the night.',
   },
   {
     day: 'Day 2',
-    date: 'Oct 26, 2026',
-    title: 'Development & Mentorship',
-    desc: 'Deep immersive work on developing your solution. Benefit from continuous mentor support, expert technical workshops, and progress check-ins.',
-  },
-  {
-    day: 'Day 3',
-    date: 'Oct 27, 2026',
-    title: 'Pitch & Awards',
-    desc: 'Complete your project, refine your presentation, and pitch your solution to the judges for evaluation, seed capital awards, and incubation offers.',
+    date: 'Oct 25, 2026',
+    title: 'Final Sprint, Evaluation & Awards',
+    desc: 'Overnight cultural activities, second mentoring and evaluation rounds, final coding sprint until 5:30 PM, final evaluation, result finalization, valedictory, and prize distribution.',
   },
 ]
 
@@ -90,7 +84,7 @@ export function EventTimeline() {
             animate={headerInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
             transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
           >
-            The 3-Day Innovation Journey
+            The 2-Day Innovation Journey
           </motion.h2>
         </div>
 
