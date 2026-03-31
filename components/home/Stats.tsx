@@ -160,14 +160,14 @@ export function Stats() {
         <GridItem src={GRID_IMAGES[2]} />
         <GridItem src={GRID_IMAGES[3]} />
         
-        <GridText value="1000+" label="Innovators" baseSize="8.5vw" />
+        <GridText value="7000+" label="Innovators" baseSize="8.5vw" />
 
         <GridItem src={GRID_IMAGES[4]} />
         <GridItem src={GRID_IMAGES[5]} />
         <GridItem src={GRID_IMAGES[6]} />
         <GridItem src={GRID_IMAGES[7]} />
         
-        <GridText value="30+" label="Speakers" highlight baseSize="10vw" />
+        <GridText value="60+" label="Speakers" highlight baseSize="10vw" />
 
         <GridItem src={GRID_IMAGES[8]} />
         <GridItem src={GRID_IMAGES[9]} />
@@ -181,10 +181,10 @@ export function Stats() {
         <GridItem src={GRID_IMAGES[2]} />
         <GridItem src={GRID_IMAGES[3]} />
 
-        <GridText value="10+" label="Tracks" highlight baseSize="11vw" />
+        {/* <GridText value="10+" label="Tracks" highlight baseSize="11vw" />
 
         <GridItem src={GRID_IMAGES[4]} />
-        <GridItem src={GRID_IMAGES[5]} />
+        <GridItem src={GRID_IMAGES[5]} /> */}
       </div>
     </section>
   )
