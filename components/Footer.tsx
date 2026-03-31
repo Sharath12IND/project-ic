@@ -26,10 +26,10 @@ export function Footer() {
   return (
     <footer className="bg-black text-white pt-24 pb-8 overflow-hidden border-t border-white/10 relative">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 mb-20">
           
           {/* Logo, Description & Socials */}
-          <div className="flex flex-col items-start gap-6">
+          <div className="flex flex-col items-start gap-6 lg:col-span-1">
             <Link
               href="/"
               className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
@@ -73,6 +73,21 @@ export function Footer() {
                   {label}
                 </Link>
               ))}
+            </nav>
+          </div>
+
+          {/* Tourism Links */}
+          <div className="flex flex-col gap-6">
+            <h4 className="text-[13px] font-bold tracking-[0.15em] uppercase text-white/50">
+              Explore
+            </h4>
+            <nav className="flex flex-col gap-4">
+              <Link href="/tourism/how-to-reach" className="text-white/80 hover:text-white transition-colors duration-200 w-fit text-[15px] font-medium">How to Reach</Link>
+              <Link href="/tourism/places-of-interest" className="text-white/80 hover:text-white transition-colors duration-200 w-fit text-[15px] font-medium">Places of Interest</Link>
+              <Link href="/tourism/eco-tourism" className="text-white/80 hover:text-white transition-colors duration-200 w-fit text-[15px] font-medium">Eco Tourism</Link>
+              <Link href="/tourism/heritage-tourism" className="text-white/80 hover:text-white transition-colors duration-200 w-fit text-[15px] font-medium">Heritage Tourism</Link>
+              <Link href="/tourism/religious-tourism" className="text-white/80 hover:text-white transition-colors duration-200 w-fit text-[15px] font-medium">Religious Tourism</Link>
+              <Link href="/tourism/ananthapuramu-cluster" className="text-white/80 hover:text-white transition-colors duration-200 w-fit text-[15px] font-medium">Ananthapuram Cluster</Link>
             </nav>
           </div>
 
