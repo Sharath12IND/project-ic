@@ -76,14 +76,15 @@ function LocationCard({ location, index }: { location: TourismLocation; index: n
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8, ease: 'easeOut' }}
     >
-      <div className="w-full lg:w-1/2 relative aspect-4/3 rounded-sm overflow-hidden shadow-lg bg-gray-200">
+      <div className="w-full lg:w-[40%] shrink-0 relative aspect-[4/3] rounded-sm overflow-hidden shadow-lg bg-gray-200">
         {location.imageUrl ? (
           <Image 
             src={location.imageUrl} 
             alt={location.name}
             fill
+            sizes="(max-width: 1024px) 100vw, 40vw"
             className="object-cover hover:scale-105 transition-transform duration-700"
-            unoptimized
+            quality={90}
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-gray-400">
@@ -92,7 +93,7 @@ function LocationCard({ location, index }: { location: TourismLocation; index: n
         )}
       </div>
 
-      <div className="w-full lg:w-1/2">
+      <div className="w-full lg:w-[60%] flex flex-col justify-center">
         <div className="text-brand font-black text-7xl lg:text-[7rem] opacity-20 mb-4 lg:mb-6 leading-none">{String(index + 1).padStart(2, '0')}</div>
         <h2 className="text-4xl lg:text-5xl font-black mb-6 text-black tracking-tight">{location.name}</h2>
         <div className="prose prose-xl text-gray-700 leading-relaxed max-w-none">
