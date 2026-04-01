@@ -1,5 +1,6 @@
 import { AboutHeroOverview } from '@/components/about/AboutHeroOverview'
 import { WhoShouldAttend } from '@/components/about/WhoShouldAttend'
+import { WhyThisYear } from '@/components/about/WhyThisYear'
 import { WhyAttend } from '@/components/about/WhyAttend'
 import { EventTimeline } from '@/components/about/EventTimeline'
 import { Venue } from '@/components/about/Venue'
@@ -14,6 +15,7 @@ export default function AboutPage() {
     <main className="flex min-h-screen flex-col items-center justify-between w-full">
       <AboutHeroOverview />
       <WhoShouldAttend />
+      <WhyThisYear />
       <WhyAttend />
       <EventTimeline />
       <Venue />
