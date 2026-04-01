@@ -78,7 +78,7 @@ export function PitchFloorFormat() {
   }, { scope: timelineRef })
 
   return (
-    <section className="bg-black text-white py-24 px-6 md:px-12 w-full border-t border-white/10 relative z-10">
+    <section className="bg-surface text-black py-24 px-6 md:px-12 w-full border-y border-gray-200 relative z-10">
       <div className="max-w-5xl mx-auto flex flex-col gap-16">
 
         {/* Header */}
@@ -94,7 +94,7 @@ export function PitchFloorFormat() {
             <span className="h-px w-8 bg-brand" />
           </motion.div>
           <motion.h2
-            className="text-3xl md:text-5xl lg:text-7xl font-black text-white leading-tight tracking-tighter"
+            className="text-3xl md:text-5xl lg:text-7xl font-black text-black leading-tight tracking-tighter"
             initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
             animate={headerInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
             transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
@@ -102,7 +102,7 @@ export function PitchFloorFormat() {
             Structured Interaction
           </motion.h2>
           <motion.p
-            className="text-white/60 text-lg md:text-xl max-w-2xl leading-relaxed mt-2 font-light"
+            className="text-gray-500 text-lg md:text-xl max-w-2xl leading-relaxed mt-2"
             initial={{ opacity: 0, y: 20 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
@@ -114,9 +114,9 @@ export function PitchFloorFormat() {
         {/* Timeline */}
         <div ref={timelineRef} className="relative w-full py-6">
           {/* Background Line */}
-          <div className="absolute left-[23px] top-0 bottom-0 w-[2px] bg-white/10 rounded-full" />
+          <div className="absolute left-[23px] top-0 bottom-0 w-[2px] bg-gray-200 rounded-full" />
           {/* Glowing Progress Line */}
-          <div className="pitchformat-progress-line absolute left-[22px] top-0 w-[4px] bg-brand shadow-[0_0_15px_rgba(82,39,255,0.6)] rounded-full h-0 z-10 origin-top" />
+          <div className="pitchformat-progress-line absolute left-[22px] top-0 w-[4px] bg-brand shadow-[0_0_15px_rgba(82,39,255,0.4)] rounded-full h-0 z-10 origin-top" />
 
           <div className="flex flex-col gap-0 relative z-20">
             {FORMAT_STEPS.map((item, i) => (
@@ -130,21 +130,21 @@ export function PitchFloorFormat() {
                 </div>
 
                 {/* Content */}
-                <div className="flex-1 border-b border-white/5 py-6 group-hover:border-white/15 transition-colors duration-300">
+                <div className="flex-1 border-b border-gray-200 py-6 group-hover:border-brand/30 transition-colors duration-300">
                   <div className="flex flex-col sm:flex-row sm:items-start sm:gap-8">
                     <span className="text-brand font-black tracking-wider text-xs uppercase shrink-0 sm:w-[180px] sm:text-right sm:pt-1">
                       {item.time}
                     </span>
                     <div className="flex-1 mt-2 sm:mt-0">
                       <div className="flex items-center gap-3 flex-wrap">
-                        <h3 className="text-lg font-bold text-white group-hover:text-brand/90 transition-colors duration-300 leading-tight">
+                        <h3 className="text-lg font-bold text-black group-hover:text-brand transition-colors duration-300 leading-tight">
                           {item.title}
                         </h3>
                         <span className="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 border border-brand/20 px-3 py-1">
                           {item.tag}
                         </span>
                       </div>
-                      <p className="text-white/50 text-sm leading-relaxed mt-2">
+                      <p className="text-gray-500 text-sm leading-relaxed mt-2">
                         {item.desc}
                       </p>
                     </div>
@@ -158,21 +158,21 @@ export function PitchFloorFormat() {
         {/* Review Panel */}
         <div ref={panelRef} className="mt-8">
           <motion.div 
-            className="border border-white/10 p-8 md:p-12"
+            className="border border-gray-200 bg-white p-8 md:p-12"
             initial={{ opacity: 0, y: 30 }}
             animate={panelInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: 'easeOut' }}
           >
             <span className="text-brand text-sm font-bold tracking-[0.2em] uppercase">Review Panel</span>
-            <h3 className="text-2xl md:text-3xl font-black text-white mt-4 tracking-tight">
+            <h3 className="text-2xl md:text-3xl font-black text-black mt-4 tracking-tight">
               Mentors, Not Judges
             </h3>
-            <p className="text-white/50 text-sm leading-relaxed mt-3 max-w-xl">
+            <p className="text-gray-500 text-sm leading-relaxed mt-3 max-w-xl">
               Startups are reviewed by mentors and ecosystem experts — not judges. Their role is to understand, identify strengths and gaps, and recommend appropriate pathways.
             </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
               {PANEL_MEMBERS.map((member, i) => (
-                <li key={i} className="flex items-center gap-3 text-white/70 text-sm">
+                <li key={i} className="flex items-center gap-3 text-gray-600 text-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand shrink-0" />
                   {member}
                 </li>

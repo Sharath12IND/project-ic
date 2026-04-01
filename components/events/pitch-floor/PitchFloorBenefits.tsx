@@ -92,8 +92,8 @@ export function PitchFloorBenefits() {
         </div>
       </section>
 
-      {/* Selected Startups Section — Dark */}
-      <section className="py-24 px-6 md:px-12 w-full bg-black text-white relative z-10 border-t border-white/10">
+      {/* Selected Startups Section — Also Light */}
+      <section className="py-24 px-6 md:px-12 w-full bg-white text-black relative z-10 border-b border-gray-200">
         <div ref={selectedRef} className="max-w-[93%] mx-auto flex flex-col">
           <div className="flex flex-col items-center text-center gap-4 max-w-4xl mx-auto">
             <motion.div
@@ -107,7 +107,7 @@ export function PitchFloorBenefits() {
               <span className="h-px w-8 bg-brand" />
             </motion.div>
             <motion.h2 
-              className="text-4xl md:text-5xl lg:text-7xl font-black text-white leading-tight tracking-tighter"
+              className="text-4xl md:text-5xl lg:text-7xl font-black text-black leading-tight tracking-tighter"
               initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
               animate={selectedInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
               transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
@@ -115,7 +115,7 @@ export function PitchFloorBenefits() {
               Beyond The Stage
             </motion.h2>
             <motion.p
-              className="text-white/60 text-lg md:text-xl max-w-2xl leading-relaxed mt-2 font-light"
+              className="text-gray-500 text-lg md:text-xl max-w-2xl leading-relaxed mt-2"
               initial={{ opacity: 0, y: 20 }}
               animate={selectedInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
@@ -125,7 +125,7 @@ export function PitchFloorBenefits() {
           </div>
 
           <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-l border-white/10 mt-16"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-l border-gray-200 mt-16"
             variants={containerVariants}
             initial="hidden"
             animate={selectedInView ? "visible" : "hidden"}
@@ -134,14 +134,14 @@ export function PitchFloorBenefits() {
               <motion.div 
                 key={i} 
                 variants={itemVariants}
-                className="border-b border-r border-white/10 p-10 flex flex-col gap-8 group hover:bg-white/5 transition-colors duration-300"
+                className="bg-white border-b border-r border-gray-200 p-10 flex flex-col gap-8 group hover:bg-brand transition-colors duration-500 cursor-pointer"
               >
-                <span className="text-5xl font-black text-white/10 group-hover:text-brand transition-colors duration-300">
+                <span className="text-5xl font-black text-gray-200 group-hover:text-white/30 transition-colors duration-500">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div className="flex flex-col gap-3">
-                   <h3 className="text-2xl font-bold text-white tracking-tight">{item.title}</h3>
-                   <p className="text-white/50 leading-relaxed text-sm">{item.desc}</p>
+                   <h3 className="text-2xl font-bold text-black group-hover:text-white tracking-tight transition-colors duration-500">{item.title}</h3>
+                   <p className="text-gray-500 leading-relaxed text-sm group-hover:text-white/80 transition-colors duration-500">{item.desc}</p>
                 </div>
               </motion.div>
             ))}

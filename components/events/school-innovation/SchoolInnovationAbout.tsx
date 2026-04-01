@@ -106,8 +106,8 @@ export function SchoolInnovationAbout() {
         </div>
       </section>
 
-      {/* What to Present — Dark */}
-      <section className="relative z-10 bg-black py-24 px-6 md:px-12 w-full text-white">
+      {/* What to Present — Also Light (white bg for variety) */}
+      <section className="relative z-10 bg-white py-24 px-6 md:px-12 w-full text-black border-b border-gray-200">
         <div ref={presentRef} className="max-w-[93%] mx-auto flex flex-col">
           <div className="flex flex-col items-start gap-4 max-w-3xl">
             <motion.div
@@ -121,7 +121,7 @@ export function SchoolInnovationAbout() {
             </motion.div>
             
             <motion.h2 
-              className="text-4xl md:text-5xl lg:text-7xl font-black leading-tight tracking-tighter"
+              className="text-4xl md:text-5xl lg:text-7xl font-black leading-tight tracking-tighter text-black"
               initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
               animate={presentInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
               transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
@@ -130,7 +130,7 @@ export function SchoolInnovationAbout() {
             </motion.h2>
             
             <motion.p 
-              className="text-white/60 text-lg md:text-xl leading-relaxed mt-2 border-l-2 border-brand pl-6 max-w-2xl"
+              className="text-gray-500 text-lg md:text-xl leading-relaxed mt-2 border-l-2 border-brand pl-6 max-w-2xl"
               initial={{ opacity: 0, y: 20 }}
               animate={presentInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
@@ -141,7 +141,7 @@ export function SchoolInnovationAbout() {
 
           {/* Presentation Forms Grid */}
           <motion.div 
-            className="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-l border-white/10 mt-16"
+            className="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-l border-gray-200 mt-16"
             variants={containerVariants}
             initial="hidden"
             animate={presentInView ? "visible" : "hidden"}
@@ -150,14 +150,14 @@ export function SchoolInnovationAbout() {
               <motion.div 
                 key={i} 
                 variants={itemVariants}
-                className="border-b border-r border-white/10 p-10 flex flex-col gap-8 group hover:bg-white/5 transition-colors duration-300"
+                className="bg-surface border-b border-r border-gray-200 p-10 flex flex-col gap-8 group hover:bg-brand transition-colors duration-500 cursor-pointer"
               >
-                <span className="text-5xl font-black text-white/10 group-hover:text-brand transition-colors duration-300">
+                <span className="text-5xl font-black text-gray-200 group-hover:text-white/30 transition-colors duration-500">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div className="flex flex-col gap-3">
-                   <h3 className="text-2xl font-bold text-white tracking-tight">{item.title}</h3>
-                   <p className="text-white/50 leading-relaxed text-sm">{item.desc}</p>
+                   <h3 className="text-2xl font-bold text-black group-hover:text-white tracking-tight transition-colors duration-500">{item.title}</h3>
+                   <p className="text-gray-500 leading-relaxed text-sm group-hover:text-white/80 transition-colors duration-500">{item.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -165,7 +165,7 @@ export function SchoolInnovationAbout() {
 
           {/* Focus Points */}
           <motion.div 
-            className="mt-12 border border-white/10 p-8 md:p-12 max-w-2xl"
+            className="mt-12 border border-gray-200 bg-surface p-8 md:p-12 max-w-2xl"
             initial={{ opacity: 0, y: 30 }}
             animate={presentInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
@@ -173,7 +173,7 @@ export function SchoolInnovationAbout() {
             <span className="text-brand text-sm font-bold tracking-[0.2em] uppercase">Students Should Focus On</span>
             <ul className="flex flex-col gap-3 mt-4">
               {FOCUS_POINTS.map((point, i) => (
-                <li key={i} className="flex items-center gap-3 text-white/70 text-sm">
+                <li key={i} className="flex items-center gap-3 text-gray-600 text-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand shrink-0" />
                   {point}
                 </li>

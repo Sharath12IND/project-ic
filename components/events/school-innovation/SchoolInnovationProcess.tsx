@@ -150,8 +150,8 @@ export function SchoolInnovationProcess() {
         </div>
       </section>
 
-      {/* Evaluation Method — Dark */}
-      <section className="bg-black text-white py-24 px-6 md:px-12 w-full border-t border-white/10 relative z-10">
+      {/* Evaluation Method — Also Light (white bg for variety) */}
+      <section className="bg-white text-black py-24 px-6 md:px-12 w-full border-b border-gray-200 relative z-10">
         <div ref={evalRef} className="max-w-5xl mx-auto flex flex-col gap-12">
           <div className="flex flex-col items-center text-center gap-4">
             <motion.div
@@ -165,7 +165,7 @@ export function SchoolInnovationProcess() {
               <span className="h-px w-8 bg-brand" />
             </motion.div>
             <motion.h2
-              className="text-3xl md:text-5xl lg:text-7xl font-black text-white leading-tight tracking-tighter"
+              className="text-3xl md:text-5xl lg:text-7xl font-black text-black leading-tight tracking-tighter"
               initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
               animate={evalInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
               transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
@@ -173,7 +173,7 @@ export function SchoolInnovationProcess() {
               Evaluation Method
             </motion.h2>
             <motion.p
-              className="text-white/60 text-lg md:text-xl max-w-2xl leading-relaxed mt-2 font-light"
+              className="text-gray-500 text-lg md:text-xl max-w-2xl leading-relaxed mt-2"
               initial={{ opacity: 0, y: 20 }}
               animate={evalInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
@@ -189,11 +189,11 @@ export function SchoolInnovationProcess() {
             transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
           >
             {EVALUATION_CRITERIA.map((criteria, i) => (
-              <div key={i} className="border border-white/10 p-6 flex items-center gap-4 group hover:border-brand/50 transition-all duration-500 hover:bg-brand/5">
-                <span className="text-3xl font-black text-white/10 group-hover:text-brand transition-colors duration-300">
+              <div key={i} className="border border-gray-200 bg-surface p-6 flex items-center gap-4 group hover:border-brand/50 transition-all duration-500 hover:bg-brand/5">
+                <span className="text-3xl font-black text-gray-200 group-hover:text-brand transition-colors duration-300">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="text-white font-medium text-sm">{criteria}</span>
+                <span className="text-black font-medium text-sm">{criteria}</span>
               </div>
             ))}
           </motion.div>

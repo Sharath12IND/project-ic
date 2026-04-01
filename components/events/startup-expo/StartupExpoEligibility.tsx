@@ -41,7 +41,7 @@ export function StartupExpoEligibility() {
   const domainsInView = useInView(domainsRef, { once: true, amount: 0.1 })
 
   return (
-    <section className="relative z-10 bg-black py-24 px-6 md:px-12 w-full text-white">
+    <section className="relative z-10 bg-white py-24 px-6 md:px-12 w-full text-black border-y border-gray-200">
       <div ref={contentRef} className="max-w-[93%] mx-auto flex flex-col">
         
         {/* Header */}
@@ -57,7 +57,7 @@ export function StartupExpoEligibility() {
           </motion.div>
           
           <motion.h2 
-            className="text-4xl md:text-5xl lg:text-7xl font-black leading-tight tracking-tighter"
+            className="text-4xl md:text-5xl lg:text-7xl font-black leading-tight tracking-tighter text-black"
             initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
             animate={isInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
             transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
@@ -66,7 +66,7 @@ export function StartupExpoEligibility() {
           </motion.h2>
           
           <motion.p 
-            className="text-white/60 text-lg md:text-xl leading-relaxed mt-2 border-l-2 border-brand pl-6 max-w-2xl"
+            className="text-gray-500 text-lg md:text-xl leading-relaxed mt-2 border-l-2 border-brand pl-6 max-w-2xl"
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
@@ -77,7 +77,7 @@ export function StartupExpoEligibility() {
 
         {/* Eligibility Grid */}
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-l border-white/10 mt-16"
+          className="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-l border-gray-200 mt-16"
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
@@ -86,14 +86,14 @@ export function StartupExpoEligibility() {
             <motion.div 
               key={i} 
               variants={itemVariants}
-              className="border-b border-r border-white/10 p-10 flex flex-col gap-8 group hover:bg-white/5 transition-colors duration-300"
+              className="bg-surface border-b border-r border-gray-200 p-10 flex flex-col gap-8 group hover:bg-brand transition-colors duration-500 cursor-pointer"
             >
-              <span className="text-5xl font-black text-white/10 group-hover:text-brand transition-colors duration-300">
+              <span className="text-5xl font-black text-gray-200 group-hover:text-white/30 transition-colors duration-500">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div className="flex flex-col gap-3">
-                 <h3 className="text-2xl font-bold text-white tracking-tight">{item.title}</h3>
-                 <p className="text-white/50 leading-relaxed text-sm">{item.desc}</p>
+                 <h3 className="text-2xl font-bold text-black group-hover:text-white tracking-tight transition-colors duration-500">{item.title}</h3>
+                 <p className="text-gray-500 leading-relaxed text-sm group-hover:text-white/80 transition-colors duration-500">{item.desc}</p>
               </div>
             </motion.div>
           ))}
@@ -113,7 +113,7 @@ export function StartupExpoEligibility() {
               <span className="h-px w-8 bg-brand" />
             </motion.div>
             <motion.h2 
-              className="text-3xl md:text-5xl font-black text-white leading-tight tracking-tighter"
+              className="text-3xl md:text-5xl font-black text-black leading-tight tracking-tighter"
               initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
               animate={domainsInView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
               transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
@@ -132,13 +132,13 @@ export function StartupExpoEligibility() {
               <motion.div 
                 key={domain.id}
                 variants={itemVariants}
-                className="border border-white/10 p-8 md:p-10 flex flex-col gap-4 group hover:border-brand/50 transition-all duration-500 cursor-pointer hover:bg-brand/5"
+                className="border border-gray-200 bg-surface p-8 md:p-10 flex flex-col gap-4 group hover:border-brand/50 transition-all duration-500 cursor-pointer hover:bg-brand/5"
               >
-                <span className="text-4xl font-black text-white/10 group-hover:text-brand transition-colors duration-500">
+                <span className="text-4xl font-black text-gray-200 group-hover:text-brand transition-colors duration-500">
                   {domain.id}
                 </span>
-                <h3 className="text-xl font-bold text-white tracking-tight">{domain.title}</h3>
-                <p className="text-white/50 text-sm leading-relaxed">{domain.desc}</p>
+                <h3 className="text-xl font-bold text-black tracking-tight">{domain.title}</h3>
+                <p className="text-gray-500 text-sm leading-relaxed">{domain.desc}</p>
               </motion.div>
             ))}
           </motion.div>
