@@ -15,6 +15,12 @@ const FOOTER_LINKS = [
   { label: 'Partners',   href: '/partners' },
 ]
 
+const EVENT_LINKS = [
+  { label: 'The Pitch Floor',        href: '/events/pitch-floor' },
+  { label: 'Startup Expo',           href: '/events/startup-expo' },
+  { label: 'School Innovation Expo', href: '/events/school-innovation' },
+]
+
 export function Footer() {
   const pathname = usePathname()
 
@@ -26,7 +32,7 @@ export function Footer() {
   return (
     <footer className="bg-black text-white pt-24 pb-8 overflow-hidden border-t border-white/10 relative">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 lg:gap-8 mb-20">
           
           {/* Logo, Description & Socials */}
           <div className="flex flex-col items-start gap-6 lg:col-span-1">
@@ -65,6 +71,24 @@ export function Footer() {
             </h4>
             <nav className="flex flex-col gap-4">
               {FOOTER_LINKS.map(({ label, href }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="text-white/80 hover:text-white transition-colors duration-200 w-fit text-[15px] font-medium"
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          {/* Events Links */}
+          <div className="flex flex-col gap-6">
+            <h4 className="text-[13px] font-bold tracking-[0.15em] uppercase text-white/50">
+              Events
+            </h4>
+            <nav className="flex flex-col gap-4">
+              {EVENT_LINKS.map(({ label, href }) => (
                 <Link
                   key={href}
                   href={href}

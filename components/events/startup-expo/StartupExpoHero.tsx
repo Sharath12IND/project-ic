@@ -1,0 +1,51 @@
+'use client'
+
+import { motion } from 'motion/react'
+
+export function StartupExpoHero() {
+  return (
+    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-black">
+      
+      {/* Premium Background Elements */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute top-0 left-0 right-0 h-[50vh] bg-linear-to-b from-brand/20 to-transparent" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand rounded-full blur-[150px] opacity-10" />
+      </div>
+
+      <div className="relative z-10 w-full max-w-[93%] mx-auto flex flex-col items-center justify-center text-center gap-6">
+        
+        {/* Badge */}
+        <motion.div
+           initial={{ opacity: 0, scale: 0.8, filter: 'blur(10px)' }}
+           animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+           transition={{ duration: 1, ease: 'easeOut' }}
+           className="px-6 py-2"
+        >
+           <span className="text-white/50 font-bold tracking-[0.6em] uppercase text-sm md:text-base">Limited to 20 Stalls</span>
+        </motion.div>
+
+        {/* Title */}
+        <motion.h1 
+           className="text-5xl md:text-7xl lg:text-9xl font-black text-white leading-[1.1] tracking-tight"
+           initial={{ opacity: 0, y: 50, filter: 'blur(20px)' }}
+           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+           transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <span className="text-transparent bg-clip-text bg-linear-to-b from-white via-white to-white/40">Startup</span> <br />
+          <span className="text-transparent bg-clip-text bg-linear-to-b from-white via-white to-brand">Expo</span>
+        </motion.h1>
+
+        {/* Subtitle */}
+        <motion.p 
+           className="text-lg md:text-2xl text-white/60 max-w-3xl leading-relaxed mt-4 font-light"
+           initial={{ opacity: 0, y: 30 }}
+           animate={{ opacity: 1, y: 0 }}
+           transition={{ duration: 1, delay: 0.6, ease: 'easeOut' }}
+        >
+          A curated startup showcase platform providing focused visibility and direct interaction with industry leaders, incubators, mentors, and investors.
+        </motion.p>
+
+      </div>
+    </section>
+  )
+}
