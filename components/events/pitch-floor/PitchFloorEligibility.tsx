@@ -109,7 +109,7 @@ export function PitchFloorEligibility() {
             <ul className="flex flex-col gap-3">
               {FOCUS_AREAS.map((area, i) => (
                 <li key={i} className="flex items-start gap-3 text-gray-600 text-sm leading-relaxed">
-                  <span className="text-brand mt-1 shrink-0">▸</span>
+                  <span className="text-brand shrink-0">▸</span>
                   {area}
                 </li>
               ))}

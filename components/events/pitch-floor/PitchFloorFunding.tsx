@@ -133,7 +133,7 @@ export function PitchFloorFunding() {
 
         {/* Disclaimer */}
         <motion.p
-          className="text-white/30 text-xs text-center mt-12 max-w-3xl leading-relaxed relative z-10"
+          className="text-white/90 text-xs text-center mt-12 max-w-3xl leading-relaxed relative z-10"
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.8, delay: 0.6 }}
