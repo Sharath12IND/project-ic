@@ -57,8 +57,9 @@ export function Venue() {
           </div>
 
           <motion.a 
-            href="#"
+            href="https://www.google.com/maps/place/JNTUA+COLLEGE+OF+ENGINEERING+ANANTAPURAM/@14.6769672,77.6023693,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb14a5558b7ff6d:0x25203867513f37ee!8m2!3d14.6769672!4d77.6023693!16s%2Fm%2F02vw4m2"
             target="_blank"
+            rel="noopener noreferrer"
             className="group inline-flex flex-row items-center justify-center gap-3 bg-brand hover:bg-brand-hover text-white text-sm font-black tracking-widest uppercase px-8 py-4 transition-colors duration-300 w-fit mt-4"
             whileTap={{ scale: 0.98 }}
           >

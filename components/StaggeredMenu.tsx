@@ -7,6 +7,9 @@ export interface StaggeredMenuItem {
   label: string;
   ariaLabel: string;
   link: string;
+  isGroupHeader?: boolean;
+  isGroupChild?: boolean;
+  isRegister?: boolean;
 }
 export interface StaggeredMenuSocialItem {
   label: string;
@@ -490,23 +493,77 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
               data-numbering={displayItemNumbering || undefined}
             >
               {items && items.length ? (
-                items.map((it, idx) => (
-                  <li className="sm-panel-itemWrap relative overflow-hidden leading-none" key={it.label + idx}>
-                    <a
-                      className="sm-panel-item relative text-black font-semibold text-[4rem] cursor-pointer leading-none tracking-[-2px] uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline pr-[1.4em]"
-                      href={it.link}
-                      aria-label={it.ariaLabel}
-                      data-index={idx + 1}
-                    >
-                      <span className="sm-panel-itemLabel inline-block origin-[50%_100%] will-change-transform">
-                        {it.label}
-                      </span>
-                    </a>
-                  </li>
-                ))
+                items.map((it, idx) => {
+                  // Group header — non-clickable label
+                  if (it.isGroupHeader) {
+                    return (
+                      <li className="sm-panel-itemWrap relative overflow-hidden leading-none mt-2" key={it.label + idx}>
+                        <span
+                          className="sm-panel-item sm-panel-item--header relative text-black/40 font-bold text-[0.85rem] leading-none tracking-[0.15em] uppercase inline-block no-underline"
+                          style={{ fontSize: '0.85rem', paddingRight: 0, letterSpacing: '0.15em' }}
+                        >
+                          <span className="sm-panel-itemLabel inline-block origin-[50%_100%] will-change-transform">
+                            {it.label}
+                          </span>
+                        </span>
+                      </li>
+                    )
+                  }
+                  // Group child — smaller, indented
+                  if (it.isGroupChild) {
+                    return (
+                      <li className="sm-panel-itemWrap relative overflow-hidden leading-none" key={it.label + idx}>
+                        <a
+                          className="sm-panel-item sm-panel-item--child relative text-black font-semibold cursor-pointer leading-none tracking-[-1px] uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline pl-4"
+                          href={it.link}
+                          aria-label={it.ariaLabel}
+                          data-index={idx + 1}
+                          style={{ fontSize: '1.6rem' }}
+                        >
+                          <span className="sm-panel-itemLabel inline-block origin-[50%_100%] will-change-transform">
+                            {it.label}
+                          </span>
+                        </a>
+                      </li>
+                    )
+                  }
+                  // Register CTA
+                  if (it.isRegister) {
+                    return (
+                      <li className="sm-panel-itemWrap relative overflow-hidden leading-none mt-4" key={it.label + idx}>
+                        <a
+                          className="sm-panel-item sm-panel-item--register relative font-black cursor-pointer leading-none tracking-[0.05em] uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline"
+                          href={it.link}
+                          aria-label={it.ariaLabel}
+                          data-index={idx + 1}
+                          style={{ fontSize: '2rem', color: 'var(--sm-accent, var(--color-brand))' }}
+                        >
+                          <span className="sm-panel-itemLabel inline-block origin-[50%_100%] will-change-transform">
+                            {it.label}
+                          </span>
+                        </a>
+                      </li>
+                    )
+                  }
+                  // Standard item
+                  return (
+                    <li className="sm-panel-itemWrap relative overflow-hidden leading-none" key={it.label + idx}>
+                      <a
+                        className="sm-panel-item relative text-black font-semibold cursor-pointer leading-none tracking-[-2px] uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline pr-[1.4em]"
+                        href={it.link}
+                        aria-label={it.ariaLabel}
+                        data-index={idx + 1}
+                      >
+                        <span className="sm-panel-itemLabel inline-block origin-[50%_100%] will-change-transform">
+                          {it.label}
+                        </span>
+                      </a>
+                    </li>
+                  )
+                })
               ) : (
                 <li className="sm-panel-itemWrap relative overflow-hidden leading-none" aria-hidden="true">
-                  <span className="sm-panel-item relative text-black font-semibold text-[4rem] cursor-pointer leading-none tracking-[-2px] uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline pr-[1.4em]">
+                  <span className="sm-panel-item relative text-black font-semibold cursor-pointer leading-none tracking-[-2px] uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline pr-[1.4em]">
                     <span className="sm-panel-itemLabel inline-block origin-[50%_100%] will-change-transform">
                       No items
                     </span>
@@ -576,11 +633,17 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .sm-socials-link:hover { color: var(--sm-accent, #ff0000); }
 .sm-scope .sm-panel-title { margin: 0; font-size: 1rem; font-weight: 600; color: #fff; text-transform: uppercase; }
 .sm-scope .sm-panel-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
-.sm-scope .sm-panel-item { position: relative; color: #000; font-weight: 600; font-size: 3rem; cursor: pointer; line-height: 1; letter-spacing: -2px; text-transform: uppercase; transition: background 0.25s, color 0.25s; display: inline-block; text-decoration: none; padding-right: 1.8em; }
+.sm-scope .sm-panel-item { position: relative; color: #000; font-weight: 600; font-size: 2.2rem; cursor: pointer; line-height: 1; letter-spacing: -2px; text-transform: uppercase; transition: background 0.25s, color 0.25s; display: inline-block; text-decoration: none; padding-right: 1.8em; }
+.sm-scope .sm-panel-item--header { cursor: default; padding-right: 0; }
+.sm-scope .sm-panel-item--header:hover { color: #00000066; }
+.sm-scope .sm-panel-item--child { padding-right: 1em; }
+.sm-scope .sm-panel-item--register:hover { opacity: 0.8; }
 .sm-scope .sm-panel-itemLabel { display: inline-block; will-change: transform; transform-origin: 50% 100%; }
 .sm-scope .sm-panel-item:hover { color: var(--sm-accent, #ff0000); }
 .sm-scope .sm-panel-list[data-numbering] { counter-reset: smItem; }
-.sm-scope .sm-panel-list[data-numbering] .sm-panel-item::after { counter-increment: smItem; content: counter(smItem, decimal-leading-zero); position: absolute; top: 0.1em; right: 3.2em; font-size: 18px; font-weight: 400; color: var(--sm-accent, #ff0000); letter-spacing: 0; pointer-events: none; user-select: none; opacity: var(--sm-num-opacity, 0); }
+.sm-scope .sm-panel-list[data-numbering] .sm-panel-item::after { counter-increment: smItem; content: counter(smItem, decimal-leading-zero); position: absolute; top: 0.1em; right: 3.2em; font-size: 14px; font-weight: 400; color: var(--sm-accent, #ff0000); letter-spacing: 0; pointer-events: none; user-select: none; opacity: var(--sm-num-opacity, 0); }
+.sm-scope .sm-panel-list[data-numbering] .sm-panel-item--header::after { content: none; }
+.sm-scope .sm-panel-list[data-numbering] .sm-panel-item--register::after { content: none; }
 @media (max-width: 1024px) { .sm-scope .staggered-menu-panel { width: 100%; left: 0; right: 0; } }
 @media (max-width: 640px) { .sm-scope .staggered-menu-panel { width: 100%; left: 0; right: 0; } }
       `}</style>

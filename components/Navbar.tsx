@@ -23,7 +23,6 @@ const NAV_LINKS: NavLink[] = [
   { label: 'Home',       href: '/' },
   { label: 'About',      href: '/about' },
   { label: 'Gallery',    href: '/gallery' },
-  { label: 'Hackathon',  href: '/hackathon' },
   {
     label: 'Events',
     href: '/events',
@@ -31,26 +30,42 @@ const NAV_LINKS: NavLink[] = [
       { label: 'The Pitch Floor',           href: '/events/pitch-floor' },
       { label: 'Startup Expo',              href: '/events/startup-expo' },
       { label: 'School Innovation Expo',    href: '/events/school-innovation' },
+      { label: 'Strategic Dialogues',       href: '/events/strategic-dialogues' },
+      { label: 'Hackathon',                 href: '/hackathon' },
     ],
   },
   { label: 'Speakers',   href: '/speakers' },
   { label: 'Partners',   href: '/partners' },
 ]
 
-// Build flat items for StaggeredMenu (mobile)
+// Build items for StaggeredMenu (mobile) — with group support
 const STAGGERED_ITEMS: StaggeredMenuItem[] = NAV_LINKS.flatMap(({ label, href, children }) => {
   if (children) {
-    return children.map((child) => ({
-      label: child.label.toUpperCase(),
-      ariaLabel: `Go to ${child.label}`,
-      link: child.href,
-    }))
+    return [
+      // Group header
+      { label: label.toUpperCase(), ariaLabel: '', link: '', isGroupHeader: true },
+      // Group children (smaller)
+      ...children.map((child) => ({
+        label: child.label.toUpperCase(),
+        ariaLabel: `Go to ${child.label}`,
+        link: child.href,
+        isGroupChild: true,
+      })),
+    ]
   }
   return [{
     label: label.toUpperCase(),
     ariaLabel: `Go to ${label}`,
     link: href,
   }]
+})
+
+// Add register at the end
+STAGGERED_ITEMS.push({
+  label: 'REGISTER',
+  ariaLabel: 'Go to Register',
+  link: '/register',
+  isRegister: true,
 })
 
 const SOCIAL_ITEMS: StaggeredMenuSocialItem[] = [
@@ -83,10 +98,10 @@ export function Navbar() {
 
   return (
     <>
-      {/* ─── Desktop Navbar (md+) ──────────────────────────────────────────── */}
+      {/* ─── Desktop Navbar (lg+) ──────────────────────────────────────────── */}
       <header
         className={[
-          'fixed top-0 inset-x-0 z-50 hidden md:flex items-center justify-between px-12 py-3 transition-all duration-500',
+          'fixed top-0 inset-x-0 z-50 hidden lg:flex items-center justify-between px-12 py-3 transition-all duration-500',
           scrolled
             ? 'bg-black/80 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20'
             : 'bg-transparent border-b border-transparent',
@@ -113,7 +128,7 @@ export function Navbar() {
           {NAV_LINKS.map((item) => {
             const idx = navIndex++
             const active = item.children
-              ? pathname.startsWith('/events')
+              ? pathname.startsWith('/events') || pathname.startsWith('/hackathon')
               : pathname === item.href
             const hasDropdown = !!item.children
 
@@ -239,8 +254,8 @@ export function Navbar() {
         </Link>
       </header>
 
-      {/* ─── Mobile Navbar (< md) ──────────────────────────────────────────── */}
-      <div className="md:hidden">
+      {/* ─── Mobile Navbar (< lg) ──────────────────────────────────────────── */}
+      <div className="lg:hidden">
         <StaggeredMenu
           isFixed
           items={STAGGERED_ITEMS}

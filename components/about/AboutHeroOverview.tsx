@@ -150,7 +150,7 @@ export function AboutHeroOverview() {
              transition={{ duration: 1, ease: 'easeOut' }}
              className="px-6 py-2"
           >
-             <span className="text-white/50 font-bold tracking-[0.6em] uppercase text-sm md:text-base">6th Edition • 2026</span>
+             <span className="text-white/50 font-bold tracking-[0.6em] uppercase text-sm md:text-base">2nd Edition • 2026</span>
           </motion.div>
 
           <motion.h1 
