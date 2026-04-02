@@ -59,7 +59,7 @@ export function ExhibitionSection() {
               <span className="text-sm font-bold tracking-widest text-white/40 uppercase">Booths Available</span>
             </div>
             <div className="flex flex-col gap-2">
-              <span className="text-4xl lg:text-5xl font-black text-white">1000+</span>
+              <span className="text-4xl lg:text-5xl font-black text-white">7000+</span>
               <span className="text-sm font-bold tracking-widest text-white/40 uppercase">Expected Footfall</span>
             </div>
           </motion.div>
@@ -108,7 +108,7 @@ export function ExhibitionSection() {
         >
           <div className="relative aspect-4/3 lg:aspect-square w-full overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop"
+              src="/jntu.webp"
               alt="JNTU Anantapuram Campus"
               fill
               className="object-cover"

@@ -76,7 +76,7 @@ export function Venue() {
           transition={{ duration: 1, delay: 0.2, ease: [0.19, 1, 0.22, 1] }}
         >
           <Image 
-            src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop"
+            src="/jntu.webp"
             alt="JNTU Anantapuram Campus"
             fill
             className="object-cover"

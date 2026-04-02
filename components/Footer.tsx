@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Instagram, Linkedin, Twitter, Phone, Mail, MapPin } from 'lucide-react'
+import { Instagram, Linkedin, Facebook, Phone, Mail, MapPin } from 'lucide-react'
 import { ArrowRight } from 'lucide-react'
 
 const FOOTER_LINKS = [
@@ -52,14 +52,14 @@ export function Footer() {
               India&apos;s premier platform bringing together student innovators, entrepreneurs, and change-makers from across the country.
             </p>
             <div className="flex items-center gap-8 mt-4">
-              <a href="#" className="text-white/40 hover:text-brand transition-colors duration-200">
+              <a href="https://www.instagram.com/innovators_conclave/" target='_blank' className="text-white/40 hover:text-brand transition-colors duration-200">
                 <Instagram size={24} />
               </a>
-              <a href="#" className="text-white/40 hover:text-brand transition-colors duration-200">
+              <a href="https://www.linkedin.com/company/ic2026" target='_blank' className="text-white/40 hover:text-brand transition-colors duration-200">
                 <Linkedin size={24} />
               </a>
-              <a href="#" className="text-white/40 hover:text-brand transition-colors duration-200">
-                <Twitter size={24} />
+              <a href="https://www.facebook.com/innovatorsconclave/" target='_blank' className="text-white/40 hover:text-brand transition-colors duration-200">
+                <Facebook size={24} />
               </a>
             </div>
           </div>
