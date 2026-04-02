@@ -146,7 +146,7 @@ export function Stats() {
   }, [])
 
   return (
-    <section ref={containerRef} className="relative w-full bg-[#000] overflow-hidden">
+    <section ref={containerRef} className="relative w-full bg-black overflow-hidden">
       {/* 
         The actual Staggered3DGrid class structure replicates a narrow dual-column grid
         with text interspersed that overlaps out of the bounds.
@@ -174,7 +174,7 @@ export function Stats() {
         <GridItem src={GRID_IMAGES[10]} />
         <GridItem src={GRID_IMAGES[11]} />
 
-        <GridText value="100+" label="Booths" baseSize="11vw" />
+        <GridText value="50+" label="Booths" baseSize="11vw" />
 
         <GridItem src={GRID_IMAGES[12]} />
         <GridItem src={GRID_IMAGES[15]} />

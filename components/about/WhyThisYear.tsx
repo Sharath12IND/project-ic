@@ -29,10 +29,10 @@ const EVOLUTION = [
     desc: 'IC 2025 was entirely college-driven. IC 2026 introduces the School Innovation Expo — giving students from Class 6 to Class 10 a protected, encouraging national platform. The best founders don\'t start in college — they start thinking in school.',
   },
   {
-    last: '100+ General Booths',
-    now: '100+ Exhibition Stalls + 20 Curated Expo Slots',
+    last: '50+ General Booths',
+    now: '50+ Exhibition Stalls + 20 Curated Expo Slots',
     title: 'Massive Scale, Elite Access',
-    desc: 'We’ve maintained our 100+ stall exhibition for broad visibility, but introduced a high-stakes "Startup Expo" limited to just 20 elite teams. These 20 are handpicked by a committee for innovation depth and demo readiness, ensuring the "Top 20" get undivided attention from investors and mentors.',
+    desc: 'We’ve maintained our 50+ stall exhibition for broad visibility, but introduced a high-stakes "Startup Expo" limited to just 20 elite teams. These 20 are handpicked by a committee for innovation depth and demo readiness, ensuring the "Top 20" get undivided attention from investors and mentors.',
   },
   {
     last: 'Fast Pitch Eliminations',
