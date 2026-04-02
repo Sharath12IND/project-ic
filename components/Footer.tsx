@@ -182,9 +182,12 @@ export function Footer() {
         <div className="w-full h-px bg-white/10 mb-6" />
 
         {/* Previously Associated */}
-        <p className="text-[11px] font-medium tracking-[0.15em] uppercase text-white/25 text-center mb-6">
-          Previously Associated with BITS Pilani, Hyderabad
-        </p>
+        <div className="flex flex-col items-center">
+          <p className="text-[11px] font-medium tracking-[0.15em] uppercase text-white/25 text-center mb-6">
+            Previously Associated with
+          </p>
+          <Image src="/TBI White logo.png" alt="Logo" width={100} height={100} />
+        </div>
 
         {/* Bottom text */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium tracking-wider text-white/40">
