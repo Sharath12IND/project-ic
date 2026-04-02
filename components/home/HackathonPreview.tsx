@@ -69,7 +69,7 @@ export function HackathonPreview() {
             transition={{ duration: 0.8, delay: 0.45, ease: 'easeOut' }}
           >
             <Link
-              href="/hackathon"
+              href="/events/hackathon"
               className="inline-flex flex-row items-center justify-center gap-3 bg-brand hover:bg-brand-hover text-white text-sm font-black tracking-widest uppercase px-8 py-4 transition-colors duration-300 group w-fit"
             >
               Enter the Arena

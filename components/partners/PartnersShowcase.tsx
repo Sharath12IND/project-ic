@@ -6,12 +6,12 @@ import Image from 'next/image'
 // Extended partners data with categories and logos
 const PARTNERS_DATA = {
   title: [
-    { name: "BITS Pilani", logo: "/powered-by/3.png" },
+    { name: "JNTU Anantapuram", logo: "/powered-by/3.png" },
   ],
   powered: [
     { name: "EtherWing", logo: "/powered-by/1.png" },
     { name: "Josalukas", logo: "/powered-by/2.png" },
-    { name: "BITS", logo: "/powered-by/3.png" },
+    { name: "JNTU Anantapuram", logo: "/powered-by/3.png" },
   ],
   strategic: [
     { name: "REVA University", logo: null },
@@ -38,7 +38,7 @@ function PartnerCard({ partner, large = false }: { partner: { name: string; logo
             src={partner.logo}
             alt={partner.name}
             fill
-            className="object-contain invert"
+            className={`object-contain ${partner.name === "JNTU Anantapuram" ? "" : "invert"}`}
           />
         </div>
       ) : (

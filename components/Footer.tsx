@@ -15,11 +15,11 @@ const FOOTER_LINKS = [
 ]
 
 const EVENT_LINKS = [
+  { label: 'Hackathon',              href: '/events/hackathon' },
   { label: 'The Pitch Floor',        href: '/events/pitch-floor' },
   { label: 'Startup Expo',           href: '/events/startup-expo' },
   { label: 'School Innovation Expo', href: '/events/school-innovation' },
   { label: 'Strategic Dialogues',    href: '/events/strategic-dialogues' },
-  { label: 'Hackathon',              href: '/hackathon' },
 ]
 
 export function Footer() {
@@ -188,8 +188,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium tracking-wider text-white/40">
           <p>© {new Date().getFullYear()} Innovators Conclave. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-brand transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-brand transition-colors">Terms of Service</Link>
+            <a href="/INNOVATORS CONCLAVE 2026 COMPREHENSIVE LEGAL & POLICY FRAMEWORK.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-brand transition-colors">Legal &amp; Policy Framework</a>
           </div>
         </div>
 

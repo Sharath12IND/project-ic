@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowRight, MapPinIcon } from "lucide-react";
+import { ArrowRight, MapPinIcon, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -12,6 +12,14 @@ const POWERED_BY = [
   { src: "/powered-by/1.png", alt: "Powered-by partner 1" },
   { src: "/powered-by/2.png", alt: "Powered-by partner 2" },
   { src: "/powered-by/3.png", alt: "Powered-by partner 3" },
+];
+
+const QUICK_LINKS = [
+  { label: 'Hackathon',            href: '/events/hackathon' },
+  { label: 'The Pitch Floor',      href: '/events/pitch-floor' },
+  { label: 'Startup Expo',         href: '/events/startup-expo' },
+  { label: 'School Innovation',    href: '/events/school-innovation' },
+  { label: 'Strategic Dialogues',  href: '/events/strategic-dialogues' },
 ];
 
 // Shared entrance variants
@@ -72,6 +80,31 @@ export function Hero({ introDone = true }: { introDone?: boolean }) {
           aria-hidden="true"
         />
       </motion.div>
+
+      {/* ── Quick Links Sidebar (desktop only) ── */}
+      <motion.nav
+        className="absolute right-0 top-24 z-20 hidden lg:flex flex-col items-stretch"
+        aria-label="Quick event links"
+        initial={{ opacity: 0, x: 30 }}
+        animate={introDone ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+        transition={{ duration: 0.8, delay: 2.0, ease: "easeOut" }}
+      >
+        {QUICK_LINKS.map((link, i) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className="group flex items-center gap-2 px-5 py-3 text-[0.65rem] font-bold tracking-[0.15em] uppercase text-white/70 border-b border-white/5 hover:text-white hover:bg-brand/90 transition-transform duration-300 relative"
+            style={{ transitionDelay: `${i * 50}ms` }}
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-brand/50 group-hover:bg-white group-hover:scale-125 transition-all duration-300 shrink-0" />
+            {link.label}
+            <Plus
+              size={10}
+              className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300 shrink-0"
+            />
+          </Link>
+        ))}
+      </motion.nav>
 
       {/* ── Content ── */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center gap-5 md:gap-7 w-full max-w-7xl mx-auto px-8 md:px-14 py-10">

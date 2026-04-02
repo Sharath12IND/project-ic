@@ -27,11 +27,11 @@ const NAV_LINKS: NavLink[] = [
     label: 'Events',
     href: '/events',
     children: [
+      { label: 'Hackathon',                 href: '/events/hackathon' },
       { label: 'The Pitch Floor',           href: '/events/pitch-floor' },
       { label: 'Startup Expo',              href: '/events/startup-expo' },
       { label: 'School Innovation Expo',    href: '/events/school-innovation' },
       { label: 'Strategic Dialogues',       href: '/events/strategic-dialogues' },
-      { label: 'Hackathon',                 href: '/hackathon' },
     ],
   },
   { label: 'Speakers',   href: '/speakers' },
@@ -69,9 +69,9 @@ STAGGERED_ITEMS.push({
 })
 
 const SOCIAL_ITEMS: StaggeredMenuSocialItem[] = [
-  { label: 'Instagram', link: '#' },
-  { label: 'LinkedIn',  link: '#' },
-  { label: 'Twitter',   link: '#' },
+  { label: 'Instagram', link: 'https://www.instagram.com/innovators_conclave/' },
+  { label: 'LinkedIn',  link: 'https://www.linkedin.com/company/ic2026' },
+  { label: 'Facebook',   link: 'https://www.facebook.com/innovatorsconclave/' },
 ]
 
 // Shared accent — single source of truth for both navbars

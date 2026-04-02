@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const GRID_IMAGES = Array.from({ length: 12 }, (_, i) => `/stats-images/${i + 1}.jpg`)
+const GRID_IMAGES = Array.from({ length: 16 }, (_, i) => `/stats-images/${i + 1}.jpg`)
 
 function GridItem({ src }: { src: string }) {
   return (
@@ -157,8 +157,8 @@ export function Stats() {
       >
         <GridItem src={GRID_IMAGES[0]} />
         <GridItem src={GRID_IMAGES[1]} />
-        <GridItem src={GRID_IMAGES[2]} />
-        <GridItem src={GRID_IMAGES[3]} />
+        <GridItem src={GRID_IMAGES[13]} />
+        <GridItem src={GRID_IMAGES[14]} />
         
         <GridText value="7000+" label="Innovators" baseSize="8.5vw" />
 
@@ -174,10 +174,10 @@ export function Stats() {
         <GridItem src={GRID_IMAGES[10]} />
         <GridItem src={GRID_IMAGES[11]} />
 
-        <GridText value="50+" label="Booths" baseSize="11vw" />
+        <GridText value="100+" label="Booths" baseSize="11vw" />
 
-        <GridItem src={GRID_IMAGES[0]} />
-        <GridItem src={GRID_IMAGES[1]} />
+        <GridItem src={GRID_IMAGES[12]} />
+        <GridItem src={GRID_IMAGES[15]} />
         <GridItem src={GRID_IMAGES[2]} />
         <GridItem src={GRID_IMAGES[3]} />
 
