@@ -137,7 +137,9 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-3">
                 <MapPin size={18} className="text-brand shrink-0" />
-                <span>JNTU Anantapuram, Andhra Pradesh</span>
+                <a href="https://www.google.com/maps/search/JNTU%20College%20of%20Engineering%20,Anantapur,%20Ananthapuramu,%20Andhra%20Pradesh,%20India" target="_blank" rel="noopener noreferrer">
+                  JNTU Anantapuram, Andhra Pradesh
+                </a>
               </div>
             </div>
           </div>
