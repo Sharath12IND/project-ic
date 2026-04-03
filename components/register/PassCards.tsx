@@ -96,7 +96,7 @@ const SPONSOR_PASS = {
   price: 'Custom',
   priceSuffix: '',
   features: [
-    'Offline bank transfer based confirmation',
+    'Bank transfer based confirmation',
     'Dedicated sponsor onboarding flow',
     'Platinum / Gold / Silver sponsorship categories',
     'Submit transaction reference for verification',

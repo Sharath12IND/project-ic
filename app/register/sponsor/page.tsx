@@ -134,7 +134,7 @@ export default function SponsorRegister() {
               <h1 className="text-3xl md:text-5xl font-black text-white tracking-tight">Sponsor Registration</h1>
             </div>
             <div className="flex flex-col items-start md:items-end gap-1">
-              <span className="text-3xl md:text-4xl font-black text-brand">Offline Bank Transfer</span>
+              <span className="text-3xl md:text-4xl font-black text-brand">Bank Transfer</span>
               <span className="text-xs text-white/40 font-medium">Submit transfer details below for confirmation</span>
             </div>
           </div>
