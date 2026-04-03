@@ -19,6 +19,8 @@ import { QuickLinks } from '@/components/home/QuickLinks'
 export default function Home() {
   const [introDone, setIntroDone] = useState(false)
   const [introUnmount, setIntroUnmount] = useState(false)
+  const heroRef = React.useRef<HTMLDivElement>(null)
+  const [showQuickLinks, setShowQuickLinks] = useState(false)
 
   // Lock scroll while intro is playing
   React.useEffect(() => {
@@ -39,6 +41,26 @@ export default function Home() {
     }
   }, [introDone])
 
+  React.useEffect(() => {
+    if (!introDone) {
+      setShowQuickLinks(false)
+      return
+    }
+
+    const heroEl = heroRef.current
+    if (!heroEl) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setShowQuickLinks(!entry.isIntersecting)
+      },
+      { threshold: 0.05 }
+    )
+
+    observer.observe(heroEl)
+    return () => observer.disconnect()
+  }, [introDone])
+
   return (
     <>
       {!introUnmount && <OpeningSequence onComplete={() => {
@@ -47,10 +69,10 @@ export default function Home() {
       }} />}
 
       {/* Fixed quick-link sidebar — visible only on xl+ screens */}
-      <QuickLinks show={introDone} />
+      <QuickLinks show={introDone && showQuickLinks} />
 
       {/* Dark sections tagged for the QuickLinks color detector */}
-      <div data-theme="dark">
+      <div ref={heroRef} data-theme="dark">
         <Hero introDone={introDone} />
       </div>
       <div data-theme="dark">

@@ -75,7 +75,7 @@ export function Hero({ introDone = true }: { introDone?: boolean }) {
 
 
       {/* ── Content ── */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center gap-5 md:gap-7 w-full max-w-7xl mx-auto px-8 md:px-14 lg:pr-44 py-10">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center gap-5 md:gap-7 w-full max-w-7xl mx-auto px-8 md:px-14 py-10">
         {/* Badge */}
         <motion.div
           variants={fadeIn}
