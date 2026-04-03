@@ -14,6 +14,7 @@ import PartnersPreview from '@/components/home/PartnersPreview'
 import { CTA } from '@/components/CTA'
 import { OpeningSequence } from '@/components/OpeningSequence'
 import { PartnersShowcase } from '@/components/partners/PartnersShowcase'
+import { QuickLinks } from '@/components/home/QuickLinks'
 
 export default function Home() {
   const [introDone, setIntroDone] = useState(false)
@@ -44,12 +45,23 @@ export default function Home() {
         setIntroDone(true)
         setTimeout(() => setIntroUnmount(true), 1000)
       }} />}
-      <Hero introDone={introDone} />
-      <Stats />
-      <div className="bg-white w-full isolate relative">
+
+      {/* Fixed quick-link sidebar — visible only on xl+ screens */}
+      <QuickLinks show={introDone} />
+
+      {/* Dark sections tagged for the QuickLinks color detector */}
+      <div data-theme="dark">
+        <Hero introDone={introDone} />
+      </div>
+      <div data-theme="dark">
+        <Stats />
+      </div>
+      <div className="bg-white w-full isolate relative" data-theme="light">
         <AboutPreview />
       </div>
-      <WhoShouldAttend preview={true} />
+      <div data-theme="dark">
+        <WhoShouldAttend preview={true} />
+      </div>
       <WhyAttend preview={true} />
       <Highlights />
       <HackathonPreview />
@@ -61,3 +73,4 @@ export default function Home() {
     </>
   )
 }
+
