@@ -76,7 +76,7 @@ function LocationCard({ location, index }: { location: TourismLocation; index: n
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8, ease: 'easeOut' }}
     >
-      <div className="w-full lg:w-[40%] shrink-0 relative aspect-[4/3] rounded-sm overflow-hidden shadow-lg bg-gray-200">
+      <div className="w-full lg:w-[40%] shrink-0 relative aspect-4/3 rounded-sm overflow-hidden shadow-lg bg-gray-200">
         {location.imageUrl ? (
           <Image 
             src={location.imageUrl} 

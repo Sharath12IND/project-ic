@@ -173,7 +173,7 @@ export function Navbar() {
 
                   {/* Dropdown */}
                   <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                    <div className="bg-black/95 backdrop-blur-xl border border-white/10 min-w-[220px] shadow-2xl shadow-black/50">
+                    <div className="bg-black/95 backdrop-blur-xl border border-white/10 min-w-55 shadow-2xl shadow-black/50">
                       {item.children!.map((child) => {
                         const childActive = pathname === child.href
                         return (
