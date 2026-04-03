@@ -3,23 +3,11 @@
 import { useRef } from 'react'
 import Link from 'next/link'
 import { motion, useInView } from 'motion/react'
-import {
-  ArrowRight,
-  Code2,
-  Rocket,
-  GraduationCap,
-  Users,
-  Eye,
-  Radio,
-  LayoutGrid,
-  Zap,
-  Crown,
-} from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 const INDIVIDUAL_PASSES = [
   {
     slug: 'hackathon',
-    icon: Code2,
     label: 'Hackathon Participant',
     price: '₹1,000',
     priceSuffix: '/ person',
@@ -34,7 +22,6 @@ const INDIVIDUAL_PASSES = [
   },
   {
     slug: 'startup',
-    icon: Rocket,
     label: 'Startup Pass',
     price: '₹1,200',
     priceSuffix: '/ person',
@@ -49,7 +36,6 @@ const INDIVIDUAL_PASSES = [
   },
   {
     slug: 'school',
-    icon: GraduationCap,
     label: 'School Student Pass',
     price: '₹500',
     priceSuffix: '',
@@ -64,7 +50,6 @@ const INDIVIDUAL_PASSES = [
   },
   {
     slug: 'delegate',
-    icon: Users,
     label: 'Delegate Pass',
     price: '₹1,200',
     priceSuffix: '',
@@ -79,7 +64,6 @@ const INDIVIDUAL_PASSES = [
   },
   {
     slug: 'visitor',
-    icon: Eye,
     label: 'Visitor Pass',
     price: '₹800',
     priceSuffix: '',
@@ -93,7 +77,6 @@ const INDIVIDUAL_PASSES = [
   },
   {
     slug: 'media',
-    icon: Radio,
     label: 'Media Pass',
     price: 'Free',
     priceSuffix: '',
@@ -110,7 +93,6 @@ const INDIVIDUAL_PASSES = [
 const STALL_TYPES = [
   {
     slug: 'premium',
-    icon: Crown,
     label: 'Premium Stall',
     price: '₹9,440',
     priceSuffix: 'incl. GST',
@@ -125,7 +107,6 @@ const STALL_TYPES = [
   },
   {
     slug: 'powered',
-    icon: Zap,
     label: 'Powered Stall',
     price: '₹7,670',
     priceSuffix: 'incl. GST',
@@ -139,7 +120,6 @@ const STALL_TYPES = [
   },
   {
     slug: 'standard',
-    icon: LayoutGrid,
     label: 'Standard Stall',
     price: '₹5,900',
     priceSuffix: 'incl. GST',
@@ -182,75 +162,65 @@ export function PassCards() {
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0">
-            {INDIVIDUAL_PASSES.map((pass, i) => {
-              const Icon = pass.icon
-              return (
-                <motion.div
-                  key={pass.slug}
-                  className={`bg-white border border-gray-200 p-8 flex flex-col gap-5 group hover:bg-brand transition-colors duration-500 ${
-                    pass.featured ? 'border-brand/30' : ''
-                  }`}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={individualInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: i * 0.06 }}
-                >
-                  <div className="flex items-start justify-between">
-                    <Icon
-                      size={28}
-                      strokeWidth={1.5}
-                      className="text-brand group-hover:text-white transition-colors duration-500"
-                    />
-                    {pass.featured && (
-                      <span className="text-[0.6rem] font-black tracking-widest uppercase bg-brand/10 text-brand px-2 py-0.5 group-hover:bg-white/20 group-hover:text-white transition-colors duration-500">
-                        Popular
+            {INDIVIDUAL_PASSES.map((pass, i) => (
+              <motion.div
+                key={pass.slug}
+                className={`bg-white border border-gray-200 p-8 flex flex-col gap-5 group hover:bg-brand transition-colors duration-500 ${
+                  pass.featured ? 'border-brand/30' : ''
+                }`}
+                initial={{ opacity: 0, y: 20 }}
+                animate={individualInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.5, delay: i * 0.06 }}
+              >
+                {pass.featured && (
+                  <span className="text-[0.6rem] font-black tracking-widest uppercase bg-brand/10 text-brand px-2 py-0.5 self-start group-hover:bg-white/20 group-hover:text-white transition-colors duration-500">
+                    Popular
+                  </span>
+                )}
+
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-lg font-black text-black group-hover:text-white transition-colors duration-500">
+                    {pass.label}
+                  </h3>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-2xl font-black text-brand group-hover:text-white transition-colors duration-500">
+                      {pass.price}
+                    </span>
+                    {pass.priceSuffix && (
+                      <span className="text-xs text-gray-400 font-medium group-hover:text-white/60 transition-colors duration-500">
+                        {pass.priceSuffix}
                       </span>
                     )}
                   </div>
+                </div>
 
-                  <div className="flex flex-col gap-1">
-                    <h3 className="text-lg font-black text-black group-hover:text-white transition-colors duration-500">
-                      {pass.label}
-                    </h3>
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-2xl font-black text-brand group-hover:text-white transition-colors duration-500">
-                        {pass.price}
-                      </span>
-                      {pass.priceSuffix && (
-                        <span className="text-xs text-gray-400 font-medium group-hover:text-white/60 transition-colors duration-500">
-                          {pass.priceSuffix}
-                        </span>
-                      )}
-                    </div>
-                  </div>
+                <ul className="flex flex-col gap-2 flex-1">
+                  {pass.features.map((f, j) => (
+                    <li
+                      key={j}
+                      className="text-xs text-gray-500 group-hover:text-white/70 transition-colors duration-500 flex items-start gap-2"
+                    >
+                      <span className="w-1 h-1 rounded-full bg-brand group-hover:bg-white shrink-0 mt-1.5 transition-colors duration-500" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
 
-                  <ul className="flex flex-col gap-2 flex-1">
-                    {pass.features.map((f, j) => (
-                      <li
-                        key={j}
-                        className="text-xs text-gray-500 group-hover:text-white/70 transition-colors duration-500 flex items-start gap-2"
-                      >
-                        <span className="w-1 h-1 rounded-full bg-brand group-hover:bg-white shrink-0 mt-1.5 transition-colors duration-500" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
+                {pass.note && (
+                  <p className="text-[0.65rem] font-medium text-gray-400 group-hover:text-white/50 transition-colors duration-500 border-t border-gray-100 group-hover:border-white/10 pt-3">
+                    {pass.note}
+                  </p>
+                )}
 
-                  {pass.note && (
-                    <p className="text-[0.65rem] font-medium text-gray-400 group-hover:text-white/50 transition-colors duration-500 border-t border-gray-100 group-hover:border-white/10 pt-3">
-                      {pass.note}
-                    </p>
-                  )}
-
-                  <Link
-                    href={`/register/${pass.slug}`}
-                    className="inline-flex items-center justify-center gap-2 bg-black text-white text-xs font-black tracking-widest uppercase px-6 py-3.5 group-hover:bg-white group-hover:text-brand transition-all duration-500 mt-auto"
-                  >
-                    {pass.price === 'Free' ? 'Apply Now' : 'Register'}
-                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-200" />
-                  </Link>
-                </motion.div>
-              )
-            })}
+                <Link
+                  href={`/register/${pass.slug}`}
+                  className="inline-flex items-center justify-center gap-2 bg-brand text-white text-xs font-black tracking-widest uppercase px-6 py-3.5 group-hover:bg-white group-hover:text-brand transition-colors duration-500 mt-auto"
+                >
+                  {pass.price === 'Free' ? 'Apply Now' : 'Register'}
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-200" />
+                </Link>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -276,70 +246,60 @@ export function PassCards() {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
-            {STALL_TYPES.map((stall, i) => {
-              const Icon = stall.icon
-              return (
-                <motion.div
-                  key={stall.slug}
-                  className={`bg-white border border-gray-200 p-8 flex flex-col gap-5 group hover:bg-brand transition-colors duration-500 ${
-                    stall.featured ? 'border-brand/30' : ''
-                  }`}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={stallInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                >
-                  <div className="flex items-start justify-between">
-                    <Icon
-                      size={28}
-                      strokeWidth={1.5}
-                      className="text-brand group-hover:text-white transition-colors duration-500"
-                    />
-                    {stall.featured && (
-                      <span className="text-[0.6rem] font-black tracking-widest uppercase bg-brand/10 text-brand px-2 py-0.5 group-hover:bg-white/20 group-hover:text-white transition-colors duration-500">
-                        Recommended
-                      </span>
-                    )}
-                  </div>
+            {STALL_TYPES.map((stall, i) => (
+              <motion.div
+                key={stall.slug}
+                className={`bg-white border border-gray-200 p-8 flex flex-col gap-5 group hover:bg-brand transition-colors duration-500 ${
+                  stall.featured ? 'border-brand/30' : ''
+                }`}
+                initial={{ opacity: 0, y: 20 }}
+                animate={stallInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+              >
+                {stall.featured && (
+                  <span className="text-[0.6rem] font-black tracking-widest uppercase bg-brand/10 text-brand px-2 py-0.5 self-start group-hover:bg-white/20 group-hover:text-white transition-colors duration-500">
+                    Recommended
+                  </span>
+                )}
 
-                  <div className="flex flex-col gap-1">
-                    <h3 className="text-lg font-black text-black group-hover:text-white transition-colors duration-500">
-                      {stall.label}
-                    </h3>
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-2xl font-black text-brand group-hover:text-white transition-colors duration-500">
-                        {stall.price}
-                      </span>
-                      <span className="text-xs text-gray-400 font-medium group-hover:text-white/60 transition-colors duration-500">
-                        {stall.priceSuffix}
-                      </span>
-                    </div>
-                    <span className="text-[0.65rem] text-gray-400 group-hover:text-white/40 transition-colors duration-500">
-                      {stall.basePrice}
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-lg font-black text-black group-hover:text-white transition-colors duration-500">
+                    {stall.label}
+                  </h3>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-2xl font-black text-brand group-hover:text-white transition-colors duration-500">
+                      {stall.price}
+                    </span>
+                    <span className="text-xs text-gray-400 font-medium group-hover:text-white/60 transition-colors duration-500">
+                      {stall.priceSuffix}
                     </span>
                   </div>
+                  <span className="text-[0.65rem] text-gray-400 group-hover:text-white/40 transition-colors duration-500">
+                    {stall.basePrice}
+                  </span>
+                </div>
 
-                  <ul className="flex flex-col gap-2 flex-1">
-                    {stall.features.map((f, j) => (
-                      <li
-                        key={j}
-                        className="text-xs text-gray-500 group-hover:text-white/70 transition-colors duration-500 flex items-start gap-2"
-                      >
-                        <span className="w-1 h-1 rounded-full bg-brand group-hover:bg-white shrink-0 mt-1.5 transition-colors duration-500" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
+                <ul className="flex flex-col gap-2 flex-1">
+                  {stall.features.map((f, j) => (
+                    <li
+                      key={j}
+                      className="text-xs text-gray-500 group-hover:text-white/70 transition-colors duration-500 flex items-start gap-2"
+                    >
+                      <span className="w-1 h-1 rounded-full bg-brand group-hover:bg-white shrink-0 mt-1.5 transition-colors duration-500" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
 
-                  <Link
-                    href={`/register/stall/${stall.slug}`}
-                    className="inline-flex items-center justify-center gap-2 bg-black text-white text-xs font-black tracking-widest uppercase px-6 py-3.5 group-hover:bg-white group-hover:text-brand transition-all duration-500 mt-auto"
-                  >
-                    Book Stall
-                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-200" />
-                  </Link>
-                </motion.div>
-              )
-            })}
+                <Link
+                  href={`/register/stall/${stall.slug}`}
+                  className="inline-flex items-center justify-center gap-2 bg-brand text-white text-xs font-black tracking-widest uppercase px-6 py-3.5 group-hover:bg-white group-hover:text-brand transition-colors duration-500 mt-auto"
+                >
+                  Book Stall
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-200" />
+                </Link>
+              </motion.div>
+            ))}
           </div>
 
           <motion.p

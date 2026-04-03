@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { useParams, notFound } from 'next/navigation'
 import { useRegisterStore } from '@/lib/register-store'
 import { stallSchema } from '@/lib/register-schemas'
@@ -30,13 +30,15 @@ export default function StallRegister() {
   const type = params.type as string
   const config = STALL_CONFIG[type]
 
+  const PASS = `stall-${type}`
+  const { formData, errors, legalAccepted, submitting, submitted, setField, setErrors, clearErrors, setLegalAccepted, setSubmitting, setSubmitted, reset } = useRegisterStore()
+  const data = useMemo(() => formData[PASS] || {}, [formData, PASS])
+
+  useEffect(() => { reset() }, [reset])
+
   if (!config) {
     notFound()
   }
-
-  const PASS = `stall-${type}`
-  const { formData, errors, legalAccepted, submitting, submitted, setField, setErrors, clearErrors, setLegalAccepted, setSubmitting, setSubmitted } = useRegisterStore()
-  const data = formData[PASS] || {}
 
   const handleSubmit = useCallback(() => {
     clearErrors()
@@ -68,11 +70,11 @@ export default function StallRegister() {
       legalAccepted={legalAccepted}
       onLegalChange={setLegalAccepted}
     >
-      <FormField label="Company / Organisation Name" name="companyName" value={data.companyName || ''} onChange={set('companyName')} error={errors.companyName} placeholder="Acme Technologies Pvt. Ltd." />
-      <FormField label="Contact Person Name" name="contactName" value={data.contactName || ''} onChange={set('contactName')} error={errors.contactName} placeholder="John Doe" />
-      <FormField label="Email" name="email" type="email" value={data.email || ''} onChange={set('email')} error={errors.email} placeholder="contact@company.com" />
-      <FormField label="Phone" name="phone" type="tel" value={data.phone || ''} onChange={set('phone')} error={errors.phone} placeholder="+91 98765 43210" />
-      <FormField label="Product / Service Description" name="productDescription" type="textarea" value={data.productDescription || ''} onChange={set('productDescription')} error={errors.productDescription} placeholder="Describe what you'll showcase at the exhibition..." />
+      <FormField label="Company / Organisation Name" name="companyName" value={data.companyName || ''} onChange={set('companyName')} error={errors.companyName} placeholder="Your company or organisation name" />
+      <FormField label="Contact Person Name" name="contactName" value={data.contactName || ''} onChange={set('contactName')} error={errors.contactName} placeholder="Name of the contact person" />
+      <FormField label="Email" name="email" type="email" value={data.email || ''} onChange={set('email')} error={errors.email} placeholder="Contact email address" />
+      <FormField label="Phone" name="phone" type="tel" value={data.phone || ''} onChange={set('phone')} error={errors.phone} placeholder="Contact phone number" />
+      <FormField label="Product / Service Description" name="productDescription" type="textarea" value={data.productDescription || ''} onChange={set('productDescription')} error={errors.productDescription} placeholder="Describe what you will showcase at the exhibition..." />
     </RegisterFormLayout>
   )
 }

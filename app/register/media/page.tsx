@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { useRegisterStore } from '@/lib/register-store'
 import { mediaSchema } from '@/lib/register-schemas'
 import { RegisterFormLayout } from '@/components/register/RegisterFormLayout'
@@ -9,8 +9,10 @@ import { FormField } from '@/components/register/FormField'
 const PASS = 'media'
 
 export default function MediaRegister() {
-  const { formData, errors, legalAccepted, submitting, submitted, setField, setErrors, clearErrors, setLegalAccepted, setSubmitting, setSubmitted } = useRegisterStore()
-  const data = formData[PASS] || {}
+  const { formData, errors, legalAccepted, submitting, submitted, setField, setErrors, clearErrors, setLegalAccepted, setSubmitting, setSubmitted, reset } = useRegisterStore()
+  const data = useMemo(() => formData[PASS] || {}, [formData])
+
+  useEffect(() => { reset() }, [reset])
 
   const handleSubmit = useCallback(() => {
     clearErrors()
@@ -42,12 +44,12 @@ export default function MediaRegister() {
       legalAccepted={legalAccepted}
       onLegalChange={setLegalAccepted}
     >
-      <FormField label="Full Name" name="name" value={data.name || ''} onChange={set('name')} error={errors.name} placeholder="John Doe" />
-      <FormField label="Email" name="email" type="email" value={data.email || ''} onChange={set('email')} error={errors.email} placeholder="you@media.com" />
-      <FormField label="Phone" name="phone" type="tel" value={data.phone || ''} onChange={set('phone')} error={errors.phone} placeholder="+91 98765 43210" />
-      <FormField label="Media Outlet / Publication" name="outletName" value={data.outletName || ''} onChange={set('outletName')} error={errors.outletName} placeholder="The Times of India" />
-      <FormField label="Designation" name="designation" value={data.designation || ''} onChange={set('designation')} error={errors.designation} placeholder="Reporter / Editor / Photographer" />
-      <FormField label="Press Card Number (Optional)" name="pressCardNumber" value={data.pressCardNumber || ''} onChange={set('pressCardNumber')} error={errors.pressCardNumber} placeholder="PC-12345" required={false} />
+      <FormField label="Full Name" name="name" value={data.name || ''} onChange={set('name')} error={errors.name} placeholder="Your full name" />
+      <FormField label="Email" name="email" type="email" value={data.email || ''} onChange={set('email')} error={errors.email} placeholder="Your email address" />
+      <FormField label="Phone" name="phone" type="tel" value={data.phone || ''} onChange={set('phone')} error={errors.phone} placeholder="Your phone number" />
+      <FormField label="Media Outlet / Publication" name="outletName" value={data.outletName || ''} onChange={set('outletName')} error={errors.outletName} placeholder="Name of your media outlet" />
+      <FormField label="Designation" name="designation" value={data.designation || ''} onChange={set('designation')} error={errors.designation} placeholder="Your designation" />
+      <FormField label="Press Card Number (Optional)" name="pressCardNumber" value={data.pressCardNumber || ''} onChange={set('pressCardNumber')} error={errors.pressCardNumber} placeholder="Press card number (if available)" required={false} />
     </RegisterFormLayout>
   )
 }

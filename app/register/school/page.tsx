@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { useRegisterStore } from '@/lib/register-store'
 import { schoolSchema } from '@/lib/register-schemas'
 import { RegisterFormLayout } from '@/components/register/RegisterFormLayout'
@@ -17,8 +17,10 @@ const CLASS_OPTIONS = [
 ]
 
 export default function SchoolRegister() {
-  const { formData, errors, legalAccepted, submitting, submitted, setField, setErrors, clearErrors, setLegalAccepted, setSubmitting, setSubmitted } = useRegisterStore()
-  const data = formData[PASS] || {}
+  const { formData, errors, legalAccepted, submitting, submitted, setField, setErrors, clearErrors, setLegalAccepted, setSubmitting, setSubmitted, reset } = useRegisterStore()
+  const data = useMemo(() => formData[PASS] || {}, [formData])
+
+  useEffect(() => { reset() }, [reset])
 
   const handleSubmit = useCallback(() => {
     clearErrors()
@@ -51,11 +53,11 @@ export default function SchoolRegister() {
       onLegalChange={setLegalAccepted}
     >
       <FormField label="Student Name" name="studentName" value={data.studentName || ''} onChange={set('studentName')} error={errors.studentName} placeholder="Student's full name" />
-      <FormField label="Email" name="email" type="email" value={data.email || ''} onChange={set('email')} error={errors.email} placeholder="student@example.com" />
-      <FormField label="Parent / Guardian Phone" name="parentPhone" type="tel" value={data.parentPhone || ''} onChange={set('parentPhone')} error={errors.parentPhone} placeholder="+91 98765 43210" />
-      <FormField label="School Name" name="schoolName" value={data.schoolName || ''} onChange={set('schoolName')} error={errors.schoolName} placeholder="Delhi Public School" />
+      <FormField label="Email" name="email" type="email" value={data.email || ''} onChange={set('email')} error={errors.email} placeholder="Email address" />
+      <FormField label="Parent / Guardian Phone" name="parentPhone" type="tel" value={data.parentPhone || ''} onChange={set('parentPhone')} error={errors.parentPhone} placeholder="Parent or guardian phone number" />
+      <FormField label="School Name" name="schoolName" value={data.schoolName || ''} onChange={set('schoolName')} error={errors.schoolName} placeholder="Name of your school" />
       <FormField label="Class" name="studentClass" type="select" value={data.studentClass || ''} onChange={set('studentClass')} error={errors.studentClass} options={CLASS_OPTIONS} />
-      <FormField label="City" name="city" value={data.city || ''} onChange={set('city')} error={errors.city} placeholder="Anantapur" />
+      <FormField label="City" name="city" value={data.city || ''} onChange={set('city')} error={errors.city} placeholder="Your city" />
     </RegisterFormLayout>
   )
 }

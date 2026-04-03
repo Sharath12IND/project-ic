@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, type ReactNode } from 'react'
+import { useRef, useEffect, type ReactNode } from 'react'
 import Link from 'next/link'
 import { motion, useInView } from 'motion/react'
 import { ArrowLeft, ArrowRight, CheckCircle, Loader2 } from 'lucide-react'
@@ -36,24 +36,39 @@ export function RegisterFormLayout({
   const formRef = useRef<HTMLDivElement>(null)
   const formInView = useInView(formRef, { once: true, amount: 0.05 })
 
+  // Scroll to top when submitted
+  useEffect(() => {
+    if (submitted) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+  }, [submitted])
+
   if (submitted) {
     return (
-      <main className="min-h-screen bg-surface flex items-center justify-center px-6">
+      <main className="min-h-screen bg-black flex items-center justify-center px-6 relative overflow-hidden">
+        {/* Gradient glow */}
+        <div
+          className="absolute inset-0 z-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 60% 50% at 50% 40%, rgba(82,39,255,0.2) 0%, transparent 70%)',
+          }}
+        />
         <motion.div
-          className="max-w-md mx-auto text-center flex flex-col items-center gap-6 py-32"
+          className="relative z-10 max-w-md mx-auto text-center flex flex-col items-center gap-6 py-32"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
           <CheckCircle size={64} className="text-brand" />
-          <h2 className="text-3xl md:text-4xl font-black text-black tracking-tight">
+          <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight">
             Registration Submitted!
           </h2>
-          <p className="text-gray-500 text-lg leading-relaxed">
-            Your <strong className="text-black">{passLabel}</strong> registration has been received.
+          <p className="text-white/60 text-lg leading-relaxed">
+            Your <strong className="text-brand">{passLabel}</strong> registration has been received.
             You&apos;ll receive a confirmation email shortly.
           </p>
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-white/30">
             Payment integration coming soon. Your spot is reserved.
           </p>
           <Link

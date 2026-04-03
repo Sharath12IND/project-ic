@@ -80,7 +80,14 @@ export function LegalAgreement({
 
       {/* Expandable Content */}
       {expanded && (
-        <div className="border-t border-gray-100 px-6 py-5 max-h-[50vh] overflow-y-auto space-y-6">
+        <div
+          className="border-t border-gray-100 px-6 py-5 max-h-[50vh] space-y-6"
+          style={{
+            overflowY: 'scroll',
+            WebkitOverflowScrolling: 'touch',
+            overscrollBehavior: 'contain',
+          }}
+        >
           {POLICY_SECTIONS.map((section, i) => (
             <div key={i}>
               <h4 className="text-sm font-bold text-black mb-2">
