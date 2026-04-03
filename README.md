@@ -34,3 +34,42 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Supabase Registration Setup
+
+Registration submissions are stored in Supabase via `app/api/register/route.ts`.
+
+### 1. Create Supabase table
+
+Run the SQL in `supabase/registrations.sql` inside:
+
+- Supabase dashboard -> SQL Editor -> New query -> paste and run.
+
+### 2. Configure environment variables
+
+Copy `.env.example` to `.env.local` and set:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+
+Where to get them:
+
+- Supabase dashboard -> Project Settings -> API -> `Project URL`
+- Supabase dashboard -> Project Settings -> API -> `service_role` key
+
+Never expose `SUPABASE_SERVICE_ROLE_KEY` in client-side code.
+
+### 3. Deploy configuration
+
+For hosted environments (Vercel/Netlify), set the same env vars in project settings.
+
+### 4. Moving to client's Supabase account later
+
+This is straightforward:
+
+1. Create a new project in client account.
+2. Run `supabase/registrations.sql` in the new project.
+3. Update only env vars (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SUPABASE_URL`).
+
+No app code changes are required.

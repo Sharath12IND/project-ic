@@ -1,7 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server'
-import path from 'path'
-import fs from 'fs'
-import * as XLSX from 'xlsx'
 import {
   delegateSchema,
   hackathonSchema,
@@ -12,6 +9,7 @@ import {
   visitorSchema,
 } from '@/lib/register-schemas'
 import type { ZodIssue } from 'zod'
+import { getSupabaseAdmin } from '@/lib/supabase-admin'
 
 type AnyForm = Record<string, string>
 
@@ -23,6 +21,18 @@ const FORM_SCHEMAS = {
   media: mediaSchema,
   school: schoolSchema,
 } as const
+
+const PASS_PRICING: Record<string, number> = {
+  delegate: 1200,
+  visitor: 800,
+  startup: 1200,
+  hackathon: 1000,
+  media: 0,
+  school: 500,
+  'stall-premium': 9440,
+  'stall-powered': 7670,
+  'stall-standard': 5900,
+}
 
 function getSchema(passType: string) {
   if (passType.startsWith('stall-')) {
@@ -57,44 +67,38 @@ function toFieldErrors(issues: ZodIssue[]) {
   return fieldErrors
 }
 
-function resolveWorkbookPath() {
-  const cwd = process.cwd()
-  const candidates = [
-    path.resolve(cwd, 'data', 'registration_details'),
-    path.resolve(cwd, 'ic-fr', 'data', 'registration_details'),
-    path.resolve(cwd, 'Music', 'ic2026', 'ic-fr', 'data', 'registration_details'),
-  ]
+function toRegistrationRow(passType: string, data: AnyForm) {
+  const amountExpected = PASS_PRICING[passType] ?? 0
+  const isSchool = passType === 'school'
+  const isStall = passType.startsWith('stall-')
 
-  const existing = candidates.find((candidate) => fs.existsSync(candidate))
-  return existing ?? candidates[0]
-}
+  const fullName = isSchool
+    ? data.studentName
+    : isStall
+      ? data.contactName
+      : data.name
 
-function appendToWorkbook(filePath: string, sheetName: string, passType: string, rowData: AnyForm) {
-  const dir = path.dirname(filePath)
-  fs.mkdirSync(dir, { recursive: true })
+  const phone = isSchool ? data.parentPhone : data.phone
+  const stallType = isStall ? passType.replace('stall-', '') : null
 
-  const workbook = fs.existsSync(filePath)
-    ? XLSX.read(fs.readFileSync(filePath), { type: 'buffer' })
-    : XLSX.utils.book_new()
-
-  const now = new Date().toISOString()
-  const row = {
-    submittedAt: now,
-    passType,
-    ...rowData,
+  return {
+    pass_type: passType,
+    pass_label: getSheetName(passType),
+    stall_type: stallType,
+    full_name: fullName ?? null,
+    email: data.email ?? null,
+    phone: phone ?? null,
+    aadhaar: data.aadhaar ?? null,
+    cin: data.cin || null,
+    institution: data.institution || data.schoolName || data.organisation || data.outletName || data.companyName || null,
+    designation: data.designation || null,
+    amount_expected: amountExpected,
+    amount_paid: 0,
+    currency: 'INR',
+    payment_status: 'pending',
+    form_data: data,
+    submitted_at: new Date().toISOString(),
   }
-
-  const existing = workbook.Sheets[sheetName]
-  if (!existing) {
-    const newSheet = XLSX.utils.json_to_sheet([row])
-    workbook.Sheets[sheetName] = newSheet
-    workbook.SheetNames.push(sheetName)
-  } else {
-    XLSX.utils.sheet_add_json(existing, [row], { skipHeader: true, origin: -1 })
-  }
-
-  const workbookBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'buffer' })
-  fs.writeFileSync(filePath, workbookBuffer)
 }
 
 export async function POST(request: NextRequest) {
@@ -123,9 +127,20 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const workbookPath = resolveWorkbookPath()
-    const sheetName = getSheetName(passType)
-    appendToWorkbook(workbookPath, sheetName, passType, parsed.data)
+    const supabase = getSupabaseAdmin()
+    const row = toRegistrationRow(passType, parsed.data)
+
+    const { error } = await supabase
+      .from('registrations')
+      .insert(row)
+
+    if (error) {
+      console.error('Supabase insert failed:', error)
+      return NextResponse.json(
+        { message: 'Unable to save registration at the moment. Please try again.' },
+        { status: 500 }
+      )
+    }
 
     return NextResponse.json({ success: true, message: 'Registration submitted successfully.' })
   } catch (error) {
