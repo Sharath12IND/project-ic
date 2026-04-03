@@ -49,7 +49,6 @@ export default function StartupRegister() {
       <FormField label="CIN (Corporate Identification Number)" name="cin" value={data.cin || ''} onChange={set('cin')} error={errors.cin} placeholder="21-character CIN" />
       <FormField label="Startup / Company Name" name="startupName" value={data.startupName || ''} onChange={set('startupName')} error={errors.startupName} placeholder="Name of your startup or company" />
       <FormField label="Your Designation" name="designation" value={data.designation || ''} onChange={set('designation')} error={errors.designation} placeholder="Your role in the startup" />
-      <FormField label="Pitch Summary" name="pitchSummary" type="textarea" value={data.pitchSummary || ''} onChange={set('pitchSummary')} error={errors.pitchSummary} placeholder="Briefly describe your startup and what you will pitch..." />
     </RegisterFormLayout>
   )
 }

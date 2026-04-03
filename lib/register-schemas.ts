@@ -59,7 +59,6 @@ export const startupSchema = z.object({
   cin,
   startupName: requiredText('Startup / Company name', 2, 'Startup / Company name must be at least 2 characters'),
   designation: requiredText('Designation', 2, 'Designation must be at least 2 characters'),
-  pitchSummary: requiredText('Pitch summary', 20, 'Pitch summary must be at least 20 characters'),
 })
 
 export const schoolSchema = z.object({
