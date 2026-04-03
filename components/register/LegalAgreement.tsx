@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 
 const POLICY_SECTIONS = [
@@ -54,6 +54,46 @@ export function LegalAgreement({
   onAcceptChange: (v: boolean) => void
 }) {
   const [expanded, setExpanded] = useState(false)
+  const scrollRef = useRef<HTMLDivElement>(null)
+
+  // Trap scroll inside the legal content — prevent page scroll
+  useEffect(() => {
+    const el = scrollRef.current
+    if (!el || !expanded) return
+
+    const handleWheel = (e: WheelEvent) => {
+      const { scrollTop, scrollHeight, clientHeight } = el
+      const atTop = scrollTop <= 0 && e.deltaY < 0
+      const atBottom = scrollTop + clientHeight >= scrollHeight - 1 && e.deltaY > 0
+
+      // Only prevent default when NOT at boundaries, or always prevent and manually scroll
+      if (!atTop && !atBottom) {
+        e.preventDefault()
+        e.stopPropagation()
+        el.scrollTop += e.deltaY
+      } else if (atTop && e.deltaY < 0) {
+        // At top scrolling up — block
+        e.preventDefault()
+        e.stopPropagation()
+      } else if (atBottom && e.deltaY > 0) {
+        // At bottom scrolling down — block
+        e.preventDefault()
+        e.stopPropagation()
+      }
+    }
+
+    const handleTouch = (e: TouchEvent) => {
+      // Allow touch scroll inside but prevent propagation
+      e.stopPropagation()
+    }
+
+    el.addEventListener('wheel', handleWheel, { passive: false })
+    el.addEventListener('touchmove', handleTouch, { passive: false })
+    return () => {
+      el.removeEventListener('wheel', handleWheel)
+      el.removeEventListener('touchmove', handleTouch)
+    }
+  }, [expanded])
 
   return (
     <div className="border border-gray-200 bg-white">
@@ -81,12 +121,9 @@ export function LegalAgreement({
       {/* Expandable Content */}
       {expanded && (
         <div
-          className="border-t border-gray-100 px-6 py-5 max-h-[50vh] space-y-6"
-          style={{
-            overflowY: 'scroll',
-            WebkitOverflowScrolling: 'touch',
-            overscrollBehavior: 'contain',
-          }}
+          ref={scrollRef}
+          className="border-t border-gray-100 px-6 py-5 max-h-[50vh] space-y-6 overflow-y-auto"
+          style={{ overscrollBehavior: 'contain' }}
         >
           {POLICY_SECTIONS.map((section, i) => (
             <div key={i}>

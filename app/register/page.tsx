@@ -1,6 +1,6 @@
 import { RegisterHero } from '@/components/register/RegisterHero'
 import { PassCards } from '@/components/register/PassCards'
-import { CTA } from '@/components/CTA'
+import { RegisterFAQ } from '@/components/register/RegisterFAQ'
 
 export const metadata = {
   title: 'Register | Innovators Conclave 2026',
@@ -12,7 +12,7 @@ export default function RegisterPage() {
     <main className="w-full min-h-screen">
       <RegisterHero />
       <PassCards />
-      <CTA />
+      <RegisterFAQ />
     </main>
   )
 }
