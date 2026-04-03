@@ -5,7 +5,7 @@ export interface Speaker {
   featured?: boolean;
   image?: string;
   bio?: string;
-  linkedin?: string;
+  profile?: string;
 }
 
 export const speakersList: Speaker[] = [
@@ -35,7 +35,7 @@ export const speakersList: Speaker[] = [
     name: "Srikanth Chandrasekaran",
     role: "Country Head and Senior Director for IEEE India",
     image: "/speakers/srikanth_chandrasekaran.jpeg",
-    linkedin: "https://www.linkedin.com/in/srichandra-ieee/",
+    profile: "https://www.linkedin.com/in/srichandra-ieee/",
     bio: ""
   },
   {
@@ -43,7 +43,7 @@ export const speakersList: Speaker[] = [
     name: "Mr. Ravi Eswarapu",
     role: "CEO - Ratan Tata Innovation Hub (RTIH) Visakhapatnam",
     image: "/speakers/ravi_eswarapu.jpeg",
-    linkedin: "https://www.linkedin.com/in/ravieswarapu/",
+    profile: "https://www.linkedin.com/in/ravieswarapu/",
     bio: "Ravi Eswarapu has 28 years of experience in heading Business, Strategy, Sales, Operations & Corporate Quality across the globe for large corporate and start-ups."
   },
   {
@@ -51,13 +51,14 @@ export const speakersList: Speaker[] = [
     name: "H. Sudarsana Rao",
     role: "Vice - Chancellor, JNTUA",
     image: "/speakers/sudarsana_rao.jpg",
+    profile: "https://www.jntua.ac.in/profile/vice-chancellor",
   },
   {
     id: "mr-hafeez-basha",
     name: "Mr. Hafeez Basha",
     role: "CEO - Ratan Tata Innovation Hub (RTIH) Anantapur Spoke",
     image: "/speakers/hafeez_basha.jpeg",
-    linkedin: "https://www.linkedin.com/in/drhafeezbasha/",
+    profile: "https://www.linkedin.com/in/drhafeezbasha/",
     bio: "Dr. R. Hafeez Basha exemplifies Leadership & Innovation, currently working as CEO - Ratan Tata Innovation Hub (RTIH) Anantapur Spoke, Government of Andhra Pradesh."
   }
 ];
