@@ -12,11 +12,12 @@ interface RegisterFormLayoutProps {
   price: string
   priceNote?: string
   children: ReactNode
-  onSubmit: () => void
+  onSubmit: () => void | Promise<void>
   submitting: boolean
   submitted: boolean
   legalAccepted: boolean
   onLegalChange: (v: boolean) => void
+  formError?: string
 }
 
 export function RegisterFormLayout({
@@ -30,6 +31,7 @@ export function RegisterFormLayout({
   submitted,
   legalAccepted,
   onLegalChange,
+  formError,
 }: RegisterFormLayoutProps) {
   const heroRef = useRef<HTMLDivElement>(null)
   const heroInView = useInView(heroRef, { once: true, amount: 0.3 })
@@ -151,7 +153,7 @@ export function RegisterFormLayout({
           <form
             onSubmit={(e) => {
               e.preventDefault()
-              onSubmit()
+              void onSubmit()
             }}
             className="flex flex-col gap-8"
           >
@@ -168,6 +170,12 @@ export function RegisterFormLayout({
               accepted={legalAccepted}
               onAcceptChange={onLegalChange}
             />
+
+            {formError && (
+              <div className="bg-red-50 border border-red-200 p-4">
+                <p className="text-sm font-medium text-red-700">{formError}</p>
+              </div>
+            )}
 
             {/* Submit */}
             <button

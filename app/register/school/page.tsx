@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo } from 'react'
 import { useRegisterStore } from '@/lib/register-store'
 import { schoolSchema } from '@/lib/register-schemas'
+import { submitRegistration } from '@/lib/register-submit'
 import { RegisterFormLayout } from '@/components/register/RegisterFormLayout'
 import { FormField } from '@/components/register/FormField'
 
@@ -22,20 +23,16 @@ export default function SchoolRegister() {
 
   useEffect(() => { reset() }, [reset])
 
-  const handleSubmit = useCallback(() => {
+  const handleSubmit = useCallback(async () => {
     clearErrors()
-    const result = schoolSchema.safeParse(data)
-    if (!result.success) {
-      const fieldErrors: Record<string, string> = {}
-      result.error.issues.forEach((issue) => {
-        const key = issue.path[0] as string
-        if (!fieldErrors[key]) fieldErrors[key] = issue.message
-      })
-      setErrors(fieldErrors)
-      return
-    }
-    setSubmitting(true)
-    setTimeout(() => { setSubmitting(false); setSubmitted(true) }, 1500)
+    await submitRegistration({
+      passType: PASS,
+      data,
+      schema: schoolSchema,
+      setErrors,
+      setSubmitting,
+      setSubmitted,
+    })
   }, [data, clearErrors, setErrors, setSubmitting, setSubmitted])
 
   const set = (field: string) => (value: string) => setField(PASS, field, value)
@@ -51,10 +48,12 @@ export default function SchoolRegister() {
       submitted={submitted}
       legalAccepted={legalAccepted}
       onLegalChange={setLegalAccepted}
+      formError={errors.form}
     >
       <FormField label="Student Name" name="studentName" value={data.studentName || ''} onChange={set('studentName')} error={errors.studentName} placeholder="Student's full name" />
       <FormField label="Email" name="email" type="email" value={data.email || ''} onChange={set('email')} error={errors.email} placeholder="Email address" />
       <FormField label="Parent / Guardian Phone" name="parentPhone" type="tel" value={data.parentPhone || ''} onChange={set('parentPhone')} error={errors.parentPhone} placeholder="Parent or guardian phone number" />
+      <FormField label="Aadhaar Number" name="aadhaar" type="tel" value={data.aadhaar || ''} onChange={set('aadhaar')} error={errors.aadhaar} placeholder="12-digit Aadhaar number" />
       <FormField label="School Name" name="schoolName" value={data.schoolName || ''} onChange={set('schoolName')} error={errors.schoolName} placeholder="Name of your school" />
       <FormField label="Class" name="studentClass" type="select" value={data.studentClass || ''} onChange={set('studentClass')} error={errors.studentClass} options={CLASS_OPTIONS} />
       <FormField label="City" name="city" value={data.city || ''} onChange={set('city')} error={errors.city} placeholder="Your city" />
