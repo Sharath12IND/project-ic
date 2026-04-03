@@ -11,7 +11,7 @@ const BG_IMAGE =
 const POWERED_BY = [
   { src: "/powered-by/1.png", alt: "Powered-by partner 1" },
   { src: "/powered-by/2.png", alt: "Powered-by partner 2" },
-  { src: "/powered-by/3.png", alt: "Powered-by partner 3" },
+  { src: "/powered-by/3h.png", alt: "Powered-by partner 3" },
 ];
 
 const QUICK_LINKS = [
@@ -181,11 +181,11 @@ export function Hero({ introDone = true }: { introDone?: boolean }) {
           <p className="text-[0.8rem] sm:text-[0.65rem] font-bold tracking-[0.22em] uppercase text-white/35">
             Powered by
           </p>
-          <div className="flex items-center gap-6 sm:gap-10 flex-wrap justify-center">
+          <div className="flex items-center sm:gap-10 flex-wrap justify-center">
             {POWERED_BY.map((logo, i) => (
               <motion.div
                 key={i}
-                className="relative h-7 w-24 sm:h-9 sm:w-32 md:h-16 md:w-42 opacity-65 hover:opacity-100 transition-opacity duration-200"
+                className={`relative h-7 md:h-16 sm:h-9 opacity-65 hover:opacity-100 transition-opacity duration-200 ${i === 2 ? "w-12 sm:w-24 md:w-32" : "w-24 sm:w-32 md:w-42"}`}
                 initial={{ opacity: 0, y: 10 }}
                 animate={introDone ? { opacity: 0.65, y: 0 } : { opacity: 0, y: 10 }}
                 transition={{ duration: 0.4, delay: 1.4 + i * 0.1, ease: "easeOut" }}
@@ -195,7 +195,7 @@ export function Hero({ introDone = true }: { introDone?: boolean }) {
                   src={logo.src}
                   alt={logo.alt}
                   fill
-                  className="object-contain object-left"
+                  className={`object-contain object-left ${i === 2 ? "pl-6 sm:pl-4" : ""}`}
                 />
               </motion.div>
             ))}

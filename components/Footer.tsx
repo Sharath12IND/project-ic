@@ -186,7 +186,7 @@ export function Footer() {
           <p className="text-[11px] font-medium tracking-[0.15em] uppercase text-white/25 text-center mb-6">
             Previously Associated with
           </p>
-          <Image src="/TBI White logo.png" alt="Logo" width={100} height={100} />
+          <Image src="/TBI White logo.png" alt="Logo" width={135} height={135} />
         </div>
 
         {/* Bottom text */}
