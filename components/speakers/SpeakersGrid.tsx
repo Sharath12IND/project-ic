@@ -58,13 +58,15 @@ export function SpeakersGrid() {
                 {/* Overlay for hover */}
                 <div className="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-center items-center p-6 text-center z-10 backdrop-blur-sm">
                   <p className="text-white text-sm font-medium leading-relaxed translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out">
-                    {speaker.name} is a renowned expert in their field, bringing years of insights to the stage.
+                    {speaker.bio ? speaker.bio : `${speaker.name} is a renowned expert in their field, bringing years of insights to the stage.`}
                   </p>
-                  {/* <div className="mt-6 flex gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-                    <span className="text-white hover:text-brand transition-colors text-sm uppercase tracking-widest font-bold">
-                      View Profile
-                    </span>
-                  </div> */}
+                  {speaker.linkedin && (
+                    <div className="mt-6 flex gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                      <span className="text-white hover:text-brand transition-colors text-sm uppercase tracking-widest font-bold">
+                        <a href={speaker.linkedin} target="_blank" rel="noopener noreferrer">View Profile</a>
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
 
