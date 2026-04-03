@@ -16,10 +16,12 @@ export type Database = {
           pass_label: string
           stall_type: string | null
           full_name: string
+          company_name: string | null
           email: string
           phone: string
-          aadhaar: string
+          aadhaar: string | null
           cin: string | null
+          gst_number: string | null
           institution: string | null
           designation: string | null
           amount_expected: number
@@ -41,10 +43,12 @@ export type Database = {
           pass_label: string
           stall_type?: string | null
           full_name: string
+          company_name?: string | null
           email: string
           phone: string
-          aadhaar: string
+          aadhaar?: string | null
           cin?: string | null
+          gst_number?: string | null
           institution?: string | null
           designation?: string | null
           amount_expected: number
@@ -66,10 +70,12 @@ export type Database = {
           pass_label?: string
           stall_type?: string | null
           full_name?: string
+          company_name?: string | null
           email?: string
           phone?: string
-          aadhaar?: string
+          aadhaar?: string | null
           cin?: string | null
+          gst_number?: string | null
           institution?: string | null
           designation?: string | null
           amount_expected?: number

@@ -109,6 +109,31 @@ export const stallSchema = z.object({
   productDescription: requiredText('Product / Service description', 10, 'Product / Service description must be at least 10 characters'),
 })
 
+export const sponsorSchema = z.object({
+  companyName: requiredText('Company name', 2, 'Company name must be at least 2 characters'),
+  contactName: requiredText('Contact person name', 2, 'Contact person name must be at least 2 characters'),
+  email,
+  phone,
+  sponsorshipType: requiredText('Sponsorship category'),
+  amount: z.preprocess(
+    (value) => (typeof value === 'string' ? value.replace(/[,\s]/g, '') : ''),
+    z
+      .string()
+      .min(1, 'Transferred amount is required')
+      .regex(/^\d+(\.\d{1,2})?$/, 'Enter a valid amount (numbers only)')
+  ),
+  transactionId: requiredText('Transaction ID / UTR number', 4, 'Transaction ID / UTR must be at least 4 characters'),
+  transferDate: z.preprocess(
+    (value) => (typeof value === 'string' ? value.trim() : ''),
+    z
+      .string()
+      .min(1, 'Transfer date is required')
+      .regex(/^\d{4}-\d{2}-\d{2}$/, 'Transfer date must be in YYYY-MM-DD format')
+  ),
+  gstNumber: z.preprocess((value) => (typeof value === 'string' ? value.trim().toUpperCase() : ''), z.string()),
+  notes: z.preprocess((value) => (typeof value === 'string' ? value.trim() : ''), z.string()),
+})
+
 export type HackathonForm = z.infer<typeof hackathonSchema>
 export type StartupForm = z.infer<typeof startupSchema>
 export type SchoolForm = z.infer<typeof schoolSchema>
@@ -116,3 +141,4 @@ export type DelegateForm = z.infer<typeof delegateSchema>
 export type VisitorForm = z.infer<typeof visitorSchema>
 export type MediaForm = z.infer<typeof mediaSchema>
 export type StallForm = z.infer<typeof stallSchema>
+export type SponsorForm = z.infer<typeof sponsorSchema>

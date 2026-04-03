@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform, MotionValue } from 'motion/react'
 import { useRef } from 'react'
+import Link from 'next/link'
 import { ArrowRight, Check } from 'lucide-react'
 import { CardSpotlight } from "@/components/ui/card-spotlight"
 
@@ -9,6 +10,7 @@ import { CardSpotlight } from "@/components/ui/card-spotlight"
 const TIERS = [
   {
     name: "Platinum",
+    slug: "platinum",
     price: "₹5 Lakhs",
     offset: "mt-0 h-full",
     accent: "bg-brand",
@@ -26,6 +28,7 @@ const TIERS = [
   },
   {
     name: "Gold",
+    slug: "gold",
     price: "₹3 Lakhs",
     offset: "mt-0 h-full",
     accent: "bg-amber-400",
@@ -42,6 +45,7 @@ const TIERS = [
   },
   {
     name: "Silver",
+    slug: "silver",
     price: "₹2 Lakhs",
     offset: "mt-0 h-full",
     accent: "bg-gray-400",
@@ -59,6 +63,7 @@ const TIERS = [
 
 interface Tier {
   name: string
+  slug: string
   price: string
   offset: string
   accent: string
@@ -120,10 +125,13 @@ function TierCard({ tier, opacity, x, y }: { tier: Tier, opacity: MotionValue<nu
         </ul>
 
         {/* Secure CTA */}
-        <button className={`w-full py-5 flex items-center justify-center gap-3 font-bold text-sm tracking-widest uppercase transition-all duration-300 relative z-20 group/btn cursor-pointer bg-brand text-white hover:brightness-90`}>
+        <Link
+          href={`/register/sponsor?tier=${tier.slug}`}
+          className={`w-full py-5 flex items-center justify-center gap-3 font-bold text-sm tracking-widest uppercase transition-all duration-300 relative z-20 group/btn cursor-pointer bg-brand text-white hover:brightness-90`}
+        >
           Secure Tier
           <ArrowRight strokeWidth={3} className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform duration-300" />
-        </button>
+        </Link>
       </div>
       </CardSpotlight>
     </motion.div>

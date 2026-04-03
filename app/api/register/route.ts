@@ -4,6 +4,7 @@ import {
   hackathonSchema,
   mediaSchema,
   schoolSchema,
+  sponsorSchema,
   startupSchema,
   stallSchema,
   visitorSchema,
@@ -20,6 +21,7 @@ const FORM_SCHEMAS = {
   hackathon: hackathonSchema,
   media: mediaSchema,
   school: schoolSchema,
+  sponsor: sponsorSchema,
 } as const
 
 const PASS_PRICING: Record<string, number> = {
@@ -32,6 +34,7 @@ const PASS_PRICING: Record<string, number> = {
   'stall-premium': 9440,
   'stall-powered': 7670,
   'stall-standard': 5900,
+  sponsor: 0,
 }
 
 function getSchema(passType: string) {
@@ -67,12 +70,30 @@ function toFieldErrors(issues: ZodIssue[]) {
   return fieldErrors
 }
 
+function parseCurrencyAmount(value: string | undefined) {
+  if (!value) return 0
+  const cleaned = value.replace(/[,\s]/g, '')
+  const amount = Number(cleaned)
+  if (!Number.isFinite(amount) || amount < 0) return 0
+  return Number(amount.toFixed(2))
+}
+
+function parseTransferDate(value: string | undefined) {
+  if (!value) return null
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return null
+  return date.toISOString()
+}
+
 function toRegistrationRow(passType: string, data: AnyForm) {
-  const amountExpected = PASS_PRICING[passType] ?? 0
+  const isSponsor = passType === 'sponsor'
+  const amountExpected = isSponsor ? parseCurrencyAmount(data.amount) : (PASS_PRICING[passType] ?? 0)
   const isSchool = passType === 'school'
   const isStall = passType.startsWith('stall-')
 
-  const fullName = isSchool
+  const fullName = isSponsor
+    ? data.contactName
+    : isSchool
     ? data.studentName
     : isStall
       ? data.contactName
@@ -86,16 +107,21 @@ function toRegistrationRow(passType: string, data: AnyForm) {
     pass_label: getSheetName(passType),
     stall_type: stallType,
     full_name: fullName ?? null,
+    company_name: data.companyName || data.startupName || null,
     email: data.email ?? null,
     phone: phone ?? null,
     aadhaar: data.aadhaar ?? null,
     cin: data.cin || null,
+    gst_number: data.gstNumber || null,
     institution: data.institution || data.schoolName || data.organisation || data.outletName || data.companyName || null,
     designation: data.designation || null,
     amount_expected: amountExpected,
-    amount_paid: 0,
+    amount_paid: isSponsor ? amountExpected : 0,
     currency: 'INR',
-    payment_status: 'pending',
+    payment_status: isSponsor ? 'initiated' : 'pending',
+    payment_provider: isSponsor ? 'bank_transfer' : null,
+    payment_transaction_id: isSponsor ? (data.transactionId ?? null) : null,
+    paid_at: isSponsor ? parseTransferDate(data.transferDate) : null,
     form_data: data,
     submitted_at: new Date().toISOString(),
   }

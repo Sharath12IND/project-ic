@@ -4,7 +4,7 @@ import { RegisterFAQ } from '@/components/register/RegisterFAQ'
 
 export const metadata = {
   title: 'Register | Innovators Conclave 2026',
-  description: 'Choose your pass and register for Innovators Conclave 2026 — Hackathon, Startup, Delegate, School, Visitor, Media, or Exhibition Stalls.',
+  description: 'Choose your pass and register for Innovators Conclave 2026 — Hackathon, Startup, Delegate, School, Visitor, Media, Sponsor, or Exhibition Stalls.',
 }
 
 export default function RegisterPage() {

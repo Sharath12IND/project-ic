@@ -90,6 +90,20 @@ const INDIVIDUAL_PASSES = [
   },
 ]
 
+const SPONSOR_PASS = {
+  slug: 'sponsor',
+  label: 'Sponsor Registration',
+  price: 'Custom',
+  priceSuffix: '',
+  features: [
+    'Offline bank transfer based confirmation',
+    'Dedicated sponsor onboarding flow',
+    'Platinum / Gold / Silver sponsorship categories',
+    'Submit transaction reference for verification',
+  ],
+  note: 'Ideal for organisations and institutional partners',
+}
+
 const STALL_TYPES = [
   {
     slug: 'premium',
@@ -310,6 +324,64 @@ export function PassCards() {
           >
             Stall allocation is limited and will be confirmed on a first-come, first-served basis.
           </motion.p>
+        </div>
+      </section>
+
+      {/* Sponsor Registration */}
+      <section className="bg-surface py-20 md:py-24 px-6 md:px-12 border-b border-gray-200">
+        <div className="max-w-360 mx-auto">
+          <motion.div
+            className="flex flex-col gap-2 mb-12"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.6 }}
+          >
+            <span className="text-brand text-xs font-black tracking-[0.2em] uppercase">
+              Strategic Partnerships
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-black tracking-tight">
+              Sponsor Registrations
+            </h2>
+            <p className="text-gray-500 text-base max-w-xl mt-1">
+              Select your sponsorship category and submit your transfer details for confirmation.
+            </p>
+          </motion.div>
+
+          <motion.div
+            className="bg-white border border-gray-200 p-8 md:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="flex flex-col gap-3 max-w-3xl">
+              <h3 className="text-2xl font-black text-black tracking-tight">{SPONSOR_PASS.label}</h3>
+              <div className="flex items-baseline gap-2">
+                <span className="text-3xl font-black text-brand">{SPONSOR_PASS.price}</span>
+                {SPONSOR_PASS.priceSuffix && (
+                  <span className="text-xs text-gray-500 font-medium">{SPONSOR_PASS.priceSuffix}</span>
+                )}
+              </div>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-2">
+                {SPONSOR_PASS.features.map((feature) => (
+                  <li key={feature} className="text-sm text-gray-600 flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand mt-1.5 shrink-0" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-gray-400 pt-2">{SPONSOR_PASS.note}</p>
+            </div>
+
+            <Link
+              href={`/register/${SPONSOR_PASS.slug}`}
+              className="inline-flex items-center justify-center gap-2 bg-brand text-white text-xs font-black tracking-widest uppercase px-6 py-3.5 hover:bg-brand/90 transition-colors duration-300 self-start lg:self-auto"
+            >
+              Register As Sponsor
+              <ArrowRight size={14} className="transition-transform duration-200" />
+            </Link>
+          </motion.div>
         </div>
       </section>
     </>
