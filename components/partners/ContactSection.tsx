@@ -7,23 +7,23 @@ import { Phone, Mail, MapPin } from 'lucide-react'
 const REGIONAL_CONTACTS = [
   {
     region: 'Tamil Nadu',
-    name: 'Kiwistron',
-    phones: ['+91 9994223602', '+91 8124422676'],
+    name: 'Mr Sujith Kumar',
+    phones: ['+91 93446 22001'],
   },
   {
     region: 'Andhra Pradesh',
-    name: 'Sarmas',
-    phones: ['+91 8008270087'],
+    name: 'Mr Manegar Hasheer',
+    phones: ['+91 80196 61641'],
   },
   {
     region: 'Karnataka',
-    name: 'Kabeer',
+    name: 'Mr Kabeer',
     phones: ['+91 8884756333'],
   },
   {
-    region: 'Hyderabad',
-    name: 'Varun Dev',
-    phones: ['+91 9821419878'],
+    region: 'Telangana',
+    name: 'Mr Hemanth Sunkara',
+    phones: ['+91 94915 20469'],
   },
 ]
 
@@ -95,7 +95,7 @@ export function ContactSection() {
                 <div className="w-10 h-10 bg-white/20 flex items-center justify-center">
                   <Phone size={18} />
                 </div>
-                <span>+91 9994223602 / 8124422676</span>
+                <span>+91 8008270087 / 8884756333</span>
               </a>
               
               <a href="mailto:secretariat@innovatorsconclave.org.in" className="flex items-center gap-3 text-white/90 hover:text-white transition-colors">

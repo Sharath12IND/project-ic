@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Innovators Conclave 2026 | India's Premier Youth Innovation Summit",
   description:
-    "IC2026 brings together 1000+ innovators, entrepreneurs, investors and industry leaders for India's most impactful youth-led innovation platform.",
+    "IC2026 brings together 7000+ innovators, entrepreneurs, investors and industry leaders for India's most impactful youth-led innovation platform.",
 };
 
 export default function RootLayout({
