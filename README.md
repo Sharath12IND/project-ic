@@ -52,6 +52,7 @@ Copy `.env.example` to `.env.local` and set:
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
+- `NEXT_PUBLIC_SITE_URL` (optional but recommended for strict API origin checks)
 
 Where to get them:
 
@@ -59,6 +60,16 @@ Where to get them:
 - Supabase dashboard -> Project Settings -> API -> `service_role` key
 
 Never expose `SUPABASE_SERVICE_ROLE_KEY` in client-side code.
+
+### Registration API security notes
+
+- All registration writes happen server-side via `app/api/register/route.ts`.
+- Sensitive IDs are redacted before persistence in `aadhaar`, `cin`, and `form_data`.
+- Endpoint enforces JSON content type and rejects invalid payloads.
+- Endpoint applies basic per-IP request throttling.
+- Endpoint validates request origin against runtime host (and `NEXT_PUBLIC_SITE_URL` when set).
+- RLS is enabled on `public.registrations`; writes are made via server service-role key only.
+- If you inserted records before this hardening, run `supabase/redact_existing_sensitive_data.sql` once in Supabase SQL Editor.
 
 ### 3. Deploy configuration
 

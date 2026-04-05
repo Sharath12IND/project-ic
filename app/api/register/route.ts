@@ -14,6 +14,10 @@ import { getSupabaseAdmin } from '@/lib/supabase-admin'
 
 type AnyForm = Record<string, string>
 
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
+const RATE_LIMIT_MAX_REQUESTS = 40
+const rateLimitStore = new Map<string, { count: number; resetAt: number }>()
+
 const FORM_SCHEMAS = {
   delegate: delegateSchema,
   visitor: visitorSchema,
@@ -70,6 +74,90 @@ function toFieldErrors(issues: ZodIssue[]) {
   return fieldErrors
 }
 
+function getClientIp(request: NextRequest) {
+  const xForwardedFor = request.headers.get('x-forwarded-for')
+  if (xForwardedFor) {
+    return xForwardedFor.split(',')[0]?.trim() || 'unknown'
+  }
+
+  return request.headers.get('x-real-ip') || 'unknown'
+}
+
+function isAllowedOrigin(request: NextRequest) {
+  const origin = request.headers.get('origin')
+  if (!origin) {
+    return true
+  }
+
+  const forwardedHost = request.headers.get('x-forwarded-host')
+  const host = forwardedHost || request.headers.get('host')
+  const protocol = request.headers.get('x-forwarded-proto') || 'https'
+  const runtimeOrigin = host ? `${protocol}://${host}` : null
+  const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim() || null
+
+  const allowedOrigins = [runtimeOrigin, configuredOrigin].filter(Boolean)
+  return allowedOrigins.includes(origin)
+}
+
+function isRateLimitAllowed(ip: string) {
+  const now = Date.now()
+
+  if (rateLimitStore.size > 5000) {
+    for (const [key, entry] of rateLimitStore.entries()) {
+      if (now > entry.resetAt) {
+        rateLimitStore.delete(key)
+      }
+    }
+  }
+
+  const existing = rateLimitStore.get(ip)
+
+  if (!existing || now > existing.resetAt) {
+    rateLimitStore.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
+    return true
+  }
+
+  if (existing.count >= RATE_LIMIT_MAX_REQUESTS) {
+    return false
+  }
+
+  existing.count += 1
+  rateLimitStore.set(ip, existing)
+  return true
+}
+
+function redactIdentifier(value: string | undefined, visibleDigits = 4) {
+  if (!value) return null
+  const trimmed = value.trim()
+  if (!trimmed) return null
+
+  const clean = trimmed.replace(/\s+/g, '')
+  if (clean.length <= visibleDigits) {
+    return '*'.repeat(clean.length)
+  }
+
+  const visible = clean.slice(-visibleDigits)
+  return `${'*'.repeat(clean.length - visibleDigits)}${visible}`
+}
+
+function sanitizeFormData(data: AnyForm) {
+  const sanitized = { ...data }
+
+  if (sanitized.aadhaar) {
+    sanitized.aadhaar = redactIdentifier(sanitized.aadhaar) ?? ''
+  }
+
+  if (sanitized.cin) {
+    sanitized.cin = redactIdentifier(sanitized.cin) ?? ''
+  }
+
+  if (sanitized.transactionId) {
+    sanitized.transactionId = redactIdentifier(sanitized.transactionId) ?? ''
+  }
+
+  return sanitized
+}
+
 function parseCurrencyAmount(value: string | undefined) {
   if (!value) return 0
   const cleaned = value.replace(/[,\s]/g, '')
@@ -110,8 +198,8 @@ function toRegistrationRow(passType: string, data: AnyForm) {
     company_name: data.companyName || data.startupName || null,
     email: data.email ?? null,
     phone: phone ?? null,
-    aadhaar: data.aadhaar ?? null,
-    cin: data.cin || null,
+    aadhaar: redactIdentifier(data.aadhaar),
+    cin: redactIdentifier(data.cin),
     gst_number: data.gstNumber || null,
     institution: data.institution || data.schoolName || data.organisation || data.outletName || data.companyName || null,
     designation: data.designation || null,
@@ -122,16 +210,43 @@ function toRegistrationRow(passType: string, data: AnyForm) {
     payment_provider: isSponsor ? 'bank_transfer' : null,
     payment_transaction_id: isSponsor ? (data.transactionId ?? null) : null,
     paid_at: isSponsor ? parseTransferDate(data.transferDate) : null,
-    form_data: data,
+    form_data: sanitizeFormData(data),
     submitted_at: new Date().toISOString(),
   }
 }
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json()
-    const passType = String(body?.passType || '').trim()
-    const data = (body?.data || {}) as AnyForm
+    const contentType = request.headers.get('content-type') || ''
+    if (!contentType.includes('application/json')) {
+      return NextResponse.json({ message: 'Unsupported content type.' }, { status: 415 })
+    }
+
+    if (!isAllowedOrigin(request)) {
+      return NextResponse.json({ message: 'Origin not allowed.' }, { status: 403 })
+    }
+
+    const clientIp = getClientIp(request)
+    if (!isRateLimitAllowed(clientIp)) {
+      return NextResponse.json(
+        { message: 'Too many registration attempts. Please try again in a few minutes.' },
+        { status: 429 }
+      )
+    }
+
+    let body: unknown
+    try {
+      body = await request.json()
+    } catch {
+      return NextResponse.json({ message: 'Invalid JSON payload.' }, { status: 400 })
+    }
+
+    const parsedBody = (typeof body === 'object' && body !== null ? body : {}) as Record<string, unknown>
+    const passType = String(parsedBody.passType || '').trim()
+    const data =
+      typeof parsedBody.data === 'object' && parsedBody.data !== null
+        ? (parsedBody.data as AnyForm)
+        : {}
 
     if (!passType) {
       return NextResponse.json({ message: 'Pass type is required.' }, { status: 400 })
