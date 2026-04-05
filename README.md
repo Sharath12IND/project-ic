@@ -75,6 +75,23 @@ Never expose `SUPABASE_SERVICE_ROLE_KEY` in client-side code.
 
 For hosted environments (Vercel/Netlify), set the same env vars in project settings.
 
+## Admin Dashboard
+
+The admin dashboard is available at `/admin`.
+
+- Access is protected by HTTP Basic Auth in `proxy.ts`.
+- Configure the following environment variables:
+	- `ADMIN_DASHBOARD_USERNAME`
+	- `ADMIN_DASHBOARD_PASSWORD`
+- Dashboard data is queried server-side from Supabase with filters and pagination.
+- Contact fields in the table are masked by default.
+- CSV export is available with current filters at `/api/admin/registrations/export`.
+- Admin-sensitive field reveal is reason-based and audit logged.
+
+### Admin audit table setup
+
+Run `supabase/admin_audit_logs.sql` once in Supabase SQL Editor.
+
 ### 4. Moving to client's Supabase account later
 
 This is straightforward:

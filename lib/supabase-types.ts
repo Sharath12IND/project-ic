@@ -9,6 +9,47 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      admin_audit_logs: {
+        Row: {
+          id: string
+          action: string
+          registration_id: string
+          admin_username: string
+          reason: string | null
+          metadata: Json
+          ip_address: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          action: string
+          registration_id: string
+          admin_username: string
+          reason?: string | null
+          metadata?: Json
+          ip_address?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          action?: string
+          registration_id?: string
+          admin_username?: string
+          reason?: string | null
+          metadata?: Json
+          ip_address?: string | null
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'admin_audit_logs_registration_id_fkey'
+            columns: ['registration_id']
+            isOneToOne: false
+            referencedRelation: 'registrations'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       registrations: {
         Row: {
           id: string
