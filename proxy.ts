@@ -1,34 +1,23 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-const AUTH_REALM = 'IC2026 Admin Dashboard'
-
 function unauthorizedResponse() {
-  return new NextResponse('Authentication required.', {
-    status: 401,
-    headers: {
-      'WWW-Authenticate': `Basic realm="${AUTH_REALM}"`,
-      'Cache-Control': 'no-store',
-      'X-Robots-Tag': 'noindex, nofollow',
-    },
-  })
+  return NextResponse.json(
+    { message: 'Authentication required.' },
+    {
+      status: 401,
+      headers: {
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+      },
+    }
+  )
 }
 
-function serviceUnavailableResponse(pathname: string) {
-  const isApi = pathname.startsWith('/api/')
-  if (isApi) {
-    return NextResponse.json(
-      { message: 'Admin access is not configured. Set ADMIN_DASHBOARD_USERNAME and ADMIN_DASHBOARD_PASSWORD.' },
-      { status: 503 }
-    )
-  }
-
-  return new NextResponse('Admin access is not configured. Set ADMIN_DASHBOARD_USERNAME and ADMIN_DASHBOARD_PASSWORD.', {
-    status: 503,
-    headers: {
-      'Cache-Control': 'no-store',
-      'X-Robots-Tag': 'noindex, nofollow',
-    },
-  })
+function serviceUnavailableResponse() {
+  return NextResponse.json(
+    { message: 'Admin access is not configured. Set ADMIN_DASHBOARD_USERNAME and ADMIN_DASHBOARD_PASSWORD.' },
+    { status: 503 }
+  )
 }
 
 function decodeBasicToken(header: string) {
@@ -45,11 +34,22 @@ function decodeBasicToken(header: string) {
 }
 
 export function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl
+
+  // Only protect API routes — admin pages load freely and use our custom login dialog
+  if (!pathname.startsWith('/api/admin')) {
+    const response = NextResponse.next()
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow')
+    response.headers.set('Cache-Control', 'no-store')
+    return response
+  }
+
+  // API routes require Basic auth
   const expectedUsername = process.env.ADMIN_DASHBOARD_USERNAME
   const expectedPassword = process.env.ADMIN_DASHBOARD_PASSWORD
 
   if (!expectedUsername || !expectedPassword) {
-    return serviceUnavailableResponse(request.nextUrl.pathname)
+    return serviceUnavailableResponse()
   }
 
   const authHeader = request.headers.get('authorization') || ''

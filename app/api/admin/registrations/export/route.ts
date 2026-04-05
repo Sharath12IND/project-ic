@@ -1,12 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
-import {
-  maskEmail,
-  maskIdentifier,
-  maskName,
-  maskPhone,
-  normalizeAdminSearchTerm,
-} from '@/lib/admin-utils'
+import { normalizeAdminSearchTerm } from '@/lib/admin-utils'
 
 const PASS_TYPE_OPTIONS = [
   'all',
@@ -99,12 +93,12 @@ export async function GET(request: NextRequest) {
   const header = [
     'submitted_at',
     'pass_type',
-    'full_name_masked',
-    'email_masked',
-    'phone_masked',
+    'full_name',
+    'email',
+    'phone',
     'company_name',
-    'aadhaar_masked',
-    'cin_masked',
+    'aadhaar',
+    'cin',
     'payment_status',
     'amount_expected',
     'amount_paid',
@@ -117,12 +111,12 @@ export async function GET(request: NextRequest) {
       [
         row.submitted_at,
         row.pass_type,
-        maskName(row.full_name),
-        maskEmail(row.email),
-        maskPhone(row.phone),
+        row.full_name,
+        row.email,
+        row.phone,
         row.company_name || '',
-        row.aadhaar ? maskIdentifier(row.aadhaar) : '',
-        row.cin ? maskIdentifier(row.cin) : '',
+        row.aadhaar || '',
+        row.cin || '',
         row.payment_status,
         row.amount_expected,
         row.amount_paid,

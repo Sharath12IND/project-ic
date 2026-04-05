@@ -42,10 +42,10 @@ export async function POST(
     return NextResponse.json({ message: 'Invalid JSON payload.' }, { status: 400 })
   }
 
-  const reason = (body.reason || '').trim()
-  if (reason.length < 10) {
+  const reason = (body.reason || 'Admin access').trim()
+  if (!reason) {
     return NextResponse.json(
-      { message: 'Reason is required and must be at least 10 characters.' },
+      { message: 'Reason is required.' },
       { status: 400 }
     )
   }
