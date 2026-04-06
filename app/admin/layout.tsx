@@ -18,6 +18,8 @@ export default function AdminLayout({
         body > nav, body > footer, .smooth-scroll-wrapper,
         header:not([data-admin]) { display: none !important; }
         body > main.min-h-screen { min-height: unset !important; padding: 0 !important; }
+        /* Fix admin scroll — override any body overflow locks */
+        .admin-shell { position: fixed !important; inset: 0 !important; z-index: 40; }
       `}</style>
       <AdminShell>{children}</AdminShell>
     </>

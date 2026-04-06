@@ -42,6 +42,26 @@ function escapeCsv(value: string | number | null | undefined) {
   return raw
 }
 
+function maskIdentifier(value: string | null, visibleDigits = 4) {
+  if (!value) return ''
+  const clean = value.trim().replace(/\s+/g, '')
+  if (clean.length <= visibleDigits) return '*'.repeat(clean.length)
+  return `${'*'.repeat(clean.length - visibleDigits)}${clean.slice(-visibleDigits)}`
+}
+
+function maskEmail(value: string) {
+  const [local, domain] = value.split('@')
+  if (!local || !domain) return '***'
+  const vis = local.length <= 2 ? local[0] || '' : local.slice(0, 2)
+  return `${vis}${'*'.repeat(Math.max(local.length - vis.length, 1))}@${domain}`
+}
+
+function maskPhone(value: string) {
+  const clean = value.replace(/\s+/g, '')
+  if (clean.length <= 4) return '*'.repeat(clean.length)
+  return `${'*'.repeat(clean.length - 4)}${clean.slice(-4)}`
+}
+
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams
 
@@ -58,6 +78,9 @@ export async function GET(request: NextRequest) {
     : 'all'
 
   const search = normalizeAdminSearchTerm(searchParams.get('search') || '')
+
+  // ?masked=true will mask PII in the export
+  const shouldMask = searchParams.get('masked') === 'true'
 
   const supabase = getSupabaseAdmin()
   let query = supabase
@@ -112,11 +135,11 @@ export async function GET(request: NextRequest) {
         row.submitted_at,
         row.pass_type,
         row.full_name,
-        row.email,
-        row.phone,
+        shouldMask ? maskEmail(row.email) : row.email,
+        shouldMask ? maskPhone(row.phone) : row.phone,
         row.company_name || '',
-        row.aadhaar || '',
-        row.cin || '',
+        shouldMask ? maskIdentifier(row.aadhaar) : (row.aadhaar || ''),
+        shouldMask ? maskIdentifier(row.cin, 6) : (row.cin || ''),
         row.payment_status,
         row.amount_expected,
         row.amount_paid,
@@ -127,8 +150,9 @@ export async function GET(request: NextRequest) {
     )
   })
 
+  const suffix = shouldMask ? 'masked' : 'full'
   const now = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)
-  const fileName = `registrations-export-${now}.csv`
+  const fileName = `registrations-${suffix}-${now}.csv`
 
   return new NextResponse(lines.join('\n'), {
     status: 200,

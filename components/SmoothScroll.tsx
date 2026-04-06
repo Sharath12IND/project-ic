@@ -1,10 +1,18 @@
 'use client'
 
 import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
 
 export function SmoothScroll() {
+  const pathname = usePathname()
+  const isAdmin = pathname.startsWith('/admin')
+
   useEffect(() => {
+    // Don't attach Lenis on admin pages — it hijacks wheel events and
+    // prevents native overflow-y-auto scrolling inside the admin shell.
+    if (isAdmin) return
+
     const lenis = new Lenis({
       lerp: 0.1,
       smoothWheel: true,
@@ -23,8 +31,10 @@ export function SmoothScroll() {
 
     return () => {
       lenis.destroy()
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      delete (window as any).lenis
     }
-  }, [])
+  }, [isAdmin])
 
   return null
 }

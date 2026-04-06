@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, createContext, useContext, useCallback, useSyncExternalStore, type ReactNode } from 'react'
+import { useState, createContext, useContext, useCallback, type ReactNode } from 'react'
 import {
   Dialog,
   DialogContent,
@@ -29,23 +29,34 @@ export function useAdminAuth() {
   return useContext(AuthContext)
 }
 
-// Use useSyncExternalStore to read sessionStorage without hydration mismatch
-function useSessionToken() {
-  const subscribe = useCallback((callback: () => void) => {
-    window.addEventListener('storage', callback)
-    return () => window.removeEventListener('storage', callback)
-  }, [])
+// Sidebar state context
+type SidebarContextType = {
+  collapsed: boolean
+  toggle: () => void
+}
+const SidebarContext = createContext<SidebarContextType>({
+  collapsed: false,
+  toggle: () => {},
+})
+export function useAdminSidebar() {
+  return useContext(SidebarContext)
+}
 
-  const getSnapshot = useCallback(() => sessionStorage.getItem('admin_token'), [])
-  const getServerSnapshot = useCallback(() => null, [])
-
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+export function SidebarProvider({ children }: { children: ReactNode }) {
+  const [collapsed, setCollapsed] = useState(false)
+  return (
+    <SidebarContext.Provider value={{ collapsed, toggle: () => setCollapsed(c => !c) }}>
+      {children}
+    </SidebarContext.Provider>
+  )
 }
 
 export function AdminAuthGate({ children }: { children: ReactNode }) {
-  const storedToken = useSessionToken()
-  const [token, setToken] = useState<string | null>(storedToken)
-  const [showLogin, setShowLogin] = useState(!storedToken)
+  const [token, setToken] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null
+    return sessionStorage.getItem('admin_token')
+  })
+  const [showLogin, setShowLogin] = useState(!token)
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -97,10 +108,10 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
 
   if (!token) {
     return (
-      <div className="flex h-screen w-screen items-center justify-center bg-black">
+      <div className="flex h-screen w-screen items-center justify-center bg-black" suppressHydrationWarning>
         <Dialog open={showLogin} onOpenChange={() => {}}>
           <DialogContent
-            className="border-white/10 bg-black text-white sm:max-w-md [&>button]:hidden"
+            className="rounded-none border-white/10 bg-black text-white sm:max-w-md [&>button]:hidden"
             onInteractOutside={(e) => e.preventDefault()}
           >
             <DialogHeader className="items-center text-center">
@@ -129,7 +140,7 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
                 <Input
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="border-white/10 bg-white/5 text-white placeholder:text-white/20"
+                  className="rounded-none border-white/10 bg-white/5 text-white placeholder:text-white/20"
                   placeholder="Enter admin username"
                   autoFocus
                 />
@@ -142,7 +153,7 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="border-white/10 bg-white/5 text-white placeholder:text-white/20"
+                  className="rounded-none border-white/10 bg-white/5 text-white placeholder:text-white/20"
                   placeholder="Enter password"
                 />
               </div>
@@ -152,7 +163,7 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
               <Button
                 type="submit"
                 disabled={loading || !username || !password}
-                className="w-full bg-brand font-bold text-white hover:bg-brand-hover"
+                className="w-full rounded-none bg-brand font-bold text-white hover:bg-brand-hover"
               >
                 {loading ? (
                   <>
@@ -172,7 +183,9 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider value={{ token, authedFetch, logout }}>
-      {children}
+      <SidebarProvider>
+        {children}
+      </SidebarProvider>
     </AuthContext.Provider>
   )
 }

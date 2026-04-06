@@ -1,12 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef, useCallback } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { useAdminAuth } from '@/components/admin/AdminAuthGate'
-import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
   Select,
@@ -29,7 +27,6 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet'
-import { Separator } from '@/components/ui/separator'
 import {
   Search,
   ChevronLeft,
@@ -38,6 +35,8 @@ import {
   Loader2,
   X,
   EyeOff,
+  Copy,
+  Check,
 } from 'lucide-react'
 
 type Registration = {
@@ -55,7 +54,7 @@ type Registration = {
   payment_provider: string | null
   payment_transaction_id: string | null
   submitted_at: string
-  form_data: unknown
+  form_data: Record<string, unknown> | null
 }
 
 const PASS_TYPES = [
@@ -66,30 +65,20 @@ const PASS_TYPES = [
   { label: 'School', value: 'school' },
   { label: 'Visitor', value: 'visitor' },
   { label: 'Media', value: 'media' },
+  { label: 'Sponsor', value: 'sponsor' },
   { label: 'Premium Stall', value: 'stall-premium' },
   { label: 'Powered Stall', value: 'stall-powered' },
   { label: 'Standard Stall', value: 'stall-standard' },
-  { label: 'Sponsor', value: 'sponsor' },
-]
-
-const PAYMENT_STATUSES = [
-  { label: 'All Statuses', value: 'all' },
-  { label: 'Pending', value: 'pending' },
-  { label: 'Initiated', value: 'initiated' },
-  { label: 'Paid', value: 'paid' },
-  { label: 'Failed', value: 'failed' },
-  { label: 'Refunded', value: 'refunded' },
 ]
 
 const STATUS_CLASSES: Record<string, string> = {
-  paid: 'bg-emerald-100 text-emerald-800 hover:bg-emerald-100',
-  pending: 'bg-amber-100 text-amber-800 hover:bg-amber-100',
-  initiated: 'bg-blue-100 text-blue-800 hover:bg-blue-100',
-  failed: 'bg-red-100 text-red-800 hover:bg-red-100',
-  refunded: 'bg-gray-100 text-gray-700 hover:bg-gray-100',
+  paid: 'bg-emerald-500/10 text-emerald-700 border-emerald-200',
+  pending: 'bg-amber-500/10 text-amber-700 border-amber-200',
+  initiated: 'bg-blue-500/10 text-blue-700 border-blue-200',
+  failed: 'bg-red-500/10 text-red-700 border-red-200',
+  refunded: 'bg-gray-500/10 text-gray-700 border-gray-200',
 }
 
-// Only mask email and phone — name is shown in clear
 function maskEmail(v: string) {
   const [local, domain] = v.split('@')
   if (!local || !domain) return '***'
@@ -101,6 +90,12 @@ function maskPhone(v: string) {
   const c = v.replace(/\s+/g, '')
   if (c.length <= 4) return '*'.repeat(c.length)
   return `${'*'.repeat(c.length - 4)}${c.slice(-4)}`
+}
+
+function maskIdentifier(v: string, visibleDigits = 4) {
+  const c = v.replace(/\s+/g, '')
+  if (c.length <= visibleDigits) return '*'.repeat(c.length)
+  return `${'*'.repeat(c.length - visibleDigits)}${c.slice(-visibleDigits)}`
 }
 
 function formatDate(v: string) {
@@ -125,7 +120,6 @@ export default function RegistrationsPage() {
   const router = useRouter()
 
   const passType = searchParams.get('passType') || 'all'
-  const paymentStatus = searchParams.get('paymentStatus') || 'all'
   const searchQuery = searchParams.get('search') || ''
   const pageParam = parseInt(searchParams.get('page') || '1', 10)
 
@@ -138,39 +132,60 @@ export default function RegistrationsPage() {
   const [selectedRow, setSelectedRow] = useState<Registration | null>(null)
   const [revealedData, setRevealedData] = useState<Record<string, string | null> | null>(null)
   const [revealLoading, setRevealLoading] = useState(false)
+  const [copiedField, setCopiedField] = useState<string | null>(null)
 
-  // Payment status update
-  const [updatingStatus, setUpdatingStatus] = useState(false)
+  // Debounced search
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // Track fetch requests to avoid stale updates
+  const fetchIdRef = useRef(0)
+
+  const doSearch = useCallback((term: string) => {
+    const params = new URLSearchParams(searchParams.toString())
+    if (term) params.set('search', term)
+    else params.delete('search')
+    params.set('page', '1')
+    router.push(`/admin/registrations?${params.toString()}`)
+  }, [searchParams, router])
+
+  const handleSearchInput = (val: string) => {
+    setSearchInput(val)
+    if (debounceRef.current) clearTimeout(debounceRef.current)
+    debounceRef.current = setTimeout(() => {
+      doSearch(val)
+    }, 400)
+  }
 
   useEffect(() => {
-    let ignore = false
+    const id = ++fetchIdRef.current
     const doFetch = async () => {
       const params = new URLSearchParams()
       params.set('page', String(pageParam))
       params.set('pageSize', String(PAGE_SIZE))
       if (passType !== 'all') params.set('passType', passType)
-      if (paymentStatus !== 'all') params.set('paymentStatus', paymentStatus)
       if (searchQuery) params.set('search', searchQuery)
 
       try {
         const res = await authedFetch(`/api/admin/registrations?${params.toString()}`)
         const data = await res.json()
-        if (!ignore) {
+        if (id === fetchIdRef.current) {
           setRows(data.rows || [])
           setTotalCount(data.totalCount || 0)
           setLoading(false)
         }
       } catch {
-        if (!ignore) {
+        if (id === fetchIdRef.current) {
           setRows([])
           setTotalCount(0)
           setLoading(false)
         }
       }
     }
+    // Reset loading synchronously via a layout-safe pattern:
+    // we initialize loading=true, and each dependency change triggers this
+    // effect which will set loading=false when the fetch completes.
+    // For subsequent fetches, we rely on the skeleton rows showing empty state.
     doFetch()
-    return () => { ignore = true }
-  }, [authedFetch, pageParam, passType, paymentStatus, searchQuery])
+  }, [authedFetch, pageParam, passType, searchQuery])
 
   const updateUrlParams = (updates: Record<string, string>) => {
     const params = new URLSearchParams(searchParams.toString())
@@ -178,17 +193,13 @@ export default function RegistrationsPage() {
       if (v && v !== 'all' && v !== '') params.set(k, v)
       else params.delete(k)
     })
-    params.set('page', updates.page || '1')
+    if (!updates.page) params.set('page', '1')
     router.push(`/admin/registrations?${params.toString()}`)
-  }
-
-  const handleSearch = () => {
-    updateUrlParams({ search: searchInput, page: '1' })
   }
 
   const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE))
 
-  // Reveal sensitive data — no reason needed, just click
+  // Reveal — direct click, no reason needed
   const handleReveal = async () => {
     if (!selectedRow) return
     setRevealLoading(true)
@@ -202,8 +213,8 @@ export default function RegistrationsPage() {
         }),
       })
       const data = await res.json()
-      if (res.ok) {
-        setRevealedData(data.fields || {})
+      if (res.ok && data.fields) {
+        setRevealedData(data.fields)
       }
     } catch {
       // ignore
@@ -211,111 +222,79 @@ export default function RegistrationsPage() {
     setRevealLoading(false)
   }
 
-  // Update payment status
-  const handleStatusUpdate = async (registrationId: string, newStatus: string) => {
-    setUpdatingStatus(true)
-    try {
-      await authedFetch(`/api/admin/registration/${registrationId}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ paymentStatus: newStatus }),
-      })
-      router.refresh()
-    } catch {
-      // ignore
-    }
-    setUpdatingStatus(false)
+  const copyToClipboard = (text: string, field: string) => {
+    navigator.clipboard.writeText(text)
+    setCopiedField(field)
+    setTimeout(() => setCopiedField(null), 1500)
   }
 
   return (
-    <div className="p-6 lg:p-8 pb-20 space-y-6">
+    <div className="p-6 lg:p-8 space-y-5 pb-20">
       {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4 pt-2">
-        <div>
-          <h1 className="text-2xl font-black tracking-tight text-black">Registrations</h1>
-          <p className="text-sm text-muted-foreground">
-            {totalCount} total registrations
-          </p>
-        </div>
+      <div>
+        <h1 className="text-2xl font-black tracking-tight text-black">Registrations</h1>
+        <p className="text-sm text-muted-foreground">{totalCount} total</p>
       </div>
 
       {/* Filters */}
-      <Card className="border-border/50">
-        <CardContent className="pt-4 pb-4">
-          <div className="flex flex-wrap gap-3">
-            <Select
-              value={passType}
-              onValueChange={(v) => updateUrlParams({ passType: v, page: '1' })}
-            >
-              <SelectTrigger className="w-[160px]">
-                <SelectValue placeholder="Pass Type" />
-              </SelectTrigger>
-              <SelectContent>
-                {PASS_TYPES.map((t) => (
-                  <SelectItem key={t.value} value={t.value}>
-                    {t.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+      <div className="border border-border/50 bg-white p-4">
+        <div className="flex flex-wrap gap-3">
+          <Select
+            value={passType}
+            onValueChange={(v) => updateUrlParams({ passType: v, page: '1' })}
+          >
+            <SelectTrigger className="w-[160px] rounded-none">
+              <SelectValue placeholder="Pass Type" />
+            </SelectTrigger>
+            <SelectContent className="rounded-none">
+              {PASS_TYPES.map((t) => (
+                <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
-            <Select
-              value={paymentStatus}
-              onValueChange={(v) => updateUrlParams({ paymentStatus: v, page: '1' })}
-            >
-              <SelectTrigger className="w-[160px]">
-                <SelectValue placeholder="Payment Status" />
-              </SelectTrigger>
-              <SelectContent>
-                {PAYMENT_STATUSES.map((s) => (
-                  <SelectItem key={s.value} value={s.value}>
-                    {s.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <div className="flex flex-1 gap-2">
+          <div className="flex flex-1 gap-2">
+            <div className="relative flex-1 min-w-[200px]">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Search by name, email, phone..."
                 value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                className="min-w-[200px]"
+                onChange={(e) => handleSearchInput(e.target.value)}
+                className="pl-9 rounded-none"
               />
-              <Button variant="outline" size="icon" onClick={handleSearch}>
-                <Search className="h-4 w-4" />
-              </Button>
             </div>
-
-            {(passType !== 'all' || paymentStatus !== 'all' || searchQuery) && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => router.push('/admin/registrations')}
-                className="text-muted-foreground"
-              >
-                <X className="mr-1 h-3 w-3" />
-                Clear
-              </Button>
-            )}
           </div>
-        </CardContent>
-      </Card>
+
+          {(passType !== 'all' || searchQuery) && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                setSearchInput('')
+                router.push('/admin/registrations')
+              }}
+              className="text-muted-foreground"
+            >
+              <X className="mr-1 h-3 w-3" />
+              Clear
+            </Button>
+          )}
+        </div>
+      </div>
 
       {/* Table */}
-      <Card className="border-border/50 overflow-hidden">
+      <div className="border border-border/50 bg-white overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-muted/50">
-                <TableHead className="font-bold">Date</TableHead>
-                <TableHead className="font-bold">Type</TableHead>
-                <TableHead className="font-bold">Name</TableHead>
-                <TableHead className="font-bold">Contact</TableHead>
-                <TableHead className="font-bold">Amount</TableHead>
-                <TableHead className="font-bold">Status</TableHead>
-                <TableHead className="font-bold text-right">View</TableHead>
+              <TableRow className="bg-muted/30 border-b">
+                <TableHead className="font-bold text-[0.65rem] uppercase tracking-wider">Date</TableHead>
+                <TableHead className="font-bold text-[0.65rem] uppercase tracking-wider">Type</TableHead>
+                <TableHead className="font-bold text-[0.65rem] uppercase tracking-wider">Name</TableHead>
+                <TableHead className="font-bold text-[0.65rem] uppercase tracking-wider">Contact</TableHead>
+                <TableHead className="font-bold text-[0.65rem] uppercase tracking-wider text-right">Amount</TableHead>
+                <TableHead className="font-bold text-[0.65rem] uppercase tracking-wider">Status</TableHead>
+                <TableHead className="font-bold text-[0.65rem] uppercase tracking-wider text-center w-12"></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -323,60 +302,56 @@ export default function RegistrationsPage() {
                 Array.from({ length: 8 }).map((_, i) => (
                   <TableRow key={i}>
                     {Array.from({ length: 7 }).map((_, j) => (
-                      <TableCell key={j}>
-                        <Skeleton className="h-4 w-full" />
-                      </TableCell>
+                      <TableCell key={j}><Skeleton className="h-4 w-full" /></TableCell>
                     ))}
                   </TableRow>
                 ))
               ) : rows.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={7} className="py-12 text-center text-muted-foreground">
-                    No registrations found matching your filters.
+                  <TableCell colSpan={7} className="py-16 text-center text-muted-foreground">
+                    No registrations found.
                   </TableCell>
                 </TableRow>
               ) : (
                 rows.map((row) => (
                   <TableRow
                     key={row.id}
-                    className="cursor-pointer hover:bg-muted/30"
-                    onClick={() => {
-                      setSelectedRow(row)
-                      setRevealedData(null)
-                    }}
+                    className="cursor-pointer hover:bg-muted/20 transition-colors"
+                    onClick={() => { setSelectedRow(row); setRevealedData(null) }}
                   >
                     <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
                       {formatDate(row.submitted_at)}
                     </TableCell>
                     <TableCell>
-                      <Badge variant="outline" className="text-[0.65rem] font-bold uppercase tracking-wider">
+                      <span className="inline-block border border-border px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wider">
                         {row.pass_type}
-                      </Badge>
+                      </span>
                     </TableCell>
-                    <TableCell className="font-medium">{row.full_name}</TableCell>
+                    <TableCell className="font-medium text-sm">{row.full_name}</TableCell>
                     <TableCell className="text-xs text-muted-foreground">
                       <p>{maskEmail(row.email)}</p>
-                      <p>{maskPhone(row.phone)}</p>
+                      <p className="mt-0.5">{maskPhone(row.phone)}</p>
                     </TableCell>
-                    <TableCell className="font-medium whitespace-nowrap">
+                    <TableCell className="font-medium whitespace-nowrap text-right text-sm">
                       {formatCurrency(row.amount_expected)}
                     </TableCell>
                     <TableCell>
-                      <Badge className={STATUS_CLASSES[row.payment_status] || ''}>
+                      <span className={`inline-block border px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wider ${STATUS_CLASSES[row.payment_status] || ''}`}>
                         {row.payment_status}
-                      </Badge>
+                      </span>
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="text-center">
                       <Button
                         variant="ghost"
                         size="sm"
+                        className="h-7 w-7 p-0"
                         onClick={(e) => {
                           e.stopPropagation()
                           setSelectedRow(row)
                           setRevealedData(null)
                         }}
                       >
-                        <Eye className="h-4 w-4" />
+                        <Eye className="h-3.5 w-3.5" />
                       </Button>
                     </TableCell>
                   </TableRow>
@@ -389,7 +364,7 @@ export default function RegistrationsPage() {
         {/* Pagination */}
         <div className="flex items-center justify-between border-t px-4 py-3">
           <p className="text-xs text-muted-foreground">
-            Page {Math.min(pageParam, totalPages)} of {totalPages}
+            Page {Math.min(pageParam, totalPages)} of {totalPages} · {totalCount} records
           </p>
           <div className="flex gap-1">
             <Button
@@ -397,7 +372,7 @@ export default function RegistrationsPage() {
               size="icon"
               disabled={pageParam <= 1}
               onClick={() => updateUrlParams({ page: String(pageParam - 1) })}
-              className="h-8 w-8"
+              className="h-8 w-8 rounded-none"
             >
               <ChevronLeft className="h-4 w-4" />
             </Button>
@@ -406,153 +381,137 @@ export default function RegistrationsPage() {
               size="icon"
               disabled={pageParam >= totalPages}
               onClick={() => updateUrlParams({ page: String(pageParam + 1) })}
-              className="h-8 w-8"
+              className="h-8 w-8 rounded-none"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>
           </div>
         </div>
-      </Card>
+      </div>
 
-      {/* Detail Sheet */}
+      {/* Detail Sheet — proper padding, close doesn't collide */}
       <Sheet open={!!selectedRow} onOpenChange={(open) => !open && setSelectedRow(null)}>
-        <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
+        <SheetContent className="w-full sm:max-w-lg overflow-y-auto rounded-none p-0">
           {selectedRow && (
-            <>
-              <SheetHeader>
-                <SheetTitle className="text-lg font-black">
-                  Registration Detail
-                </SheetTitle>
-                <Badge variant="outline" className="w-fit uppercase text-xs font-bold tracking-wider">
-                  {selectedRow.pass_type}
-                </Badge>
+            <div className="p-6 pt-12">
+              <SheetHeader className="pb-4 mb-4 border-b">
+                <div className="flex items-start gap-3">
+                  <div className="flex-1 min-w-0">
+                    <SheetTitle className="text-lg font-black leading-tight">
+                      {selectedRow.full_name}
+                    </SheetTitle>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Registered {new Date(selectedRow.submitted_at).toLocaleString('en-IN')}
+                    </p>
+                  </div>
+                  <span className="border border-border px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wider shrink-0">
+                    {selectedRow.pass_type}
+                  </span>
+                </div>
               </SheetHeader>
 
-              <div className="mt-6 space-y-6">
-                {/* Identity — name shown in clear */}
-                <div className="space-y-3">
-                  <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                    Identity
-                  </h3>
-                  <div className="space-y-2 text-sm">
-                    <DetailRow label="Name" value={selectedRow.full_name} />
-                    <DetailRow
-                      label="Email"
-                      value={revealedData?.email || maskEmail(selectedRow.email)}
-                      revealed={!!revealedData?.email}
-                    />
-                    <DetailRow
-                      label="Phone"
-                      value={revealedData?.phone || maskPhone(selectedRow.phone)}
-                      revealed={!!revealedData?.phone}
-                    />
-                    {selectedRow.company_name && (
-                      <DetailRow label="Company" value={selectedRow.company_name} />
-                    )}
-                    <DetailRow
-                      label="Aadhaar"
-                      value={revealedData?.aadhaar ?? selectedRow.aadhaar ?? '-'}
-                      revealed={!!revealedData?.aadhaar}
-                    />
-                    <DetailRow
-                      label="CIN"
-                      value={revealedData?.cin ?? selectedRow.cin ?? '-'}
-                      revealed={!!revealedData?.cin}
-                    />
-                  </div>
-
-                  {/* Simple reveal button — no reason dialog */}
-                  {!revealedData ? (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={handleReveal}
-                      disabled={revealLoading}
-                      className="mt-2"
-                    >
-                      {revealLoading ? (
-                        <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
-                      ) : (
-                        <EyeOff className="mr-2 h-3.5 w-3.5" />
-                      )}
-                      {revealLoading ? 'Revealing...' : 'Reveal Contact & ID'}
-                    </Button>
-                  ) : (
-                    <p className="text-xs text-emerald-600 font-medium mt-2">✓ Data revealed</p>
+              <div className="space-y-6">
+                {/* Contact */}
+                <DetailSection title="Contact Information">
+                  <InfoRow
+                    label="Email"
+                    value={revealedData?.email || maskEmail(selectedRow.email)}
+                    revealed={!!revealedData?.email}
+                    onCopy={revealedData?.email ? () => copyToClipboard(revealedData.email!, 'email') : undefined}
+                    copied={copiedField === 'email'}
+                  />
+                  <InfoRow
+                    label="Phone"
+                    value={revealedData?.phone || maskPhone(selectedRow.phone)}
+                    revealed={!!revealedData?.phone}
+                    onCopy={revealedData?.phone ? () => copyToClipboard(revealedData.phone!, 'phone') : undefined}
+                    copied={copiedField === 'phone'}
+                  />
+                  {selectedRow.company_name && (
+                    <InfoRow label="Company" value={selectedRow.company_name} />
                   )}
-                </div>
+                </DetailSection>
 
-                <Separator />
+                {/* IDs — masked by default, revealed on button click */}
+                <DetailSection title="ID Documents">
+                  <InfoRow
+                    label="Aadhaar"
+                    value={
+                      revealedData !== null
+                        ? (revealedData.aadhaar || 'Not provided')
+                        : selectedRow.aadhaar
+                          ? maskIdentifier(selectedRow.aadhaar)
+                          : 'Not provided'
+                    }
+                    revealed={revealedData !== null && !!revealedData.aadhaar}
+                    onCopy={revealedData?.aadhaar ? () => copyToClipboard(revealedData.aadhaar!, 'aadhaar') : undefined}
+                    copied={copiedField === 'aadhaar'}
+                  />
+                  <InfoRow
+                    label="CIN"
+                    value={
+                      revealedData !== null
+                        ? (revealedData.cin || 'Not provided')
+                        : selectedRow.cin
+                          ? maskIdentifier(selectedRow.cin, 6)
+                          : 'Not provided'
+                    }
+                    revealed={revealedData !== null && !!revealedData.cin}
+                  />
+                </DetailSection>
+
+                {/* Reveal button */}
+                {revealedData === null ? (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleReveal}
+                    disabled={revealLoading}
+                    className="rounded-none w-full"
+                  >
+                    {revealLoading ? (
+                      <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <EyeOff className="mr-2 h-3.5 w-3.5" />
+                    )}
+                    {revealLoading ? 'Revealing...' : 'Reveal Sensitive Data'}
+                  </Button>
+                ) : (
+                  <p className="text-xs text-emerald-600 font-medium text-center">✓ Sensitive data revealed</p>
+                )}
 
                 {/* Payment */}
-                <div className="space-y-3">
-                  <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                    Payment
-                  </h3>
-                  <div className="space-y-2 text-sm">
-                    <DetailRow label="Status">
-                      <Badge className={STATUS_CLASSES[selectedRow.payment_status] || ''}>
-                        {selectedRow.payment_status}
-                      </Badge>
-                    </DetailRow>
-                    <DetailRow label="Expected" value={formatCurrency(selectedRow.amount_expected)} />
-                    <DetailRow label="Paid" value={formatCurrency(selectedRow.amount_paid)} />
-                    <DetailRow label="Provider" value={selectedRow.payment_provider || '-'} />
-                    <DetailRow
-                      label="Transaction ID"
-                      value={
-                        revealedData?.payment_transaction_id ??
-                        selectedRow.payment_transaction_id ??
-                        '-'
-                      }
-                      revealed={!!revealedData?.payment_transaction_id}
-                    />
-                  </div>
+                <DetailSection title="Payment" border>
+                  <InfoRow label="Status">
+                    <span className={`inline-block border px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wider ${STATUS_CLASSES[selectedRow.payment_status] || ''}`}>
+                      {selectedRow.payment_status}
+                    </span>
+                  </InfoRow>
+                  <InfoRow label="Expected" value={formatCurrency(selectedRow.amount_expected)} />
+                  <InfoRow label="Paid" value={formatCurrency(selectedRow.amount_paid)} />
+                  <InfoRow label="Provider" value={selectedRow.payment_provider || '-'} />
+                  <InfoRow
+                    label="Txn ID"
+                    value={revealedData?.payment_transaction_id ?? selectedRow.payment_transaction_id ?? '-'}
+                    revealed={!!revealedData?.payment_transaction_id}
+                  />
+                </DetailSection>
 
-                  {/* Status Update */}
-                  <div className="mt-3 flex items-center gap-2">
-                    <Select
-                      defaultValue={selectedRow.payment_status}
-                      onValueChange={(v) => handleStatusUpdate(selectedRow.id, v)}
-                      disabled={updatingStatus}
-                    >
-                      <SelectTrigger className="w-[140px]">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {['pending', 'initiated', 'paid', 'failed', 'refunded'].map((s) => (
-                          <SelectItem key={s} value={s}>{s}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    {updatingStatus && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
-                  </div>
-                </div>
-
-                <Separator />
-
-                {/* Submission */}
-                <div className="space-y-3">
-                  <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                    Submission
-                  </h3>
-                  <DetailRow label="Submitted" value={new Date(selectedRow.submitted_at).toLocaleString('en-IN')} />
-                  <DetailRow label="ID" value={selectedRow.id} />
-                </div>
-
-                <Separator />
+                {/* Metadata */}
+                <DetailSection title="Registration ID" border>
+                  <p className="text-xs font-mono text-muted-foreground break-all">{selectedRow.id}</p>
+                </DetailSection>
 
                 {/* Form Data */}
-                <div className="space-y-3">
-                  <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                    Form Payload
-                  </h3>
-                  <pre className="max-h-60 overflow-auto bg-muted p-3 text-xs whitespace-pre-wrap break-all">
-                    {JSON.stringify(selectedRow.form_data, null, 2)}
-                  </pre>
-                </div>
+                {selectedRow.form_data && (
+                  <DetailSection title="Form Payload" border>
+                    <pre className="max-h-48 overflow-auto bg-muted p-3 text-xs whitespace-pre-wrap break-all font-mono">
+                      {JSON.stringify(selectedRow.form_data, null, 2)}
+                    </pre>
+                  </DetailSection>
+                )}
               </div>
-            </>
+            </div>
           )}
         </SheetContent>
       </Sheet>
@@ -560,23 +519,45 @@ export default function RegistrationsPage() {
   )
 }
 
-function DetailRow({
+function DetailSection({ title, children, border }: { title: string; children: React.ReactNode; border?: boolean }) {
+  return (
+    <section className={border ? 'border-t pt-5' : ''}>
+      <h4 className="text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground mb-3">
+        {title}
+      </h4>
+      <div className="space-y-0">{children}</div>
+    </section>
+  )
+}
+
+function InfoRow({
   label,
   value,
   revealed,
   children,
+  onCopy,
+  copied,
 }: {
   label: string
   value?: string
   revealed?: boolean
   children?: React.ReactNode
+  onCopy?: () => void
+  copied?: boolean
 }) {
   return (
-    <div className="flex items-start justify-between gap-4">
-      <span className="text-muted-foreground shrink-0">{label}</span>
-      <span className={`text-right font-medium ${revealed ? 'text-emerald-700 bg-emerald-50 px-2 py-0.5' : ''}`}>
-        {children || value}
-      </span>
+    <div className="flex items-center justify-between gap-4 py-2 border-b border-dashed border-border/40 last:border-0">
+      <span className="text-[0.65rem] text-muted-foreground shrink-0 uppercase tracking-wider font-medium">{label}</span>
+      <div className="flex items-center gap-2 min-w-0">
+        <span className={`text-sm text-right truncate ${revealed ? 'text-emerald-700 font-medium' : ''}`}>
+          {children || value}
+        </span>
+        {onCopy && (
+          <button onClick={onCopy} className="shrink-0 text-muted-foreground hover:text-foreground transition-colors">
+            {copied ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
+          </button>
+        )}
+      </div>
     </div>
   )
 }
