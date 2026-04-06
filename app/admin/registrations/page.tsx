@@ -37,6 +37,7 @@ import {
   EyeOff,
   Copy,
   Check,
+  RefreshCw,
 } from 'lucide-react'
 
 type Registration = {
@@ -136,6 +137,8 @@ export default function RegistrationsPage() {
 
   // Debounced search
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // Manual refresh counter
+  const [refreshKey, setRefreshKey] = useState(0)
   // Track fetch requests to avoid stale updates
   const fetchIdRef = useRef(0)
 
@@ -185,7 +188,7 @@ export default function RegistrationsPage() {
     // effect which will set loading=false when the fetch completes.
     // For subsequent fetches, we rely on the skeleton rows showing empty state.
     doFetch()
-  }, [authedFetch, pageParam, passType, searchQuery])
+  }, [authedFetch, pageParam, passType, searchQuery, refreshKey])
 
   const updateUrlParams = (updates: Record<string, string>) => {
     const params = new URLSearchParams(searchParams.toString())
@@ -263,6 +266,15 @@ export default function RegistrationsPage() {
                 className="pl-9 rounded-none"
               />
             </div>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => setRefreshKey(k => k + 1)}
+              title="Refresh data"
+              className="shrink-0 rounded-none h-9 w-9"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+            </Button>
           </div>
 
           {(passType !== 'all' || searchQuery) && (

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, createContext, useContext, useCallback, type ReactNode } from 'react'
+import { useState, useEffect, createContext, useContext, useCallback, useSyncExternalStore, type ReactNode } from 'react'
 import {
   Dialog,
   DialogContent,
@@ -51,16 +51,38 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
   )
 }
 
+// ---- Session token store (external to React) ----
+// This avoids hydration mismatches AND the "setState in effect" lint error.
+let tokenListeners: Array<() => void> = []
+function subscribeToken(cb: () => void) {
+  tokenListeners.push(cb)
+  return () => { tokenListeners = tokenListeners.filter(l => l !== cb) }
+}
+function getToken() {
+  return sessionStorage.getItem('admin_token')
+}
+function getServerToken() {
+  return null
+}
+function writeToken(value: string) {
+  sessionStorage.setItem('admin_token', value)
+  tokenListeners.forEach(cb => cb())
+}
+function clearToken() {
+  sessionStorage.removeItem('admin_token')
+  tokenListeners.forEach(cb => cb())
+}
+
 export function AdminAuthGate({ children }: { children: ReactNode }) {
-  const [token, setToken] = useState<string | null>(() => {
-    if (typeof window === 'undefined') return null
-    return sessionStorage.getItem('admin_token')
-  })
-  const [showLogin, setShowLogin] = useState(!token)
+  const token = useSyncExternalStore(subscribeToken, getToken, getServerToken)
+
+  const [mounted, setMounted] = useState(false)
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+
+  useEffect(() => { setMounted(true) }, [])
 
   const login = async () => {
     setError('')
@@ -80,9 +102,7 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
         setLoading(false)
         return
       }
-      sessionStorage.setItem('admin_token', encoded)
-      setToken(encoded)
-      setShowLogin(false)
+      writeToken(encoded)
     } catch {
       setError('Network error')
     }
@@ -90,11 +110,9 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
   }
 
   const logout = useCallback(() => {
-    sessionStorage.removeItem('admin_token')
-    setToken(null)
+    clearToken()
     setUsername('')
     setPassword('')
-    setShowLogin(true)
   }, [])
 
   const authedFetch = useCallback(
@@ -106,10 +124,20 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
     [token]
   )
 
+  // Before mount, render a consistent loading screen (same on server & client)
+  if (!mounted) {
+    return (
+      <div className="flex h-screen w-screen items-center justify-center bg-black">
+        <Loader2 className="h-6 w-6 animate-spin text-white/40" />
+      </div>
+    )
+  }
+
+  // After mount, no token → show login
   if (!token) {
     return (
-      <div className="flex h-screen w-screen items-center justify-center bg-black" suppressHydrationWarning>
-        <Dialog open={showLogin} onOpenChange={() => {}}>
+      <div className="flex h-screen w-screen items-center justify-center bg-black">
+        <Dialog open onOpenChange={() => {}}>
           <DialogContent
             className="rounded-none border-white/10 bg-black text-white sm:max-w-md [&>button]:hidden"
             onInteractOutside={(e) => e.preventDefault()}
@@ -181,6 +209,7 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
     )
   }
 
+  // Authenticated
   return (
     <AuthContext.Provider value={{ token, authedFetch, logout }}>
       <SidebarProvider>
