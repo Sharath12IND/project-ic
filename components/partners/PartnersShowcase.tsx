@@ -14,6 +14,7 @@ const PARTNERS_DATA = {
     { name: "JNTU Anantapuram", logo: "/powered-by/3.png" },
   ],
   strategic: [
+    { name: "AP Economic Development Board", logo: "/partners/edb.jpeg" },
     { name: "REVA University", logo: null },
     { name: "Mentisera", logo: null },
     { name: "ISRO", logo: null },
@@ -38,7 +39,7 @@ function PartnerCard({ partner, large = false }: { partner: { name: string; logo
             src={partner.logo}
             alt={partner.name}
             fill
-            className={`object-contain ${partner.name === "JNTU Anantapuram" ? "" : "invert"}`}
+            className={`object-contain ${partner.name === "JNTU Anantapuram" || partner.name === "AP Economic Development Board" ? "" : "invert"}`}
           />
         </div>
       ) : (
