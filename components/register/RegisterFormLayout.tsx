@@ -1,23 +1,23 @@
-'use client'
+"use client";
 
-import { useRef, useEffect, type ReactNode } from 'react'
-import Link from 'next/link'
-import { motion, useInView } from 'motion/react'
-import { ArrowLeft, ArrowRight, CheckCircle, Loader2 } from 'lucide-react'
-import { LegalAgreement } from './LegalAgreement'
+import { useRef, useEffect, type ReactNode } from "react";
+import Link from "next/link";
+import { motion, useInView } from "motion/react";
+import { ArrowLeft, ArrowRight, CheckCircle, Loader2 } from "lucide-react";
+import { LegalAgreement } from "./LegalAgreement";
 
 interface RegisterFormLayoutProps {
-  passType: string
-  passLabel: string
-  price: string
-  priceNote?: string
-  children: ReactNode
-  onSubmit: () => void | Promise<void>
-  submitting: boolean
-  submitted: boolean
-  legalAccepted: boolean
-  onLegalChange: (v: boolean) => void
-  formError?: string
+  passType: string;
+  passLabel: string;
+  price: string;
+  priceNote?: string;
+  children: ReactNode;
+  onSubmit: () => void | Promise<void>;
+  submitting: boolean;
+  submitted: boolean;
+  legalAccepted: boolean;
+  onLegalChange: (v: boolean) => void;
+  formError?: string;
 }
 
 export function RegisterFormLayout({
@@ -33,17 +33,17 @@ export function RegisterFormLayout({
   onLegalChange,
   formError,
 }: RegisterFormLayoutProps) {
-  const heroRef = useRef<HTMLDivElement>(null)
-  const heroInView = useInView(heroRef, { once: true, amount: 0.3 })
-  const formRef = useRef<HTMLDivElement>(null)
-  const formInView = useInView(formRef, { once: true, amount: 0.05 })
+  const heroRef = useRef<HTMLDivElement>(null);
+  const heroInView = useInView(heroRef, { once: true, amount: 0.3 });
+  const formRef = useRef<HTMLDivElement>(null);
+  const formInView = useInView(formRef, { once: true, amount: 0.05 });
 
   // Scroll to top when submitted
   useEffect(() => {
     if (submitted) {
-      window.scrollTo({ top: 0, behavior: 'instant' })
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
-  }, [submitted])
+  }, [submitted]);
 
   if (submitted) {
     return (
@@ -53,25 +53,23 @@ export function RegisterFormLayout({
           className="absolute inset-0 z-0"
           style={{
             background:
-              'radial-gradient(ellipse 60% 50% at 50% 40%, rgba(82,39,255,0.2) 0%, transparent 70%)',
+              "radial-gradient(ellipse 60% 50% at 50% 40%, rgba(82,39,255,0.2) 0%, transparent 70%)",
           }}
         />
         <motion.div
           className="relative z-10 max-w-md mx-auto text-center flex flex-col items-center gap-6 py-32"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
         >
           <CheckCircle size={64} className="text-brand" />
           <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight">
             Registration Submitted!
           </h2>
           <p className="text-white/60 text-lg leading-relaxed">
-            Your <strong className="text-brand">{passLabel}</strong> registration has been received.
-            You&apos;ll receive a confirmation email shortly.
-          </p>
-          <p className="text-sm text-white/30">
-            Payment integration coming soon. Your spot is reserved.
+            Your <strong className="text-brand">{passLabel}</strong>{" "}
+            registration has been received. You&apos;ll receive a confirmation
+            email shortly.
           </p>
           <Link
             href="/register"
@@ -82,7 +80,7 @@ export function RegisterFormLayout({
           </Link>
         </motion.div>
       </main>
-    )
+    );
   }
 
   return (
@@ -96,7 +94,7 @@ export function RegisterFormLayout({
           className="absolute inset-0 z-0"
           style={{
             background:
-              'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(82,39,255,0.15) 0%, transparent 70%)',
+              "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(82,39,255,0.15) 0%, transparent 70%)",
           }}
         />
         <div className="relative z-10 max-w-4xl mx-auto">
@@ -148,12 +146,12 @@ export function RegisterFormLayout({
           className="max-w-2xl mx-auto"
           initial={{ opacity: 0, y: 30 }}
           animate={formInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
         >
           <form
             onSubmit={(e) => {
-              e.preventDefault()
-              void onSubmit()
+              e.preventDefault();
+              void onSubmit();
             }}
             className="flex flex-col gap-8"
           >
@@ -206,5 +204,5 @@ export function RegisterFormLayout({
         </motion.div>
       </section>
     </main>
-  )
+  );
 }
