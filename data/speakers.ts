@@ -54,11 +54,26 @@ export const speakersList: Speaker[] = [
     profile: "https://www.jntua.ac.in/profile/vice-chancellor",
   },
   {
-    id: "mr-hafeez-basha",
-    name: "Mr. Hafeez Basha",
-    role: "CEO - Ratan Tata Innovation Hub (RTIH) Anantapur Spoke",
-    image: "/speakers/hafeez_basha.jpeg",
-    profile: "https://www.linkedin.com/in/drhafeezbasha/",
-    bio: "Dr. R. Hafeez Basha exemplifies Leadership & Innovation, currently working as CEO - Ratan Tata Innovation Hub (RTIH) Anantapur Spoke, Government of Andhra Pradesh."
-  }
+    id: "ravikiran-annaswamy",
+    name: "Ravikiran Annaswamy",
+    role: "CEO and Co-Founder - Numocity Technologies",
+    image: "/speakers/ravikiran-annaswamy.jpeg",
+    profile: "https://www.linkedin.com/in/aravikiran/",
+    bio: "Ravikiran Annaswamy is the Co-founder and CEO of Numocity Technologies. He is very passionate about clean mobility and is contributing to accelerating Electric Mobility in India and world market. His strategy is on using IOT, Analytics and Deep Learning to accelerate adoption of Electric vehicles and innovate through new business models of Energy as a service."
+  },
+  {
+    id: "mustafa-wajid",
+    name: "Mustafa Wajid",
+    role: "Chaiman - MEHER Group",
+    image: "/speakers/mustafa-wajid.webp",
+    profile: "https://www.linkedin.com/in/mustafa-wajid-05075345/",
+    bio: "An accomplished entrepreneur - engineer, Mr. Wajid began his entrepreneurial journey in 1977 at the age of 16 in a manufacturing start up called MEHER Capacitors. Working and studying in parallel he graduated as an Electrical Engineer in 1984, with Distinction."
+  },
+  {
+    id: "vijaya-deepti-p-h",
+    name: "Vijaya Deepti P H",
+    role: "Member - Board of Directors and Supporting Initiatives in the Social Sector",
+    image: "/speakers/vijaya-deepti.jpeg",
+    profile: "https://www.linkedin.com/in/vdeepti/",
+  },
 ];
